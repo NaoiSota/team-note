@@ -579,7 +579,7 @@ const YT=id=>"https://www.youtube.com/watch?v="+id;
 // ex: n=種目 yt=動画ID fig=図 ty=rep|time sets reps work rest note add=Claude追加 bb=バスケ permit=許可が必要 react=反応トレ
 const TRAIN={
  foot:{name:"足が使えない",inj:"foot",icon:"🦶",labels:["足首捻挫","足の疲労骨折（ジョーンズ骨折・すね）","ACL損傷の術後早期"],src:"先生のメニュー（足首捻挫）＋追加案",
-  cond:["足に体重をかけない。座る・寝る姿勢だけで行う。","痛み・腫れが出たら中止。","用具はダンベルのみ（バスケ枠はボール）。","ACL術後早期は病院のリハビリが最優先。このメニューは病院のメニューの合間に行う。"],
+  cond:["足に体重をかけない。座る・寝る姿勢だけで行う。","痛み・腫れが出たら中止。","用具はダンベルだけ（バスケ枠はボール、ほかに椅子と壁を使う）。","ACL術後早期は病院のリハビリが最優先。このメニューは病院のメニューの合間に行う。"],
   later:"足首を動かすリハビリは、許可が出たら「患部のリハビリ」と「戻す時期」で行います。",
   blocks:[
    {name:"ウォームアップ",t:"0〜15分",mode:"circuit",rounds:3,roundRest:30,items:[
@@ -616,7 +616,7 @@ const TRAIN={
     {n:"座ったまま行うダンベルパンチ",yt:"TEi-YPEtbm8",fig:"punch",ty:"time",sets:8,work:30,rest:30,note:"1〜2kgのダンベルで30秒連打"}]},
    {name:"クールダウン",t:"110〜120分",mode:"seq",exRest:10,items:[
     {n:"全身ストレッチ",yt:"NxNv5HLjs3I",fig:"stretch",ty:"time",sets:1,work:480,note:"足首を伸ばす動きは飛ばす"},
-    {n:"足首を上げて休む",fig:"elevate_leg",ty:"time",sets:1,work:120,note:"クッションなどで足首を心臓より高くして休ませる"}]}
+    {n:"足首を上げて休む",fig:"elevate_leg",ty:"time",sets:1,work:120,note:"かばんや丸めた服の上に足首を乗せ、心臓より高くして休ませる"}]}
   ],
   ret:{note:"足首捻挫で、体重をかけて歩いても痛みが少なくなってきた時期。疲労骨折は医師の許可が出るまで「守る時期」を使う。",
    cond:["痛みが10のうち3以下の範囲で、足首を動かし、体重をかけていく。","ジャンプ・ダッシュ・切り返しはまだしない。","腫れが増えたら「守る時期」に戻す。"],
@@ -626,7 +626,7 @@ const TRAIN={
     {n:"寝た姿勢での股関節回し",yt:"74WjpJ4m6w4",fig:"hip_circle",ty:"time",sets:1,work:180}]},
    {name:"足首のリハビリ",t:"10〜35分",mode:"seq",exRest:30,items:[
     {n:"足首でアルファベットを書く",fig:"sit_long",ty:"time",sets:2,work:60,rest:15,add:1,note:"座って、足先でA〜Zを大きく書く"},
-    {n:"チューブで4方向",fig:"sit_long",ty:"rep",sets:3,reps:"各方向15回",rest:30,add:1,note:"上・下・内・外の4方向。チューブがなければタオルを手で引いて抵抗"},
+    {n:"足首の4方向（手で抵抗）",fig:"sit_long",ty:"rep",sets:3,reps:"各方向15回",rest:30,add:1,note:"上・下・内・外の4方向。自分の手で足先を押さえて、軽く抵抗をかける"},
     {n:"両脚カーフレイズ",yt:"sGnxsF5d8MQ",fig:"calf1",ty:"rep",sets:3,reps:"15回",rest:45,add:1,note:"両脚で。痛みが出ない高さまで"},
     {n:"片脚立ち",fig:"balance",ty:"time",sets:6,work:30,rest:15,add:1,note:"けがをしていない脚→けがをした脚の順に交互。目を開けて→慣れたら閉じて。壁のそばで"}]},
    {name:"上半身",t:"35〜60分",mode:"seq",day:"A",exRest:60,items:[
@@ -664,11 +664,11 @@ const TRAIN={
     {n:"ほかの指の曲げ伸ばし",fig:"stand_elbow",ty:"time",sets:2,work:60,rest:15,add:1,note:"けがをしていない指だけ。手は心臓より高くして行う"}]},
    {name:"下半身",t:"10〜45分",mode:"seq",day:"B",exRest:60,items:[
     {n:"片手ゴブレットスクワット",yt:"YMlhhmdTPXE",fig:"goblet1",ty:"rep",sets:3,reps:"10〜15回",rest:45,note:"健側の手でダンベルを肩にかつぐ。患側の手は添えない（Claudeの提案で変更）"},
-    {n:"ブルガリアンスクワット",yt:"hvEWYZSCjqU",fig:"bulgarian",ty:"rep",sets:3,reps:"左右10〜15回",rest:45,note:"ダンベルは健側の手だけ"},
+    {n:"ブルガリアンスクワット",yt:"hvEWYZSCjqU",fig:"bulgarian",ty:"rep",sets:3,reps:"左右10〜15回",rest:45,note:"ダンベルは健側の手だけ。後ろ足は椅子に乗せる"},
     {n:"ワンアームルーマニアンデッドリフト",yt:"GaXELG1g_fs",fig:"rdl1",ty:"rep",sets:3,reps:"10〜15回",rest:45,note:"最初は両脚で立って行う"},
     {n:"リバースランジ",yt:"G1oPSwAJH_Q",fig:"rev_lunge",ty:"rep",sets:3,reps:"左右10〜15回",rest:45},
     {n:"片脚カーフレイズ",yt:"sGnxsF5d8MQ",fig:"calf1",ty:"rep",sets:3,reps:"左右15回",rest:45,note:"壁には健側の手をつく"},
-    {n:"ヒップスラスト",yt:"QOT4DCLCIl8",fig:"hip_thrust",ty:"rep",sets:3,reps:"10〜15回",rest:45,note:"ダンベルは腰に乗せ、健側の手で押さえる"}]},
+    {n:"ヒップスラスト",yt:"QOT4DCLCIl8",fig:"hip_thrust",ty:"rep",sets:3,reps:"10〜15回",rest:45,note:"ダンベルは腰に乗せ、健側の手で押さえる。肩は椅子のふちに乗せる"}]},
    {name:"体幹",t:"45〜70分",mode:"circuit",rounds:3,roundRest:60,items:[
     {n:"肘をつくプランク",yt:"HgNFF7pFZSU",fig:"elbow_plank",ty:"time",work:40,rest:30,note:"患側の手は開いて浮かせる"},
     {n:"肘をつくサイドプランク",yt:"z_X1eVmll-w",fig:"side_plank",ty:"time",work:40,rest:30,note:"健側の肘をつく側だけでもよい"},
@@ -706,7 +706,7 @@ const TRAIN={
     {n:"肩回し",yt:"_NCrMJay_Zw",fig:"sit_roll",ty:"time",work:120,rest:10,note:"座ったまま行う"},
     {n:"寝た姿勢での股関節回し",yt:"74WjpJ4m6w4",fig:"hip_circle",ty:"time",work:120,rest:10,note:"腰は動かさず、股関節だけを動かす"}]},
    {name:"柔らかさ",t:"15〜35分",mode:"seq",exRest:20,items:[
-    {n:"もも裏のストレッチ（寝てタオル）",fig:"ham_stretch",ty:"time",sets:6,work:40,rest:10,add:1,note:"左右交互に3回ずつ。タオルを足裏にかけて脚を上げる。腰を丸めない"},
+    {n:"もも裏のストレッチ（寝て）",fig:"ham_stretch",ty:"time",sets:6,work:40,rest:10,add:1,note:"左右交互に3回ずつ。両手で太ももの裏を持って脚を上げる。腰を丸めない"},
     {n:"もも前のストレッチ（横向き）",fig:"quad_str",ty:"time",sets:6,work:40,rest:10,add:1,note:"左右交互に3回ずつ。腰を反らさず、ひざを後ろに引くだけ"},
     {n:"お尻のストレッチ（寝て）",fig:"hip_circle",ty:"time",sets:4,work:40,rest:10,add:1,note:"あおむけで片足をもう一方のひざに乗せ、太ももを胸に引き寄せる"},
     {n:"股関節の前のストレッチ",fig:"hipflex",ty:"time",sets:4,work:40,rest:10,add:1,note:"片ひざ立ちで、骨盤を後ろに傾けたまま（お尻をしめる）。腰を反らさない"}]},
@@ -729,7 +729,7 @@ const TRAIN={
     {n:"浅めのスクワット",yt:"YMlhhmdTPXE",fig:"squat",ty:"rep",sets:2,reps:"12〜15回",rest:30,note:"浅く。お尻を突き出して腰を反らさない"},
     {n:"カーフレイズ",yt:"sGnxsF5d8MQ",fig:"calf1",ty:"rep",sets:2,reps:"15回",rest:30,note:"両脚で行ってよい"}]},
    {name:"心肺",t:"100〜110分",mode:"seq",exRest:15,items:[
-    {n:"エアロバイク",fig:"bike",ty:"time",sets:1,work:480,add:1,permit:1,note:"背すじをまっすぐ、軽めの負荷で。ハンドルに前かがみにならない"}]},
+    {n:"早歩き",fig:"march",ty:"time",sets:1,work:480,add:1,note:"その場か廊下で、背すじをまっすぐにして速めに歩く。腰が痛ければ中止"}]},
    {name:"バスケ枠",t:"110〜115分",mode:"seq",exRest:30,items:[
     {n:"座ったままのドリブル",fig:"dribble_sit",ty:"time",sets:4,work:45,rest:15,bb:1,add:1,note:"背もたれに寄りかからず、背すじをまっすぐ"}]},
    {name:"クールダウン",t:"115〜120分",mode:"seq",exRest:10,items:[
@@ -744,7 +744,7 @@ const TRAIN={
     {n:"寝た姿勢での股関節回し",yt:"74WjpJ4m6w4",fig:"hip_circle",ty:"time",sets:1,work:180},
     {n:"股関節と肩のストレッチ",fig:"hip_sh",ty:"time",sets:1,work:240,note:"痛くない範囲で"}]},
    {name:"患部のリハビリ",t:"（許可制）",mode:"seq",rehab:1,exRest:15,items:[
-    {n:"太ももに力を入れる（セッティング）",fig:"lie_flat",ty:"rep",sets:3,reps:"5秒×10回",rest:20,add:1,note:"ひざ裏の下にタオルを置き、つぶすように5秒"}]},
+    {n:"太ももに力を入れる（セッティング）",fig:"lie_flat",ty:"rep",sets:3,reps:"5秒×10回",rest:20,add:1,note:"ひざを伸ばしたまま太ももに力を入れ、ひざ裏を床に押しつけて5秒"}]},
    {name:"ひざ（止めて耐える）",t:"15〜35分",mode:"seq",exRest:60,items:[
     {n:"ウォールシット",fig:"wall_sit",ty:"time",sets:5,work:45,rest:60,add:1,note:"浅めに座る。痛みが10のうち3を超えたら、もっと浅くする"},
     {n:"脚まっすぐ上げ",fig:"slr",ty:"rep",sets:3,reps:"左右12回",rest:45,add:1,note:"ひざを伸ばしたまま、反対の脚の太ももの高さまで上げる"},
