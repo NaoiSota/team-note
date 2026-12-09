@@ -172,6 +172,13 @@ details.trex.skip{opacity:.45}
 .trcue span{font-size:110px;line-height:1;font-weight:900;color:var(--or)}.trcue small{font-size:22px;font-weight:700}
 @media(prefers-reduced-motion:no-preference){.trcue.pop{animation:pop .25s}}
 @keyframes pop{from{transform:scale(.8);opacity:.3}to{transform:none;opacity:1}}
+.trp{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}
+.trp button{border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:44px;font-weight:700;padding:0}
+.trp button.mid{border-color:#e0a050}.trp button.hi{border-color:#d92b2b;color:#d92b2b}
+.trp button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.trpl{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin:2px 0 8px}
+.trwarn{background:#fbe4e4;color:#1b1b1d;border-left:5px solid #d92b2b;border-radius:10px;padding:10px 12px;font-weight:700}
+.trblk.skipb{opacity:.5}
 </style>
 </head>
 <body>
@@ -510,6 +517,13 @@ const FIGS={
   ham_stretch:{A:[...SUP,160,160,90,90,165,150,165,150,0],B:[...SUP,178,178,90,90,172,165,172,165,0]},
   quad_str:{A:[120,128,270,110,240,90,90,95,120,270,270,0],B:[120,128,270,105,230,90,90,95,125,270,270,0]},
   wall_push:{prop:"wall",A:[180,82,160,345,345,340,345,70,135,70,135,0],B:[175,80,165,343,352,338,352,100,100,100,100,0]},
+  sit_long:{A:[100,128,175,90,90,88,88,335,340,335,340,0],B:[100,128,175,90,92,88,88,335,340,335,340,0]},
+  lie_flat:{A:[...SUP,90,90,92,92,90,90,90,90,0],B:[...SUP,90,90,92,92,90,90,90,90,0]},
+  lie_knees:{A:[...SUP,145,35,140,30,90,90,90,90,0],B:[130,128,270,145,35,140,30,90,90,90,90,3]},
+  stand_elbow:{A:[120,79,180,0,0,0,0,0,90,0,90,0],B:[120,79,180,0,0,0,0,345,90,345,90,0]},
+  balance:{A:[120,79,180,0,0,40,330,40,20,320,340,0],B:[120,79,182,0,0,45,320,50,30,310,330,0]},
+  bike:{prop:"bike",A:[105,92,160,60,10,110,345,70,80,65,80,0],B:[105,92,160,110,345,60,10,70,80,65,80,0]},
+  hipflex:{A:[105,100,180,80,0,340,270,0,0,0,0,0],B:[110,102,182,75,0,345,272,0,0,0,0,0]},
   hip_sh:{A:[120,79,180,0,0,0,0,90,270,0,0,0],B:[110,96,180,60,0,340,290,180,180,175,175,0]}
 };
 const rad=d=>d*Math.PI/180;
@@ -526,6 +540,7 @@ const PROPS={
   bench:'<path d="M40 112h52M46 112v23M86 112v23" class="fp"/>',
   wallL:'<path d="M58 18v117" class="fp" style="stroke-width:8"/>',
   wall:'<path d="M226 18v117" class="fp" style="stroke-width:8"/>',
+  bike:'<path d="M92 97h26M106 97l18 30M124 127l34-52h12" class="fp"/><circle cx="124" cy="126" r="9" class="fp"/>',
   cushion:'<rect x="168" y="112" width="34" height="18" rx="8" class="fc"/>'
 };
 function figSVG(key,inj){
@@ -569,14 +584,17 @@ const YT=id=>"https://www.youtube.com/watch?v="+id;
 // ex: n=種目 yt=動画ID fig=図 ty=rep|time sets reps work rest note add=Claude追加 bb=バスケ permit=許可が必要 react=反応トレ
 const TRAIN={
  foot:{name:"足が使えない",inj:"foot",icon:"🦶",labels:["足首捻挫","足の疲労骨折（ジョーンズ骨折・すね）","ACL損傷の術後早期"],src:"先生のメニュー（足首捻挫）＋追加案",
-  cond:["足に体重をかけない。座る・寝る姿勢だけで行う。","痛み・腫れが出たら中止。","用具はダンベルのみ（バスケ枠はボール）。"],
-  later:"足首のリハビリ（足首で文字を書く、タオルギャザーなど）は、医師・トレーナーの許可が出てから追加します。",
+  cond:["足に体重をかけない。座る・寝る姿勢だけで行う。","痛み・腫れが出たら中止。","用具はダンベルのみ（バスケ枠はボール）。","ACL術後早期は病院のリハビリが最優先。このメニューは病院のメニューの合間に行う。"],
+  later:"足首を動かすリハビリは、許可が出たら「患部のリハビリ」と「戻す時期」で行います。",
   blocks:[
    {name:"ウォームアップ",t:"0〜15分",mode:"circuit",rounds:3,roundRest:30,items:[
     {n:"肩回し",yt:"_NCrMJay_Zw",fig:"sit_roll",ty:"time",work:60,rest:10,note:"座ったまま行う"},
     {n:"キャット＆カウ",yt:"fnoncp0i24k",fig:"cat_cow",ty:"time",work:60,rest:10,note:"足の甲を床につけるのが痛ければ、つま先を立てずに行う"},
     {n:"寝た姿勢での股関節回し",yt:"74WjpJ4m6w4",fig:"hip_circle",ty:"time",work:60,rest:10,note:"足首はひねらない"}]},
-   {name:"上半身",t:"15〜45分",mode:"seq",exRest:60,items:[
+   {name:"患部のリハビリ",t:"（許可制）",mode:"seq",rehab:1,exRest:15,items:[
+    {n:"足首の上下運動",fig:"sit_long",ty:"time",sets:2,work:60,rest:15,add:1,note:"痛みのない範囲でゆっくり。骨折・ギプス中は行わない"},
+    {n:"足指のグーパー",fig:"sit_long",ty:"time",sets:2,work:60,rest:15,add:1,note:"足の指を大きく開いて、にぎる"}]},
+   {name:"上半身",t:"15〜45分",mode:"seq",day:"A",exRest:60,items:[
     {n:"ダンベルフロアプレス",yt:"LT5scAMgLgQ",fig:"floor_press",ty:"rep",sets:3,reps:"10〜12回",rest:45},
     {n:"座ったショルダープレス",yt:"PHx4VD8G08A",fig:"seated_press",ty:"rep",sets:3,reps:"10〜12回",rest:45,note:"ベンチがなければ床や椅子に座って行う"},
     {n:"片膝ワンアームロー",yt:"DFGhPtlJyFs",fig:"row_kneel",ty:"rep",sets:3,reps:"左右10〜12回",rest:45,note:"動画はベンチを使っている。床に片膝をつく形に変え、足首は床に置くだけ"},
@@ -589,7 +607,7 @@ const TRAIN={
     {n:"ロシアンツイスト",yt:"ySMkR43ibQE",fig:"twist",ty:"time",work:45,rest:30,note:"かかとは床につけたまま行う"},
     {n:"膝つきプランク",yt:"UjdBxNmHpjs",fig:"knee_plank",ty:"time",work:45,rest:30},
     {n:"膝つきサイドプランク",yt:"WFATHtuGgH8",fig:"side_plank_k",ty:"time",work:45,rest:30,note:"左右交互に（1周ごとに向きを変える）"}]},
-   {name:"股関節・けがをしていない脚",t:"70〜85分",mode:"seq",exRest:45,items:[
+   {name:"股関節・けがをしていない脚",t:"70〜85分",mode:"seq",day:"B",exRest:45,items:[
     {n:"横向きの脚上げ",yt:"NXOP-cXcN_E",fig:"side_leg",ty:"rep",sets:2,reps:"12〜15回",rest:30,note:"ダンベルは太ももに乗せる"},
     {n:"グルートブリッジ",yt:"VVR4JUzNSdE",fig:"bridge",ty:"rep",sets:2,reps:"12〜15回",rest:30,note:"足首が痛ければ中止する"},
     {n:"うつ伏せでの脚上げ",yt:"7sMG5ZNfNuk",fig:"prone_leg",ty:"rep",sets:2,reps:"12〜15回",rest:30},
@@ -604,7 +622,40 @@ const TRAIN={
    {name:"クールダウン",t:"110〜120分",mode:"seq",exRest:10,items:[
     {n:"全身ストレッチ",yt:"NxNv5HLjs3I",fig:"stretch",ty:"time",sets:1,work:480,note:"足首を伸ばす動きは飛ばす"},
     {n:"足首を上げて休む",fig:"elevate_leg",ty:"time",sets:1,work:120,note:"クッションなどで足首を心臓より高くして休ませる"}]}
-  ]},
+  ],
+  ret:{note:"足首捻挫で、体重をかけて歩いても痛みが少なくなってきた時期。疲労骨折は医師の許可が出るまで「守る時期」を使う。",
+   cond:["痛みが10のうち3以下の範囲で、足首を動かし、体重をかけていく。","ジャンプ・ダッシュ・切り返しはまだしない。","腫れが増えたら「守る時期」に戻す。"],
+   blocks:[
+   {name:"ウォームアップ",t:"0〜10分",mode:"seq",exRest:15,items:[
+    {n:"足踏み",yt:"s4KS5EDnOrE",fig:"march",ty:"time",sets:1,work:240,note:"痛みが出ない範囲で体重をかける"},
+    {n:"寝た姿勢での股関節回し",yt:"74WjpJ4m6w4",fig:"hip_circle",ty:"time",sets:1,work:180}]},
+   {name:"足首のリハビリ",t:"10〜35分",mode:"seq",exRest:30,items:[
+    {n:"足首でアルファベットを書く",fig:"sit_long",ty:"time",sets:2,work:60,rest:15,add:1,note:"座って、足先でA〜Zを大きく書く"},
+    {n:"チューブで4方向",fig:"sit_long",ty:"rep",sets:3,reps:"各方向15回",rest:30,add:1,note:"上・下・内・外の4方向。チューブがなければタオルを手で引いて抵抗"},
+    {n:"両脚カーフレイズ",yt:"sGnxsF5d8MQ",fig:"calf1",ty:"rep",sets:3,reps:"15回",rest:45,add:1,note:"両脚で。痛みが出ない高さまで"},
+    {n:"片脚立ち",fig:"balance",ty:"time",sets:6,work:30,rest:15,add:1,note:"けがをしていない脚→けがをした脚の順に交互。目を開けて→慣れたら閉じて。壁のそばで"}]},
+   {name:"上半身",t:"35〜60分",mode:"seq",day:"A",exRest:60,items:[
+    {n:"ダンベルフロアプレス",yt:"LT5scAMgLgQ",fig:"floor_press",ty:"rep",sets:3,reps:"10〜12回",rest:45},
+    {n:"座ったショルダープレス",yt:"PHx4VD8G08A",fig:"seated_press",ty:"rep",sets:3,reps:"10〜12回",rest:45},
+    {n:"片膝ワンアームロー",yt:"DFGhPtlJyFs",fig:"row_kneel",ty:"rep",sets:3,reps:"左右10〜12回",rest:45},
+    {n:"フロアプルオーバー",yt:"6hlMKzdL_Xs",fig:"pullover",ty:"rep",sets:3,reps:"10〜12回",rest:45}]},
+   {name:"体幹",t:"60〜80分",mode:"circuit",rounds:3,roundRest:60,items:[
+    {n:"ダンベルクランチ",yt:"kRsXBpf1O68",fig:"crunch",ty:"time",work:45,rest:30},
+    {n:"デッドバグ",yt:"Wb7_mqepkfw",fig:"deadbug",ty:"time",work:45,rest:30,note:"ダンベルは両手で持つ"},
+    {n:"膝つきプランク",yt:"UjdBxNmHpjs",fig:"knee_plank",ty:"time",work:45,rest:30},
+    {n:"膝つきサイドプランク",yt:"WFATHtuGgH8",fig:"side_plank_k",ty:"time",work:45,rest:30}]},
+   {name:"股関節・脚",t:"80〜95分",mode:"seq",day:"B",exRest:45,items:[
+    {n:"横向きの脚上げ",yt:"NXOP-cXcN_E",fig:"side_leg",ty:"rep",sets:2,reps:"12〜15回",rest:30,note:"ダンベルは太ももに乗せる"},
+    {n:"グルートブリッジ",yt:"VVR4JUzNSdE",fig:"bridge",ty:"rep",sets:2,reps:"12〜15回",rest:30},
+    {n:"浅めのスクワット",fig:"squat",ty:"rep",sets:2,reps:"12回",rest:30,add:1,note:"両脚に均等に体重をかける。痛みがあればとばす"}]},
+   {name:"バスケ枠",t:"95〜110分",mode:"seq",exRest:30,items:[
+    {n:"その場ドリブル",fig:"dribble",ty:"time",sets:4,work:45,rest:15,bb:1,add:1,note:"立てるなら立って。痛ければ座って行う"},
+    {n:"壁パス",fig:"pass_sit",ty:"time",sets:4,work:45,rest:15,bb:1,add:1},
+    {n:"寝たままのシュートフォーム",fig:"lying_shot",ty:"time",sets:2,work:60,rest:20,bb:1,add:1}]},
+   {name:"クールダウン",t:"110〜120分",mode:"seq",exRest:10,items:[
+    {n:"全身ストレッチ",yt:"NxNv5HLjs3I",fig:"stretch",ty:"time",sets:1,work:420,note:"足首は痛くない範囲で"},
+    {n:"足首を上げて休む",fig:"elevate_leg",ty:"time",sets:1,work:120}]}
+  ]}},
  hand:{name:"片手が使えない",inj:"hand",icon:"✋",labels:["小指骨折","手指・手首の骨折","重い突き指"],src:"先生のメニュー（小指骨折）＋追加案",
   cond:["ダンベルは健側（けがをしていない側）の手だけで持つ。","患側の手は握らない・手をつかない。","人からのパスは受けない（ボールが当たると危ない）。"],
   later:"ジャンプ・ダッシュ・レイアップなど「許可が必要」の種目は、医師・トレーナーの許可が出てから行います。",
@@ -613,7 +664,10 @@ const TRAIN={
     {n:"足踏み・ステップタッチ",yt:"s4KS5EDnOrE",fig:"march",ty:"time",sets:1,work:180},
     {n:"股関節と肩のストレッチ",fig:"hip_sh",ty:"time",sets:1,work:180,note:"患側の手で体を支えたり、引っぱったりしない"},
     {n:"反応トレーニング",fig:"ready",ty:"time",sets:3,work:30,rest:30,react:1,bb:1,add:1,note:"画面に出た方向へすばやく体を向ける（右・左・前・後ろ）。手は使わない"}]},
-   {name:"下半身",t:"10〜45分",mode:"seq",exRest:60,items:[
+   {name:"患部のリハビリ",t:"（許可制）",mode:"seq",rehab:1,exRest:15,items:[
+    {n:"固定していない関節を動かす",fig:"stand_elbow",ty:"time",sets:2,work:60,rest:15,add:1,note:"手首・ひじ・肩のうち、固定していない関節をゆっくり大きく動かす"},
+    {n:"ほかの指の曲げ伸ばし",fig:"stand_elbow",ty:"time",sets:2,work:60,rest:15,add:1,note:"けがをしていない指だけ。手は心臓より高くして行う"}]},
+   {name:"下半身",t:"10〜45分",mode:"seq",day:"B",exRest:60,items:[
     {n:"片手ゴブレットスクワット",yt:"YMlhhmdTPXE",fig:"goblet1",ty:"rep",sets:3,reps:"10〜15回",rest:45,note:"健側の手でダンベルを肩にかつぐ。患側の手は添えない（Claudeの提案で変更）"},
     {n:"ブルガリアンスクワット",yt:"hvEWYZSCjqU",fig:"bulgarian",ty:"rep",sets:3,reps:"左右10〜15回",rest:45,note:"ダンベルは健側の手だけ"},
     {n:"ワンアームルーマニアンデッドリフト",yt:"GaXELG1g_fs",fig:"rdl1",ty:"rep",sets:3,reps:"10〜15回",rest:45,note:"最初は両脚で立って行う"},
@@ -626,7 +680,7 @@ const TRAIN={
     {n:"デッドバグ",yt:"Wb7_mqepkfw",fig:"deadbug0",ty:"time",work:40,rest:30,note:"ダンベルは持たない"},
     {n:"レッグレイズ",yt:"JmG5MLaDS38",fig:"leg_raise",ty:"time",work:40,rest:30},
     {n:"スーツケースキャリー",yt:"y-hn_Ha1-RE",fig:"carry",ty:"time",work:40,rest:30,note:"健側の手でダンベルを持って歩く（英語の動画）"}]},
-   {name:"上半身（健側のみ）",t:"70〜85分",mode:"seq",exRest:30,items:[
+   {name:"上半身（健側のみ）",t:"70〜85分",mode:"seq",day:"A",exRest:30,items:[
     {n:"ワンアームロー",yt:"DFGhPtlJyFs",fig:"row_kneel",ty:"rep",sets:3,reps:"12回",rest:30,note:"健側のみ"},
     {n:"ワンアームショルダープレス",yt:"5EIL3fCeyZs",fig:"seated_press1",ty:"rep",sets:3,reps:"12回",rest:30,note:"健側のみ"},
     {n:"ワンアームフロアプレス",yt:"csvfESQaMeU",fig:"floor_press1",ty:"rep",sets:3,reps:"12回",rest:30,note:"健側のみ（英語の動画）"},
@@ -659,25 +713,30 @@ const TRAIN={
    {name:"柔らかさ",t:"15〜35分",mode:"seq",exRest:20,items:[
     {n:"もも裏のストレッチ（寝てタオル）",fig:"ham_stretch",ty:"time",sets:6,work:40,rest:10,add:1,note:"左右交互に3回ずつ。タオルを足裏にかけて脚を上げる。腰を丸めない"},
     {n:"もも前のストレッチ（横向き）",fig:"quad_str",ty:"time",sets:6,work:40,rest:10,add:1,note:"左右交互に3回ずつ。腰を反らさず、ひざを後ろに引くだけ"},
-    {n:"お尻のストレッチ（寝て）",fig:"hip_circle",ty:"time",sets:4,work:40,rest:10,add:1,note:"あおむけで片足をもう一方のひざに乗せ、太ももを胸に引き寄せる"}]},
+    {n:"お尻のストレッチ（寝て）",fig:"hip_circle",ty:"time",sets:4,work:40,rest:10,add:1,note:"あおむけで片足をもう一方のひざに乗せ、太ももを胸に引き寄せる"},
+    {n:"股関節の前のストレッチ",fig:"hipflex",ty:"time",sets:4,work:40,rest:10,add:1,note:"片ひざ立ちで、骨盤を後ろに傾けたまま（お尻をしめる）。腰を反らさない"}]},
+   {name:"患部のリハビリ",t:"（許可制）",mode:"seq",rehab:1,exRest:15,items:[
+    {n:"ドローイン",fig:"lie_knees",ty:"rep",sets:3,reps:"10秒×10回",rest:20,add:1,note:"あおむけでお腹をへこませたまま10秒。息は止めない"},
+    {n:"骨盤の前後傾（小さく）",fig:"lie_knees",ty:"rep",sets:2,reps:"10回",rest:20,add:1,note:"痛くない範囲で小さく。腰を反らしすぎない"}]},
    {name:"体幹（反らさない）",t:"35〜60分",mode:"circuit",rounds:3,roundRest:60,items:[
     {n:"デッドバグ",yt:"Wb7_mqepkfw",fig:"deadbug0",ty:"time",work:30,rest:30,note:"腰を床に押しつけたまま。腰が浮いたらそこで止める"},
     {n:"膝つきプランク",yt:"UjdBxNmHpjs",fig:"knee_plank",ty:"time",work:30,rest:30,note:"腰が反ったら止める"},
     {n:"膝つきサイドプランク",yt:"WFATHtuGgH8",fig:"side_plank_k",ty:"time",work:30,rest:30},
     {n:"バードドッグ",fig:"bird_dog",ty:"time",work:30,rest:30,add:1,note:"手と脚は床と平行まで。上げすぎると腰が反る"}]},
-   {name:"上半身",t:"60〜85分",mode:"seq",exRest:60,items:[
+   {name:"上半身",t:"60〜85分",mode:"seq",day:"A",exRest:60,items:[
     {n:"ダンベルフロアプレス",yt:"LT5scAMgLgQ",fig:"floor_press",ty:"rep",sets:3,reps:"10〜12回",rest:45},
     {n:"座ったアームカール",yt:"570A0iYvdu4",fig:"seated_curl",ty:"rep",sets:3,reps:"10〜12回",rest:45},
     {n:"トライセプスエクステンション",yt:"8uHbpI5LQ9c",fig:"tricep",ty:"rep",sets:3,reps:"10〜12回",rest:45,note:"寝て行う（座ると腰が反りやすい）"},
     {n:"壁プッシュアップ",fig:"wall_push",ty:"rep",sets:3,reps:"12〜15回",rest:45,add:1,note:"体はまっすぐ。お腹を落とさない"}]},
-   {name:"下半身（軽く）",t:"85〜105分",mode:"seq",exRest:45,items:[
+   {name:"下半身（軽く）",t:"85〜100分",mode:"seq",day:"B",exRest:45,items:[
     {n:"横向きの脚上げ",yt:"NXOP-cXcN_E",fig:"side_leg",ty:"rep",sets:2,reps:"12〜15回",rest:30},
     {n:"横向き内もも上げ",fig:"adductor",ty:"rep",sets:2,reps:"15回",rest:30,add:1},
     {n:"浅めのスクワット",yt:"YMlhhmdTPXE",fig:"squat",ty:"rep",sets:2,reps:"12〜15回",rest:30,note:"浅く。お尻を突き出して腰を反らさない"},
     {n:"カーフレイズ",yt:"sGnxsF5d8MQ",fig:"calf1",ty:"rep",sets:2,reps:"15回",rest:30,note:"両脚で行ってよい"}]},
-   {name:"バスケ枠",t:"105〜115分",mode:"seq",exRest:30,items:[
-    {n:"座ったままのドリブル",fig:"dribble_sit",ty:"time",sets:4,work:45,rest:15,bb:1,add:1,note:"背もたれに寄りかからず、背すじをまっすぐ"},
-    {n:"ゴール下のフォームシュート",fig:"shot_feet",ty:"time",sets:3,work:60,rest:30,bb:1,add:1,note:"ジャンプなし・近距離だけ。体育館が使える日に"}]},
+   {name:"心肺",t:"100〜110分",mode:"seq",exRest:15,items:[
+    {n:"エアロバイク",fig:"bike",ty:"time",sets:1,work:480,add:1,permit:1,note:"背すじをまっすぐ、軽めの負荷で。ハンドルに前かがみにならない"}]},
+   {name:"バスケ枠",t:"110〜115分",mode:"seq",exRest:30,items:[
+    {n:"座ったままのドリブル",fig:"dribble_sit",ty:"time",sets:4,work:45,rest:15,bb:1,add:1,note:"背もたれに寄りかからず、背すじをまっすぐ"}]},
    {name:"クールダウン",t:"115〜120分",mode:"seq",exRest:10,items:[
     {n:"全身ストレッチ",yt:"NxNv5HLjs3I",fig:"stretch",ty:"time",sets:1,work:300,note:"腰を反らすストレッチはとばす"}]}
   ]},
@@ -689,14 +748,17 @@ const TRAIN={
     {n:"足踏み・ステップタッチ",yt:"s4KS5EDnOrE",fig:"march",ty:"time",sets:1,work:240},
     {n:"寝た姿勢での股関節回し",yt:"74WjpJ4m6w4",fig:"hip_circle",ty:"time",sets:1,work:180},
     {n:"股関節と肩のストレッチ",fig:"hip_sh",ty:"time",sets:1,work:240,note:"痛くない範囲で"}]},
+   {name:"患部のリハビリ",t:"（許可制）",mode:"seq",rehab:1,exRest:15,items:[
+    {n:"太ももに力を入れる（セッティング）",fig:"lie_flat",ty:"rep",sets:3,reps:"5秒×10回",rest:20,add:1,note:"ひざ裏の下にタオルを置き、つぶすように5秒"}]},
    {name:"ひざ（止めて耐える）",t:"15〜35分",mode:"seq",exRest:60,items:[
     {n:"ウォールシット",fig:"wall_sit",ty:"time",sets:5,work:45,rest:60,add:1,note:"浅めに座る。痛みが10のうち3を超えたら、もっと浅くする"},
-    {n:"脚まっすぐ上げ",fig:"slr",ty:"rep",sets:3,reps:"左右12回",rest:45,add:1,note:"ひざを伸ばしたまま、反対の脚の太ももの高さまで上げる"}]},
-   {name:"お尻・もも裏",t:"35〜55分",mode:"seq",exRest:60,items:[
+    {n:"脚まっすぐ上げ",fig:"slr",ty:"rep",sets:3,reps:"左右12回",rest:45,add:1,note:"ひざを伸ばしたまま、反対の脚の太ももの高さまで上げる"},
+    {n:"片脚立ち",fig:"balance",ty:"time",sets:4,work:30,rest:15,add:1,note:"左右交互。目を開けて→慣れたら閉じて。壁のそばで"}]},
+   {name:"お尻・もも裏",t:"35〜55分",mode:"seq",day:"B",exRest:60,items:[
     {n:"グルートブリッジ",yt:"VVR4JUzNSdE",fig:"bridge",ty:"rep",sets:3,reps:"12〜15回",rest:45},
     {n:"ワンアームルーマニアンデッドリフト",yt:"GaXELG1g_fs",fig:"rdl1",ty:"rep",sets:3,reps:"12回",rest:45,note:"ひざを前に出しすぎない。最初は両脚で"},
     {n:"横向きの脚上げ",yt:"NXOP-cXcN_E",fig:"side_leg",ty:"rep",sets:3,reps:"15回",rest:45}]},
-   {name:"上半身",t:"55〜80分",mode:"seq",exRest:60,items:[
+   {name:"上半身",t:"55〜80分",mode:"seq",day:"A",exRest:60,items:[
     {n:"ダンベルフロアプレス",yt:"LT5scAMgLgQ",fig:"floor_press",ty:"rep",sets:3,reps:"10〜12回",rest:45},
     {n:"座ったショルダープレス",yt:"PHx4VD8G08A",fig:"seated_press",ty:"rep",sets:3,reps:"10〜12回",rest:45},
     {n:"ワンアームロー",yt:"DFGhPtlJyFs",fig:"row_kneel",ty:"rep",sets:3,reps:"左右10〜12回",rest:45,note:"痛いひざは床につかない"},
@@ -713,7 +775,39 @@ const TRAIN={
    {name:"クールダウン",t:"112〜120分",mode:"seq",exRest:10,items:[
     {n:"全身ストレッチ",yt:"NxNv5HLjs3I",fig:"stretch",ty:"time",sets:1,work:300},
     {n:"もも前のストレッチ（横向き）",fig:"quad_str",ty:"time",sets:2,work:40,rest:10,note:"左右1回ずつ。オスグッドの人は特にていねいに"}]}
-  ]},
+  ],
+  ret:{note:"日常生活でひざが痛まず、ウォールシットが楽にできるようになった時期。ACLは病院の許可と指導が前提。",
+   cond:["痛みは10のうち3以下。次の日に痛みが増えたら「守る時期」に戻す。","ジャンプは「低いジャンプと着地」だけ（許可制）。","ACLは着地の形を理学療法士に見てもらう。"],
+   blocks:[
+   {name:"ウォームアップ",t:"0〜10分",mode:"seq",exRest:15,items:[
+    {n:"足踏み・ステップタッチ",yt:"s4KS5EDnOrE",fig:"march",ty:"time",sets:1,work:240},
+    {n:"股関節と肩のストレッチ",fig:"hip_sh",ty:"time",sets:1,work:180}]},
+   {name:"ひざ（ゆっくり動かす）",t:"10〜40分",mode:"seq",exRest:60,items:[
+    {n:"ゆっくりスクワット",fig:"squat",ty:"rep",sets:4,reps:"8回（3秒で下ろす）",rest:90,add:1,note:"下ろすのに3秒、上げるのに3秒。ひざがつま先より内側に入らない"},
+    {n:"片脚で椅子から立つ",fig:"squat",ty:"rep",sets:3,reps:"左右8回",rest:60,add:1,note:"高めの椅子から。痛みが3を超えたら両脚に戻す"},
+    {n:"片脚カーフレイズ",yt:"sGnxsF5d8MQ",fig:"calf1",ty:"rep",sets:3,reps:"左右15回",rest:45,add:1},
+    {n:"片脚立ち",fig:"balance",ty:"time",sets:6,work:30,rest:15,add:1,note:"左右交互。目を開けて→閉じて"}]},
+   {name:"着地",t:"40〜50分",mode:"seq",exRest:30,items:[
+    {n:"低いジャンプと着地",fig:"jump",ty:"time",sets:5,work:30,rest:60,add:1,permit:1,note:"両脚で低く跳び、ひざを軽く曲げてピタッと止まる。ひざが内に入らない"}]},
+   {name:"お尻・もも裏",t:"50〜65分",mode:"seq",day:"B",exRest:45,items:[
+    {n:"グルートブリッジ",yt:"VVR4JUzNSdE",fig:"bridge",ty:"rep",sets:3,reps:"12〜15回",rest:45},
+    {n:"ワンアームルーマニアンデッドリフト",yt:"GaXELG1g_fs",fig:"rdl1",ty:"rep",sets:3,reps:"12回",rest:45}]},
+   {name:"上半身",t:"65〜85分",mode:"seq",day:"A",exRest:60,items:[
+    {n:"ダンベルフロアプレス",yt:"LT5scAMgLgQ",fig:"floor_press",ty:"rep",sets:3,reps:"10〜12回",rest:45},
+    {n:"座ったショルダープレス",yt:"PHx4VD8G08A",fig:"seated_press",ty:"rep",sets:3,reps:"10〜12回",rest:45},
+    {n:"ワンアームロー",yt:"DFGhPtlJyFs",fig:"row_kneel",ty:"rep",sets:3,reps:"左右10〜12回",rest:45}]},
+   {name:"体幹",t:"85〜100分",mode:"circuit",rounds:3,roundRest:60,items:[
+    {n:"肘をつくプランク",yt:"HgNFF7pFZSU",fig:"elbow_plank",ty:"time",work:40,rest:20},
+    {n:"肘をつくサイドプランク",yt:"z_X1eVmll-w",fig:"side_plank",ty:"time",work:40,rest:20},
+    {n:"デッドバグ",yt:"Wb7_mqepkfw",fig:"deadbug0",ty:"time",work:40,rest:20}]},
+   {name:"バスケ枠",t:"100〜112分",mode:"seq",exRest:30,items:[
+    {n:"その場ドリブル",fig:"dribble",ty:"time",sets:4,work:45,rest:15,bb:1,add:1},
+    {n:"シュートの足（ボールなし）",fig:"shot_feet",ty:"time",sets:3,work:45,rest:15,bb:1,add:1,note:"ステップの足だけ。跳ばない"},
+    {n:"ゴール下のフォームシュート",fig:"shot_feet",ty:"time",sets:2,work:60,rest:30,bb:1,add:1,note:"ジャンプなし。体育館が使える日に"}]},
+   {name:"クールダウン",t:"112〜120分",mode:"seq",exRest:10,items:[
+    {n:"全身ストレッチ",yt:"NxNv5HLjs3I",fig:"stretch",ty:"time",sets:1,work:300},
+    {n:"もも前のストレッチ（横向き）",fig:"quad_str",ty:"time",sets:2,work:40,rest:10}]}
+  ]}},
  arm:{name:"腕を上げられない",inj:"arm",icon:"💪",labels:["肩の脱臼","肩のけが"],src:"Claude案（先生確認待ち）",
   cond:["患側の腕を肩より上に上げない・後ろに引かない・腕で体を支えない。","ダンベルは健側の手だけで持つ。","人と接触する練習はしない。三角巾や装具は医師の指示どおり。"],
   later:"スケーター・スライドなど転びやすい種目は、許可が出てから行います。",
@@ -721,7 +815,10 @@ const TRAIN={
    {name:"ウォームアップ",t:"0〜15分",mode:"seq",exRest:15,items:[
     {n:"足踏み・ステップタッチ",yt:"s4KS5EDnOrE",fig:"march",ty:"time",sets:1,work:300,note:"患側の腕は体の横に固定"},
     {n:"寝た姿勢での股関節回し",yt:"74WjpJ4m6w4",fig:"hip_circle",ty:"time",sets:1,work:240}]},
-   {name:"下半身",t:"15〜50分",mode:"seq",exRest:60,items:[
+   {name:"患部のリハビリ",t:"（許可制）",mode:"seq",rehab:1,exRest:15,items:[
+    {n:"壁を押す（内向き・外向き）",fig:"stand_elbow",ty:"rep",sets:3,reps:"10秒×5回",rest:30,add:1,note:"ひじを90度に曲げ、腕は体の横につけたまま。手の甲・手のひらで壁を押す。痛みが出ない強さで"},
+    {n:"肩甲骨を寄せる",fig:"stand_elbow",ty:"rep",sets:3,reps:"10回",rest:20,add:1,note:"腕は体の横。肩をすくめずに、肩甲骨を背中の中心に寄せて5秒"}]},
+   {name:"下半身",t:"15〜50分",mode:"seq",day:"B",exRest:60,items:[
     {n:"自重スクワット",fig:"squat",ty:"rep",sets:3,reps:"15回",rest:45,note:"腕は前に出さず、体の横に"},
     {n:"リバースランジ",yt:"G1oPSwAJH_Q",fig:"rev_lunge",ty:"rep",sets:3,reps:"左右12回",rest:45,note:"ダンベルは健側の手だけ"},
     {n:"ワンアームルーマニアンデッドリフト",yt:"GaXELG1g_fs",fig:"rdl1",ty:"rep",sets:3,reps:"12回",rest:45,note:"健側の手で持つ"},
@@ -731,7 +828,7 @@ const TRAIN={
     {n:"デッドバグ（脚だけ）",yt:"Wb7_mqepkfw",fig:"deadbug0",ty:"time",work:40,rest:20,note:"患側の腕は床に置いたまま、脚だけ動かす"},
     {n:"レッグレイズ",yt:"JmG5MLaDS38",fig:"leg_raise",ty:"time",work:40,rest:20},
     {n:"グルートブリッジ",yt:"VVR4JUzNSdE",fig:"bridge",ty:"time",work:40,rest:20,note:"プランク・腕立ての形はしない"}]},
-   {name:"健側の腕",t:"70〜85分",mode:"seq",exRest:30,items:[
+   {name:"健側の腕",t:"70〜85分",mode:"seq",day:"A",exRest:30,items:[
     {n:"ワンアームロー",yt:"DFGhPtlJyFs",fig:"row_kneel",ty:"rep",sets:3,reps:"12回",rest:30,note:"健側のみ。患側の手はひざに置くだけ"},
     {n:"アームカール",yt:"570A0iYvdu4",fig:"curl1",ty:"rep",sets:3,reps:"12回",rest:30,note:"健側のみ"},
     {n:"ワンアームフロアプレス",yt:"csvfESQaMeU",fig:"floor_press1",ty:"rep",sets:3,reps:"12回",rest:30,note:"健側のみ（英語の動画）"}]},
@@ -747,56 +844,71 @@ const TRAIN={
 };
 const TR_WEIGHT="重さの目安　上半身：10〜12回で「あと2回できる」と感じる重さ／下半身・体幹：フォームを崩さずに15回できる重さ";
 const REP_SEC=55;
-let tr={view:"home",cs:null,permit:false,ok:false,s:null,opt:(()=>{try{return JSON.parse(localStorage.getItem("tn-tr-opt")||'{"snd":true,"voice":true}')}catch(e){return{snd:true,voice:true}}})()};
+let tr={view:"home",cs:null,permit:false,rehab:false,ok:false,stage:"pro",day:"A",p0:null,s:null,opt:(()=>{try{return JSON.parse(localStorage.getItem("tn-tr-opt")||'{"snd":true,"voice":true}')}catch(e){return{snd:true,voice:true}}})()};
 const trSaveOpt=()=>{try{localStorage.setItem("tn-tr-opt",JSON.stringify(tr.opt))}catch(e){}};
 const trLog=()=>{try{return JSON.parse(localStorage.getItem("tn-tr-log")||"[]")}catch(e){return[]}};
+const trSaveLog=l=>{try{localStorage.setItem("tn-tr-log",JSON.stringify(l.slice(-30)))}catch(e){}};
 const tfmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-const useIt=(ex,permit)=>!ex.permit||permit;
+const useIt=ex=>!ex.permit||tr.permit;
+const useB=b=>!b.rehab||tr.rehab;
+const blocksOf=c=>tr.stage==="ret"&&c.ret?c.ret.blocks:c.blocks;
+const condOf=c=>tr.stage==="ret"&&c.ret?c.ret.cond:c.cond;
+const isLight=b=>b.day&&b.day!==tr.day;
+const DAYS={A:"A日（上半身を多め）",B:"B日（下半身を多め）"};
 
-function trSteps(c,permit,fromBlock){
-  const out=[];const B=TRAIN[c].blocks;
-  B.forEach((b,bi)=>{if(bi<fromBlock)return;
-    const items=b.items.filter(x=>useIt(x,permit));if(!items.length)return;
+function trSteps(c,fromBlock){
+  const out=[];
+  blocksOf(c).forEach((b,bi)=>{if(bi<fromBlock||!useB(b))return;
+    const items=b.items.filter(useIt);if(!items.length)return;
+    const light=isLight(b),rounds=light?1:b.rounds;
     if(out.length)out.push({k:"rest",sec:30,why:"次は「"+b.name+"」"});
-    const W=(ex,set,sets,round)=>out.push({k:"work",ex,set,sets,round,rounds:b.rounds,bi,sec:ex.ty==="time"?ex.work:null});
-    if(b.mode==="circuit"){for(let r=1;r<=b.rounds;r++){items.forEach((ex,i)=>{W(ex,r,b.rounds,r);if(i<items.length-1)out.push({k:"rest",sec:ex.rest||20})});if(r<b.rounds)out.push({k:"rest",sec:b.roundRest,why:"次の周へ"})}}
-    else items.forEach((ex,i)=>{for(let s=1;s<=(ex.sets||1);s++){W(ex,s,ex.sets||1);if(s<(ex.sets||1)&&ex.rest)out.push({k:"rest",sec:ex.rest})}if(i<items.length-1&&b.exRest)out.push({k:"rest",sec:b.exRest})});
+    const W=(ex,set,sets,round)=>out.push({k:"work",ex,set,sets,round,rounds:b.mode==="circuit"?rounds:null,blk:b,light,sec:ex.ty==="time"?ex.work:null});
+    if(b.mode==="circuit"){for(let r=1;r<=rounds;r++){items.forEach((ex,i)=>{W(ex,r,rounds,r);if(i<items.length-1)out.push({k:"rest",sec:ex.rest||20})});if(r<rounds)out.push({k:"rest",sec:b.roundRest,why:"次の周へ"})}}
+    else items.forEach((ex,i)=>{const n=light?1:(ex.sets||1);for(let s=1;s<=n;s++){W(ex,s,n);if(s<n&&ex.rest)out.push({k:"rest",sec:ex.rest})}if(i<items.length-1&&b.exRest)out.push({k:"rest",sec:b.exRest})});
   });
-  // 休憩の「次」を埋める
   for(let i=0;i<out.length;i++)if(out[i].k==="rest")out[i].next=out.slice(i+1).find(x=>x.k==="work");
   out.forEach(x=>x.est=x.sec||REP_SEC);
   return out;
 }
 const trTotal=st=>st.reduce((a,x)=>a+x.est,0);
 const pills=ex=>`${ex.bb?'<span class="pill p-now">バスケ</span>':""}${ex.add?'<span class="pill p-on">追加</span>':""}${ex.permit?'<span class="pill p-fix">許可が必要</span>':""}`;
-const amount=(ex,b)=>ex.ty==="rep"?`${ex.reps}×${ex.sets}セット`:b&&b.mode==="circuit"?`${ex.work}秒×${b.rounds}周`:ex.sets>1?`${ex.work}秒×${ex.sets}${ex.rest?"（休み"+ex.rest+"秒）":""}`:tfmt(ex.work).replace(/^(\d+):00$/,"$1分");
+const amount=(ex,b)=>{const L=isLight(b);return ex.ty==="rep"?`${ex.reps}×${L?1:ex.sets}セット`:b.mode==="circuit"?`${ex.work}秒×${L?1:b.rounds}周`:(ex.sets>1&&!L)?`${ex.work}秒×${ex.sets}${ex.rest?"（休み"+ex.rest+"秒）":""}`:L&&ex.sets>1?`${ex.work}秒×1`:tfmt(ex.work).replace(/^(\d+):00$/,"$1分")};
+const painRow=(key,val)=>`<div class="trp" role="group">${[...Array(11).keys()].map(v=>`<button data-tr="${key}" data-v="${v}" aria-pressed="${val===v}" class="${v>=5?"hi":v>=4?"mid":""}">${v}</button>`).join("")}</div><div class="trpl"><span>0 痛くない</span><span>10 がまんできない</span></div>`;
+const seg=(key,opts,cur)=>`<div class="seg" style="grid-template-columns:repeat(${opts.length},minmax(0,1fr))">${opts.map(([k,l])=>`<button data-tr="${key}" data-v="${k}" aria-selected="${cur===k}">${l}</button>`).join("")}</div>`;
 
 function train(){
   if(tr.s&&!tr.s.done)return trRun();
   if(tr.view==="case")return trCase();
-  const log=trLog().slice(-5).reverse();
+  const log=trLog().slice(-6).reverse();
   view.innerHTML=`<h2>トレーニング</h2>
   <p>けがで練習に入れない期間の、約2時間のメニューです。「何が使えないか」の型を選ぶと、図とタイマーで順番に進められます。</p>
-  <div class="trsafe"><b>始める前に</b><ul><li>医師・トレーナー・先生に「やってよい範囲」を確認する</li><li>痛み・腫れ・しびれが出たらすぐ中止し、先生に伝える</li><li>けがをした部位に体重をかけない・ひねらない</li></ul></div>
-  <div class="grid">${Object.entries(TRAIN).map(([k,c])=>`<button class="card trcase" data-tr="case" data-c="${k}"><span class="tri">${c.icon}</span><b>${esc(c.name)}</b><small>例：${c.labels.map(esc).join("・")}</small><br><small>約2時間　${esc(c.src)}</small></button>`).join("")}</div>
+  <div class="trsafe"><b>始める前に</b><ul><li>医師・トレーナー・先生に「やってよい範囲」を確認する</li><li>痛み・腫れ・しびれが出たらすぐ中止し、先生に伝える</li><li>運動中の痛みは10のうち3まで。次の朝に痛みが増えていたら、量を減らすか休む</li></ul></div>
+  <div class="grid">${Object.entries(TRAIN).map(([k,c])=>`<button class="card trcase" data-tr="case" data-c="${k}"><span class="tri">${c.icon}</span><b>${esc(c.name)}</b><small>例：${c.labels.map(esc).join("・")}</small><br><small>約2時間${c.ret?"　守る時期／戻す時期":""}　${esc(c.src)}</small></button>`).join("")}</div>
   <p class="note">自分のけががどの型か分からないときは、先生かトレーナーに聞いてください。</p>
-  ${log.length?`<h3>この端末の記録</h3><ul class="trlog">${log.map(l=>`<li>${esc(l.d)}　${esc(TRAIN[l.c]?TRAIN[l.c].name:l.c)}　${l.min}分${l.end?"（途中で終了）":"（完了）"}</li>`).join("")}</ul>`:""}`;
+  ${log.length?`<h3>この端末の記録</h3><ul class="trlog">${log.map(l=>`<li>${esc(l.d)}　${esc(TRAIN[l.c]?TRAIN[l.c].name:l.c)}${l.stage==="ret"?"（戻す時期）":""}${l.day?"・"+l.day+"日":""}　${l.min}分${l.end?"（途中で終了）":""}${l.p0!=null?`　痛み ${l.p0}→${l.p1!=null?l.p1:"?"}`:""}</li>`).join("")}</ul>`:""}`;
 }
 function trCase(){
-  const c=TRAIN[tr.cs],st=trSteps(tr.cs,tr.permit,0),hasPermit=c.blocks.some(b=>b.items.some(x=>x.permit));
+  const c=TRAIN[tr.cs],B=blocksOf(c),st=trSteps(c,0);
+  const hasPermit=B.some(b=>b.items.some(x=>x.permit)),hasRehab=B.some(b=>b.rehab),canGo=tr.ok&&tr.p0!=null&&tr.p0<5;
   view.innerHTML=`<button class="back" data-tr="home">← 型を選び直す</button>
   <h2 style="margin-top:4px">${c.icon} ${esc(c.name)}</h2><p class="note" style="margin-top:-6px">こんなけがの人向け：${c.labels.map(esc).join("、")}</p>
-  <div class="trsafe"><ul>${c.cond.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="note" style="margin:6px 0 0">${esc(TR_WEIGHT)}</p></div>
+  ${c.ret?`<h3>今の時期</h3>${seg("stage",[["pro","守る時期"],["ret","戻す時期"]],tr.stage)}${tr.stage==="ret"?`<p class="note" style="margin-top:-4px">${esc(c.ret.note)}</p>`:'<p class="note" style="margin-top:-4px">けがをした直後や、体重をかけると痛い時期。迷ったら先生・トレーナーに聞く。</p>'}`:""}
+  <div class="trsafe"><ul>${condOf(c).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="note" style="margin:6px 0 0">${esc(TR_WEIGHT)}</p></div>
+  <h3>今日は</h3>${seg("day",[["A",DAYS.A],["B",DAYS.B]],tr.day)}<p class="note" style="margin-top:-4px">同じ部位の筋トレは1日おきに。A日とB日を交互に行い、少ない方は1セットだけにします。</p>
+  <h3>今の痛み（けがをした部位）</h3>${painRow("p0",tr.p0)}
+  ${tr.p0!=null&&tr.p0>=5?'<p class="trwarn">痛みが5以上のときは、今日はトレーニングをせず休み、先生に伝えてください。</p>':""}
   <label class="trchk"><input type="checkbox" id="trOk" ${tr.ok?"checked":""}> 医師・トレーナー・先生に、このメニューをやってよいと確認した</label>
+  ${hasRehab?`<label class="trchk"><input type="checkbox" id="trRh" ${tr.rehab?"checked":""}> 「患部のリハビリ」も、医師・理学療法士・トレーナーにやってよいと言われている（チェックしないと、とばします）</label>`:""}
   ${hasPermit?`<label class="trchk"><input type="checkbox" id="trPm" ${tr.permit?"checked":""}> 「許可が必要」の種目も、医師・トレーナーの許可が出ている（チェックしないと、その種目はとばします）</label>`:""}
-  <button class="btn trgo" data-tr="start" data-b="0" ${tr.ok?"":"disabled"}>▶ 最初から始める（約${Math.round(trTotal(st)/60)}分）</button>
-  <p class="note">${esc(c.later)}</p>
-  ${c.blocks.map((b,bi)=>`<section class="trblk"><div class="trbh"><span class="trt">${esc(b.t)}</span><b>${esc(b.name)}</b><small>${b.mode==="circuit"?`${b.items.length}種目を${b.rounds}周`:""}</small><button class="trfrom" data-tr="start" data-b="${bi}" ${tr.ok?"":"disabled"}>ここから ▶</button></div>
-   ${b.items.map(ex=>`<details class="trex${useIt(ex,tr.permit)?"":" skip"}"><summary><span>${esc(ex.n)}</span><small>${amount(ex,b)}</small>${pills(ex)}</summary>
+  <button class="btn trgo" data-tr="start" data-b="0" ${canGo?"":"disabled"}>▶ 最初から始める（約${Math.round(trTotal(st)/60)}分）</button>
+  ${!canGo&&tr.p0==null?'<p class="note">今の痛みを選び、確認にチェックを入れると始められます。</p>':""}
+  ${tr.stage==="ret"&&c.ret?"":`<p class="note">${esc(c.later)}</p>`}
+  ${B.map((b,bi)=>`<section class="trblk${useB(b)?"":" skipb"}"><div class="trbh"><span class="trt">${esc(b.t)}</span><b>${esc(b.name)}</b><small>${b.mode==="circuit"?`${b.items.length}種目を${isLight(b)?1:b.rounds}周`:""}${isLight(b)?"（今日は軽め）":""}${b.rehab&&!tr.rehab?"（許可が必要）":""}</small><button class="trfrom" data-tr="start" data-b="${bi}" ${canGo&&useB(b)?"":"disabled"}>ここから ▶</button></div>
+   ${b.items.map(ex=>`<details class="trex${useIt(ex)&&useB(b)?"":" skip"}"><summary><span>${esc(ex.n)}</span><small>${amount(ex,b)}</small>${pills(ex)}</summary>
     ${figSVG(ex.fig,c.inj)}${ex.note?`<p class="trnote">⚠ ${esc(ex.note)}</p>`:""}${ex.yt?`<button class="mv" data-tr="video" data-yt="${ex.yt}" data-n="${esc(ex.n)}">▶ 参考動画を見る</button>`:'<p class="note">参考動画なし（図を見て行う）</p>'}</details>`).join("")}</section>`).join("")}
   <p class="note">図の赤い丸が、けがをしている部位です。参考動画はけがをしていない人向けのやり方を含みます。画面の⚠の注意を優先してください。</p>`;
-  const ok=$("#trOk");if(ok)ok.onchange=()=>{tr.ok=ok.checked;trCase()};
-  const pm=$("#trPm");if(pm)pm.onchange=()=>{tr.permit=pm.checked;trCase()};
+  const bind=(id,k)=>{const el=$("#"+id);if(el)el.onchange=()=>{tr[k]=el.checked;trCase()}};
+  bind("trOk","ok");bind("trPm","permit");bind("trRh","rehab");
   view.querySelectorAll("details.trex").forEach(d=>d.addEventListener("toggle",startFigs));
 }
 
@@ -809,8 +921,8 @@ async function lockOn(){try{if("wakeLock" in navigator&&!wlock){wlock=await navi
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&tr.s&&!tr.s.done)lockOn()});
 
 function trStart(bi){
-  const steps=trSteps(tr.cs,tr.permit,bi);
-  tr.s={c:tr.cs,steps,i:0,run:true,start:Date.now(),done:false,stopped:false,quiz:null,ans:false};
+  const c=TRAIN[tr.cs],steps=trSteps(c,bi);
+  tr.s={c:tr.cs,steps,i:0,run:true,start:Date.now(),done:false,stopped:false,quiz:null,ans:false,p0:tr.p0,stage:c.ret?tr.stage:null,day:tr.day};
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
   lockOn();trEnter(0);clearInterval(ttimer);ttimer=setInterval(trTick,250);
 }
@@ -844,7 +956,7 @@ function trReact(){const el=$("#trCue");if(!el)return;const now=Date.now();if(no
 function trRun(){
   const s=tr.s,c=TRAIN[s.c],st=s.steps[s.i];
   if(s.done){trDone();return}
-  const blk=st.k==="work"?c.blocks[st.bi]:null;
+  const blk=st.k==="work"?st.blk:null;
   const head=`<div class="trhead"><div class="trprog"><i id="trBar"></i></div><small id="trPT"></small></div>`;
   const ctl=`<div class="trctl"><button data-tr="prev" aria-label="前へ">◀</button><button data-tr="pause" class="pl">${s.run?"⏸ 一時停止":"▶ 再開"}</button><button data-tr="next" aria-label="次へ">▶▶</button></div>
    <div class="trctl2"><button data-tr="snd" aria-pressed="${tr.opt.snd}">音</button><button data-tr="voice" aria-pressed="${tr.opt.voice}">読み上げ</button><button data-tr="quit">終わる</button><button data-tr="pain" class="trpain">痛い・中止</button></div>`;
@@ -855,7 +967,7 @@ function trRun(){
     ${s.quiz?`<div class="trq"><small>休憩中のクイズ　この用語の意味は？</small><b>${esc(s.quiz.w)}</b>${s.ans?`<p>${esc(s.quiz.d)}</p>`:'<button class="mv" data-tr="ans">答えを見る</button>'}</div>`:""}${ctl}`;
   }else{const ex=st.ex;
     view.innerHTML=`${head}<div class="trwork"><p class="trlbl">${esc(blk.t)}　${esc(blk.name)}</p><h2>${esc(ex.n)}</h2>
-    <p class="trset">${st.rounds?`${st.round} / ${st.rounds} 周`:`${st.set} / ${st.sets} セット`}　${ex.ty==="rep"?esc(ex.reps):st.sec+"秒"}　${pills(ex)}</p>
+    <p class="trset">${st.light?"（軽め）":""}${st.rounds?`${st.round} / ${st.rounds} 周`:`${st.set} / ${st.sets} セット`}　${ex.ty==="rep"?esc(ex.reps):st.sec+"秒"}　${pills(ex)}</p>
     ${ex.react?`<div class="trcue" id="trCue"><span>●</span><small>準備</small></div>`:figSVG(ex.fig,c.inj)}
     ${ex.note?`<p class="trnote">⚠ ${esc(ex.note)}</p>`:""}
     ${ex.ty==="rep"?`<div class="trbig sm" id="trTime">0:00</div><button class="btn trdone" data-tr="next">✓ セット完了</button>`:`<div class="trbig" id="trTime">${tfmt(st.sec)}</div>`}
@@ -865,20 +977,25 @@ function trRun(){
 }
 function trFinish(stopped){const s=tr.s;s.done=true;s.stopped=stopped;clearInterval(ttimer);try{wlock&&wlock.release()}catch(e){}wlock=null;
   const min=Math.round((Date.now()-s.start)/60000),d=new Date();
-  const log=trLog();log.push({c:s.c,d:`${d.getMonth()+1}/${d.getDate()}`,min,end:stopped});try{localStorage.setItem("tn-tr-log",JSON.stringify(log.slice(-30)))}catch(e){}
+  const log=trLog();log.push({c:s.c,d:`${d.getMonth()+1}/${d.getDate()}`,min,end:stopped,p0:s.p0,p1:null,stage:s.stage,day:s.day});trSaveLog(log);
   if(!stopped){beep(988,.4);say("おつかれさまでした")}
   if(show.cur==="train")trDone();}
 function trDone(){const s=tr.s,c=TRAIN[s.c],min=Math.round((Date.now()-s.start)/60000);
   const names=[...new Set(s.steps.slice(0,s.stopped?s.i:s.steps.length).filter(x=>x.k==="work").map(x=>x.ex.n))];
   view.innerHTML=`<h2>${s.stopped?"今日はここまで":"おつかれさまでした！"}</h2>
   ${s.pain?`<div class="trsafe pain"><b>痛みが出たときは</b><ul><li>その部位を動かさず、冷やして休む</li><li>今日のうちに先生・トレーナーに伝える</li><li>同じ種目は、許可が出るまでとばす</li></ul></div>`:""}
-  <p>${esc(c.name)}のメニュー　${min}分　${names.length}種目</p><ul class="trlog">${names.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>
-  <p class="note">記録はこの端末にだけ保存されます。</p><button class="btn" data-tr="home">トレーニングのはじめに戻る</button>`;
-  tr.s=null;tr.view="home";}
+  <h3>終わったあとの痛み（けがをした部位）</h3><p class="note" style="margin-top:-4px">始める前は ${s.p0}。選ぶと記録されます。</p>${painRow("p1",null)}<p class="note" id="trP1"></p>
+  <p>${esc(c.name)}${s.stage==="ret"?"（戻す時期）":""}・${s.day}日　${min}分　${names.length}種目</p><ul class="trlog">${names.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>
+  <p class="note">次の朝に痛みが増えていたら、次回は量を減らすか休んでください。記録はこの端末にだけ保存されます。</p><button class="btn" data-tr="home">トレーニングのはじめに戻る</button>`;
+  tr.s=null;tr.view="home";tr.p0=null;tr.day=s.day==="A"?"B":"A";}
 function trClick(b){const a=b.dataset.tr,s=tr.s;
-  if(a==="case"){tr.cs=b.dataset.c;tr.view="case";tr.ok=false;tr.permit=false;trCase();window.scrollTo(0,0)}
+  if(a==="case"){tr.cs=b.dataset.c;tr.view="case";tr.ok=false;tr.permit=false;tr.rehab=false;tr.stage="pro";tr.p0=null;trCase();window.scrollTo(0,0)}
   else if(a==="home"){tr.view="home";train();window.scrollTo(0,0)}
-  else if(a==="start"){if(tr.ok){trStart(+b.dataset.b);window.scrollTo(0,0)}}
+  else if(a==="stage"||a==="day"){tr[a]=b.dataset.v;trCase()}
+  else if(a==="p0"){tr.p0=+b.dataset.v;const y=window.scrollY;trCase();window.scrollTo(0,y)}
+  else if(a==="p1"){const v=+b.dataset.v,log=trLog();if(log.length){log[log.length-1].p1=v;trSaveLog(log)}
+    b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));const m=$("#trP1");if(m)m.textContent=`記録しました（終わったあと ${v}）。`+(v>=5?"痛みが強いので、先生・トレーナーに伝えてください。":"")}
+  else if(a==="start"){if(tr.ok&&tr.p0!=null&&tr.p0<5){trStart(+b.dataset.b);window.scrollTo(0,0)}}
   else if(a==="video")openPlayer("ref",{title:b.dataset.n,url:YT(b.dataset.yt),memo:"参考動画です。けがをしていない人向けのやり方を含むので、アプリの⚠の注意を優先してください。"});
   else if(!s)return;
   else if(a==="pause"){s.run=!s.run;const st=s.steps[s.i];if(st.sec){if(s.run)s.endAt=Date.now()+s.left*1000}trRun()}
