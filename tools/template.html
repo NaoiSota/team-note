@@ -579,7 +579,7 @@ const YT=id=>"https://www.youtube.com/watch?v="+id;
 // ex: n=種目 yt=動画ID fig=図 ty=rep|time sets reps work rest note add=Claude追加 bb=バスケ permit=許可が必要 react=反応トレ
 const TRAIN={
  foot:{name:"足が使えない",inj:"foot",icon:"🦶",labels:["足首捻挫","足の疲労骨折（ジョーンズ骨折・すね）","ACL損傷の術後早期"],src:"先生のメニュー（足首捻挫）＋追加案",
-  cond:["足に体重をかけない。座る・寝る姿勢だけで行う。","痛み・腫れが出たら中止。","用具はダンベルだけ（バスケ枠はボール、ほかに椅子と壁を使う）。","ACL術後早期は病院のリハビリが最優先。このメニューは病院のメニューの合間に行う。"],
+  cond:["足に体重をかけない。座る・寝る姿勢だけで行う。","痛み・腫れが出たら中止。","用具はダンベルとチューブ（バスケ枠はボール、ほかに椅子と壁を使う）。","ACL術後早期は病院のリハビリが最優先。このメニューは病院のメニューの合間に行う。"],
   later:"足首を動かすリハビリは、許可が出たら「患部のリハビリ」と「戻す時期」で行います。",
   blocks:[
    {name:"ウォームアップ",t:"0〜15分",mode:"circuit",rounds:3,roundRest:30,items:[
@@ -626,7 +626,7 @@ const TRAIN={
     {n:"寝た姿勢での股関節回し",yt:"74WjpJ4m6w4",fig:"hip_circle",ty:"time",sets:1,work:180}]},
    {name:"足首のリハビリ",t:"10〜35分",mode:"seq",exRest:30,items:[
     {n:"足首でアルファベットを書く",fig:"sit_long",ty:"time",sets:2,work:60,rest:15,add:1,note:"座って、足先でA〜Zを大きく書く"},
-    {n:"足首の4方向（手で抵抗）",fig:"sit_long",ty:"rep",sets:3,reps:"各方向15回",rest:30,add:1,note:"上・下・内・外の4方向。自分の手で足先を押さえて、軽く抵抗をかける"},
+    {n:"チューブで足首の4方向",fig:"sit_long",ty:"rep",sets:3,reps:"各方向15回",rest:30,add:1,note:"上・下・内・外の4方向。チューブがないときは、自分の手で足先を押さえて抵抗をかける"},
     {n:"両脚カーフレイズ",yt:"sGnxsF5d8MQ",fig:"calf1",ty:"rep",sets:3,reps:"15回",rest:45,add:1,note:"両脚で。痛みが出ない高さまで"},
     {n:"片脚立ち",fig:"balance",ty:"time",sets:6,work:30,rest:15,add:1,note:"けがをしていない脚→けがをした脚の順に交互。目を開けて→慣れたら閉じて。壁のそばで"}]},
    {name:"上半身",t:"35〜60分",mode:"seq",day:"A",exRest:60,items:[
@@ -811,7 +811,7 @@ const TRAIN={
     {n:"足踏み・ステップタッチ",yt:"s4KS5EDnOrE",fig:"march",ty:"time",sets:1,work:300,note:"患側の腕は体の横に固定"},
     {n:"寝た姿勢での股関節回し",yt:"74WjpJ4m6w4",fig:"hip_circle",ty:"time",sets:1,work:240}]},
    {name:"患部のリハビリ",t:"（許可制）",mode:"seq",rehab:1,exRest:15,items:[
-    {n:"壁を押す（内向き・外向き）",fig:"stand_elbow",ty:"rep",sets:3,reps:"10秒×5回",rest:30,add:1,note:"ひじを90度に曲げ、腕は体の横につけたまま。手の甲・手のひらで壁を押す。痛みが出ない強さで"},
+    {n:"壁を押す（内向き・外向き）",fig:"stand_elbow",ty:"rep",sets:3,reps:"10秒×5回",rest:30,add:1,note:"ひじを90度に曲げ、腕は体の横につけたまま。手の甲・手のひらで壁を押す。痛みが出ない強さで。慣れたら、理学療法士・トレーナーの指示でチューブを使った内向き・外向きに進める"},
     {n:"肩甲骨を寄せる",fig:"stand_elbow",ty:"rep",sets:3,reps:"10回",rest:20,add:1,note:"腕は体の横。肩をすくめずに、肩甲骨を背中の中心に寄せて5秒"}]},
    {name:"下半身",t:"15〜50分",mode:"seq",day:"B",exRest:60,items:[
     {n:"自重スクワット",fig:"squat",ty:"rep",sets:3,reps:"15回",rest:45,note:"腕は前に出さず、体の横に"},
