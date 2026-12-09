@@ -103,7 +103,75 @@ details.done .card{background:var(--bg)}
 .qbtns button.wrong{background:var(--or2);border-color:var(--or);color:var(--or)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .score{font-weight:700;color:var(--sub);font-size:14px}
+.anim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;--court:light-dark(#f3e3c8,#2a2318);--paint:light-dark(#e9cfa6,#3a2e1d);--cline:light-dark(#fff,#8a7a60)}
+.anim svg{width:100%;max-width:520px;display:block;margin:0 auto}
+.anim .po{fill:var(--or)}.anim .pt{fill:#fff;font:700 15px sans-serif;text-anchor:middle}
+.anim .px{fill:#1f4fa8}.anim .ptx{fill:#fff;font:700 12px sans-serif;text-anchor:middle}
+.anim .pb{fill:#c9500f;stroke:#1b1b1d;stroke-width:2}
+.anim .scr{stroke:#1b1b1d;stroke-width:5;stroke-linecap:round}
+.anim .to{stroke:var(--or);stroke-width:2.5;stroke-dasharray:6 4}.anim .tx{stroke:#1f4fa8;stroke-width:2;stroke-dasharray:3 4}
+.anim .tb{stroke:#1b1b1d;stroke-width:2;stroke-dasharray:2 5;fill:none}
+.anim .cap{font-size:16px;font-weight:700;margin:8px 4px;min-height:3em}
+.anim .ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.anim .ctl button{border:0;background:var(--line);border-radius:10px;min-height:44px;min-width:48px;font-weight:700;padding:0 14px}
+.anim .ctl .pl{background:var(--or);color:#fff;flex:1;max-width:220px}
+.anim .stepn{color:var(--sub);font-size:14px;margin-left:auto}
+.anim .legend{font-size:12px;color:var(--sub);margin:6px 4px 0}.legend .o{color:var(--or);font-weight:700}.legend .x{color:#1f4fa8;font-weight:700}.legend .s{font-weight:900}
+.mv{border:0;background:none;color:var(--bl);font-weight:700;padding:6px 0;min-height:36px}
+.seg.five{grid-template-columns:repeat(5,minmax(0,1fr))}.seg.five button{font-size:13px;padding:0 2px}
 @media(prefers-reduced-motion:no-preference){.card,.row{transition:border-color .15s}}
+.fig{width:100%;max-width:360px;display:block;margin:6px auto;background:var(--card);border-radius:12px}
+.ff{stroke:var(--line);stroke-width:2}.fp{stroke:var(--sub);stroke-width:4;fill:none;stroke-linecap:round;opacity:.6}.fc{fill:var(--line)}
+.fl{stroke:var(--ink);stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round}.fl.far{opacity:.35}
+.fh{fill:var(--ink)}.fdb{stroke:var(--bl);stroke-width:3;fill:var(--bl)}.fball{fill:var(--or)}.finj{fill:none;stroke:#d92b2b;stroke-width:3}
+.trsafe{background:var(--or2);border-left:5px solid var(--or);border-radius:10px;padding:10px 14px;margin:12px 0}
+.trsafe ul{margin:4px 0 0;padding-left:1.2em}.trsafe li{margin:3px 0}
+.trsafe.pain{background:#fbe4e4;border-color:#d92b2b;color:#1b1b1d}
+.trcase .tri{font-size:30px;line-height:1}
+.trchk{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font-weight:700;font-size:15px}
+.trchk input{width:22px;height:22px;flex:none;margin-top:2px}
+.trgo{width:100%;font-size:18px;min-height:56px;margin:8px 0}
+.btn:disabled,.trfrom:disabled{opacity:.4;cursor:not-allowed}
+.trblk{margin-top:18px}
+.trbh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:6px}
+.trbh b{font-size:18px}.trbh small{color:var(--sub);font-size:13px}
+.trt{background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700}
+.trfrom{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:36px;padding:0 12px;font-size:13px;font-weight:700}
+details.trex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:6px}
+details.trex summary{min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;cursor:pointer;padding:6px 0}
+details.trex summary span{font-weight:700}details.trex summary small{color:var(--sub);font-size:13px;margin-right:auto}
+details.trex summary .pill{margin:0}
+details.trex[open]{padding-bottom:10px}
+details.trex.skip{opacity:.45}
+.trnote{background:var(--or2);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;margin:8px 0}
+.trlog{padding-left:1.2em;font-size:15px}
+.trhead{position:sticky;top:0;background:var(--bg);padding:10px 0 6px;z-index:2}
+.trprog{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.trprog i{display:block;height:100%;background:var(--or);width:0}
+.trhead small{color:var(--sub);font-size:13px}
+.trlbl{color:var(--sub);font-weight:700;margin:8px 0 0;font-size:14px}
+.trwork h2{margin:2px 0 4px;font-size:26px}
+.trset{margin:0 0 4px;font-weight:700}.trset .pill{margin:0 0 0 4px}
+.trbig{font:400 clamp(64px,22vw,120px)/1 "Dela Gothic One",sans-serif;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.trbig.sm{font-size:40px;color:var(--sub)}
+.trdone{width:100%;min-height:64px;font-size:22px;background:var(--gd)}
+.trrest{background:var(--bl2);border-radius:18px;padding:12px;text-align:center;margin-top:8px}
+.trrest .trbig{color:var(--bl)}
+.trnext{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.trnext small{color:var(--sub);font-weight:700;margin-right:8px}.trnext b{font-size:18px}.trnext span{display:block;color:var(--sub);font-size:14px}
+.trnext .fig{max-width:240px}
+.trwork .fig{max-width:290px}
+.trq{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.trq small{display:block;color:var(--sub)}.trq .mv{display:block}.trq b{font-size:20px}.trq p{margin:6px 0 0}
+.trctl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px;margin-top:14px}
+.trctl button,.trctl2 button{border:0;background:var(--line);border-radius:12px;min-height:52px;font-weight:700;font-size:16px}
+.trctl .pl{background:var(--or);color:#fff}
+.trctl2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.trctl2 button{min-height:44px;font-size:14px}.trctl2 button[aria-pressed=false]{opacity:.5;text-decoration:line-through}
+.trctl2 .trpain{background:#d92b2b;color:#fff}
+.trcue{display:grid;place-items:center;height:200px;background:var(--card);border:3px solid var(--or);border-radius:18px;margin:8px 0}
+.trcue span{font-size:110px;line-height:1;font-weight:900;color:var(--or)}.trcue small{font-size:22px;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.trcue.pop{animation:pop .25s}}
+@keyframes pop{from{transform:scale(.8);opacity:.3}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -117,6 +185,7 @@ details.done .card{background:var(--bg)}
     <button role="tab" data-tab="clips" aria-selected="false">試合クリップ</button>
     <button role="tab" data-tab="refs" aria-selected="false">参考動画</button>
     <button role="tab" data-tab="words" aria-selected="false">用語</button>
+    <button role="tab" data-tab="train" aria-selected="false">トレーニング</button>
   </nav>
 </div></header>
 <main><div class="wrap">
@@ -139,6 +208,8 @@ const TERMS=[{"w": "オンボールスクリーン", "en": "On-ball screen", "ca
 
 const ST={now:["今週の重点","p-now"],on:["継続中","p-on"],done:["定着","p-done"]};
 const CATS=[["of","公式戦"],["pg","練習試合"],["pr","練習風景"]];
+const EMBED=true;
+const NOEMBED=`<div>${''}<b>試作のため、ここでは再生できません</b><small>公開版（GitHub）ではアプリ内で再生されます。下のリンクから開いてください。</small></div>`;
 const PNUM=["第1ピリオド","第2ピリオド","第3ピリオド","第4ピリオド"];
 
 const $=s=>document.querySelector(s),view=$("#view"),dlg=$("#dlg");
@@ -167,7 +238,7 @@ function theme(id){
   <p><b>ねらい：</b>${esc(t.aim)}</p>
   ${t.pts.length?`<h3>キーポイント</h3><ol class="pts">${t.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>`:""}
   ${t.docs?`<h3>部員用資料</h3><ul class="docs">${t.docs.map(([n,u])=>/^https:\/\//.test(u)?`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`:"").join("")}</ul>`:""}
-  ${TERMS.some(w=>w.th===id)?`<h3>このテーマの用語</h3><p style="margin:0">${TERMS.filter(w=>w.th===id).map(w=>esc(w.w)).join("、")}</p><button class="back" data-wgo="${id}">用語カード・クイズで覚える →</button>`:""}
+  ${TERMS.some(w=>w.th===id)?`<h3>このテーマの用語</h3><p style="margin:0">${TERMS.filter(w=>w.th===id).map(w=>esc(w.w)).join("、")}</p><button class="back" data-wgo="${id}">用語カード・クイズで覚える →</button>${id==="scr"?'<br><button class="back" data-wa="pnr" data-wgo2="1">▶ 動く図と場面クイズで覚える →</button>':""}`:""}
   <h3>参考動画</h3>${rf.length?rf.map(([r,i])=>refRow(r,i)).join(""):'<p class="empty">まだありません。</p>'}
   <h3>自チームのクリップ</h3>${cl.length?cl.map(([c,i])=>clipRow(c,i)).join(""):'<p class="empty">まだありません。</p>'}
   <h3>ふりかえり</h3>
@@ -188,7 +259,7 @@ function clips(){
 }
 function openGame(gi,pi){
   const g=GAMES[gi],id=g.v[pi],u="https://drive.google.com/file/d/"+id+"/view";
-  $("#pl").className="player embed";$("#pl").innerHTML=`<iframe src="https://drive.google.com/file/d/${encodeURIComponent(id)}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(g.g)} ${esc(PNUM[pi]||"")}"></iframe>`;
+  if(!EMBED){$("#pl").className="player";$("#pl").innerHTML=NOEMBED}else{$("#pl").className="player embed";$("#pl").innerHTML=`<iframe src="https://drive.google.com/file/d/${encodeURIComponent(id)}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(g.g)} ${esc(PNUM[pi]||"")}"></iframe>`;}
   $("#db").innerHTML=`<button class="close" id="cl">閉じる</button><b style="font-size:18px">${esc(g.g)}</b><p style="margin:6px 0"><span class="pill p-tag">${esc((CATS.find(c=>c[0]===g.cat)||["",""])[1])}</span><span class="pill p-tag">${esc(PNUM[pi]||"")}</span></p><div class="pers" style="margin:0 0 10px">${g.v.map((v,i)=>`<button data-gm2="${gi}-${i}"${i===pi?' style="background:var(--or)"':""}>第${i+1}P</button>`).join("")}</div><p style="margin:0"><a href="${esc(u)}" target="_blank" rel="noopener">再生できないときはドライブで開く</a></p>`;
   $("#cl").onclick=()=>dlg.close();
   $("#db").querySelectorAll("[data-gm2]").forEach(b=>b.onclick=()=>{const [a,c]=b.dataset.gm2.split("-").map(Number);openGame(a,c)});
@@ -220,7 +291,8 @@ function openPlayer(kind,item){
   const yt=kind==="ref",url=item.url||"",ig=/instagram\.com/.test(url),p=yt&&!ig?parseYT(url):null;
   const igm=ig?url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/):null;
   const pl=$("#pl");
-  if(p){const st=p.sec||toSec(item.start);pl.className="player embed";pl.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${p.id}?rel=0&playsinline=1${st?"&start="+st:""}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(item.title||"")}"></iframe>`}
+  if(!EMBED&&(p||igm)){pl.className="player";pl.innerHTML=NOEMBED}
+  else if(p){const st=p.sec||toSec(item.start);pl.className="player embed";pl.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${p.id}?rel=0&playsinline=1${st?"&start="+st:""}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(item.title||"")}"></iframe>`}
   else if(igm){pl.className="player embed ig";pl.innerHTML=`<iframe src="https://www.instagram.com/${igm[1]==="reels"?"reel":igm[1]}/${igm[2]}/embed/" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" title="${esc(item.title||"")}"></iframe>`}
   else{pl.className="player";pl.innerHTML=`<div>${playSVG}<b>${ig?"Instagram の動画":yt&&url?"外部サイトの動画":yt?"解説（動画なし）":"試合映像"}</b><small>${ig?"Instagramの動画はアプリ内で再生できないため、下のリンクから開いてください。":yt&&!url?"この項目には動画URLが登録されていません。":""}</small></div>`}
   $("#db").innerHTML=`<button class="close" id="cl">閉じる</button><b style="font-size:18px">${esc(yt?item.title:item.g)}</b><p style="margin:6px 0">${yt?"":kindPill(item.kind)}${item.th?`<span class="pill p-tag">${esc(thName(item.th))}</span>`:""}${item.who?"<br><small>"+esc(item.who)+(item.date?"　"+esc(item.date):"")+"</small>":""}</p><p style="margin:0">${esc(item.memo)}</p>${/^https:\/\//.test(url)?`<p><a href="${esc(url)}" target="_blank" rel="noopener">${ig?"再生できないときは Instagram で開く":"再生できないときは YouTube で開く"}</a></p>`:""}`;
@@ -229,7 +301,7 @@ function openPlayer(kind,item){
 }
 const toSec=t=>{const m=String(t||"").match(/^(?:(\d+):)?(\d+):(\d{2})$/);return m?(+m[1]||0)*3600+(+m[2])*60+(+m[3]):0};
 
-let wMode="list",wCat="all",wQ="",wStar=false,wTheme="all",fIdx=0,fOpen=false,qz=null;
+let wAnim="pnr",sq=null,wMode="list",wCat="all",wQ="",wStar=false,wTheme="all",fIdx=0,fOpen=false,qz=null;
 const KNOWN=(()=>{try{return new Set(JSON.parse(localStorage.getItem("tn-known")||"[]"))}catch(e){return new Set()}})();
 const saveKnown=()=>{try{localStorage.setItem("tn-known",JSON.stringify([...KNOWN]))}catch(e){}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -238,18 +310,32 @@ function words(){
   const cats=[...new Set(TERMS.map(t=>t.cat))],list=wFiltered();
   const themesWith=THEMES.filter(th=>TERMS.some(t=>t.th===th.id));
   view.innerHTML=`<h2>用語</h2><p class="note" style="margin-top:-4px">★は今週の重点で必ず覚える用語です。覚えた用語に印を付けると、この端末に記録されます。</p>
-  <div class="seg" role="tablist">${[["list","一覧"],["flash","カード"],["quiz","4択クイズ"]].map(([k,l])=>`<button role="tab" data-wm="${k}" aria-selected="${wMode===k}">${l}</button>`).join("")}</div>
-  <div class="chips"><button data-wstar="1" aria-pressed="${wStar}">★ 重要だけ</button>${themesWith.map(th=>`<button data-wth="${th.id}" aria-pressed="${wTheme===th.id}">${esc(th.name)}</button>`).join("")}${wTheme!=="all"?'<button data-wth="all">テーマ解除</button>':""}</div>
-  <div class="chips"><button data-wc="all" aria-pressed="${wCat==="all"}">すべての分類</button>${cats.map(c=>`<button data-wc="${esc(c)}" aria-pressed="${wCat===c}">${esc(c)}</button>`).join("")}</div>
+  <div class="seg five" role="tablist">${[["list","一覧"],["move","動き"],["scene","場面クイズ"],["flash","カード"],["quiz","4択"]].map(([k,l])=>`<button role="tab" data-wm="${k}" aria-selected="${wMode===k}">${l}</button>`).join("")}</div>
+  ${wMode==="move"||wMode==="scene"?"":`<div class="chips"><button data-wstar="1" aria-pressed="${wStar}">★ 重要だけ</button>${themesWith.map(th=>`<button data-wth="${th.id}" aria-pressed="${wTheme===th.id}">${esc(th.name)}</button>`).join("")}${wTheme!=="all"?'<button data-wth="all">テーマ解除</button>':""}</div>
+  <div class="chips"><button data-wc="all" aria-pressed="${wCat==="all"}">すべての分類</button>${cats.map(c=>`<button data-wc="${esc(c)}" aria-pressed="${wCat===c}">${esc(c)}</button>`).join("")}</div>`}
   <div id="wbody"></div>`;
   wBody();
 }
 function wBody(){
   const box=$("#wbody"),list=wFiltered();
   const known=list.filter(t=>KNOWN.has(t.w)).length;
+  if(wMode==="move"){
+    box.innerHTML=`<div class="chips">${Object.entries(ANIMS).map(([k,a])=>`<button data-wa="${k}" aria-pressed="${wAnim===k}">${esc(a.title)}</button>`).join("")}</div>${animBox(wAnim)}<h3>この動きに出てくる用語</h3><div class="wl">${ANIMS[wAnim].terms.map(n=>TERMS.find(t=>t.w===n)).filter(Boolean).map(t=>`<div class="w"><b>${esc(t.w)}</b><span class="en">${esc(t.en)}</span><p>${esc(t.d)}</p></div>`).join("")}</div>`;
+    mountAnims(box);return}
+  if(wMode==="scene"){
+    if(!sq)sq={order:shuffle(QUIZ.map((_,i)=>i)),i:0,ok:0,ans:null};
+    const q=QUIZ[sq.order[sq.i]];
+    if(!q){box.innerHTML=`<div class="flash"><span><b>${sq.ok} / ${QUIZ.length} 問正解</b><p>間違えた場面は「動き」で見直そう。</p></span></div><div class="bar"><button class="btn" data-sqnew="1">もう一度</button></div>`;return}
+    if(!q._ch){const idx=shuffle(q.ch.map((_,i)=>i));q._ch=idx}
+    box.innerHTML=`<p class="score">第${sq.i+1}問 / ${QUIZ.length}　正解 ${sq.ok}</p>${animBox(q.a,{noctl:true})}<p style="font-size:17px;font-weight:700;margin:10px 0 0">${esc(q.q)}</p>
+    <div class="qbtns">${q._ch.map(ci=>`<button data-sqa="${ci}"${sq.ans!=null?(ci===q.ok?' class="right"':(ci===sq.ans?' class="wrong"':"")):""}${sq.ans!=null?" disabled":""}>${esc(q.ch[ci])}</button>`).join("")}</div>
+    ${sq.ans!=null?`<p style="margin:10px 0 0"><b>${sq.ans===q.ok?"正解！":"答え："+esc(q.ch[q.ok])}</b>　${esc(q.why)}</p><div class="bar"><button class="btn" data-sqnext="1">${sq.i+1<QUIZ.length?"次の場面 →":"結果を見る"}</button></div>`:""}`;
+    mountAnims(box);const an=ANIM_INST.get(box.querySelector(".anim"));an.go(q.at,false);
+    if(sq.ans!=null){(async()=>{for(let k=q.at+1;k<an.a.steps.length;k++){await new Promise(r=>setTimeout(r,600));if(!an.el.isConnected)return;await an.go(k)}})()}
+    return}
   if(!list.length){box.innerHTML='<p class="empty">この条件の用語はありません。</p>';return}
   if(wMode==="list"){
-    box.innerHTML=`<input class="search" type="search" id="wq" placeholder="用語・英語・説明で検索" value="${esc(wQ)}"><p class="score">${list.length}語のうち ${known}語 覚えた</p><div class="wl">${list.map(t=>`<div class="w${KNOWN.has(t.w)?" ok":""}"><button class="mk" data-known="${esc(t.w)}" aria-pressed="${KNOWN.has(t.w)}">${KNOWN.has(t.w)?"覚えた ✓":"覚えた"}</button>${t.star?'<span class="star">★</span>':""}<b>${esc(t.w)}</b><span class="en">${esc(t.en)}</span><p>${esc(t.d)}</p>${t.th?`<span class="pill p-tag" style="margin-top:6px">${esc(thName(t.th))}</span>`:""}</div>`).join("")}</div>`;
+    box.innerHTML=`<input class="search" type="search" id="wq" placeholder="用語・英語・説明で検索" value="${esc(wQ)}"><p class="score">${list.length}語のうち ${known}語 覚えた</p><div class="wl">${list.map(t=>`<div class="w${KNOWN.has(t.w)?" ok":""}"><button class="mk" data-known="${esc(t.w)}" aria-pressed="${KNOWN.has(t.w)}">${KNOWN.has(t.w)?"覚えた ✓":"覚えた"}</button>${t.star?'<span class="star">★</span>':""}<b>${esc(t.w)}</b><span class="en">${esc(t.en)}</span><p>${esc(t.d)}</p>${TERM2ANIM[t.w]?`<button class="mv" data-wa="${TERM2ANIM[t.w]}" data-wgo2="1">▶ 動きを見る</button><br>`:""}${t.th?`<span class="pill p-tag" style="margin-top:6px">${esc(thName(t.th))}</span>`:""}</div>`).join("")}</div>`;
     const q=$("#wq");q.oninput=()=>{wQ=q.value;const pos=q.selectionStart;wBody();const n=$("#wq");n.focus();n.setSelectionRange(pos,pos)};
   }else if(wMode==="flash"){
     if(fIdx>=list.length)fIdx=0;const t=list[fIdx];
@@ -268,9 +354,444 @@ function newQuiz(list){
   const pool=TERMS;const qs=shuffle(list).slice(0,10).map(t=>{const same=shuffle(pool.filter(x=>x!==t&&x.cat===t.cat)),other=shuffle(pool.filter(x=>x!==t&&x.cat!==t.cat));return{t,ch:shuffle([t,...same.concat(other).slice(0,3)]),ans:null}});
   qz={key:JSON.stringify([wCat,wStar,wTheme,wQ]),qs,i:0,ok:0};
 }
-function show(t){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));({themes,clips,refs,words})[t]();window.scrollTo(0,0)}
+/* ===== 動くコート図 ===== */
+const P=(x,y)=>[x,y];
+const BASE={O1:P(7.5,8.6),O2:P(13,5.8),O3:P(2,5.8),O4:P(1,1),O5:P(9.6,5.6),X1:P(7.5,7.8),X2:P(12.1,5.2),X3:P(2.9,5.2),X4:P(2,1.8),X5:P(9,4.9)};
+const S=(o,extra)=>Object.assign({},o,extra);
+const SCREEN={O1:P(7.5,8.6),X1:P(7.5,7.9),O5:P(8.4,8.0),X5:P(8.6,6.4)};
+const ANIMS={
+ pnr:{title:"ピック＆ロール",terms:["ピック＆ロール","オンボールスクリーン","スクリーナー","ロール","ユーザー（ボールマン）"],
+  steps:[
+   {cap:"⑤がトップの①のマーク（X1）に近づく。①は逆へ一歩フェイク。",pos:S(BASE,{O1:P(6.9,8.6),X1:P(6.9,7.8)}),ball:"O1"},
+   {cap:"⑤が止まってスクリーン。X1の体に正面から当たる角度で。",pos:S(BASE,SCREEN),ball:"O1",scr:["O5"]},
+   {cap:"①はスクリーナーの肩をこするように右へドライブ。X1はスクリーンに引っかかる。",pos:S(BASE,S(SCREEN,{O1:P(10.6,6.4),X1:P(8.0,8.5),X5:P(9.8,5.6),O5:P(8.4,7.9)})),ball:"O1",scr:["O5"]},
+   {cap:"⑤はゴールへロール。X5が①に寄ったので、⑤が空く。",pos:S(BASE,S(SCREEN,{O1:P(11,5.6),X1:P(9.6,7.2),X5:P(10.2,5.0),O5:P(8.2,3.0)})),ball:"O1"},
+   {cap:"①から⑤へパス。⑤がゴール下で決める。",pos:S(BASE,S(SCREEN,{O1:P(11,5.6),X1:P(10.2,6.6),X5:P(9.4,3.6),O5:P(7.6,1.8)})),ball:"O5"}]},
+ drop:{title:"ドロップ",terms:["ドロップ"],
+  steps:[
+   {cap:"⑤がスクリーンを掛ける。",pos:S(BASE,SCREEN),ball:"O1",scr:["O5"]},
+   {cap:"X5はゴール側へ下がって（ドロップ）、①のドライブと⑤のロールの両方を止める位置に立つ。",pos:S(BASE,S(SCREEN,{O1:P(10,7),X1:P(8.1,8.4),X5:P(9.0,4.4),O5:P(8.4,6.6)})),ball:"O1"},
+   {cap:"X1はスクリーンの上を通って①を後ろから追う（ファイトオーバー）。",pos:S(BASE,S(SCREEN,{O1:P(10.8,5.8),X1:P(10.2,6.9),X5:P(9.6,4.2),O5:P(8.4,4.6)})),ball:"O1"},
+   {cap:"弱点：X5が下がる分、①のミドルシュート（プルアップ）が空きやすい。",pos:S(BASE,S(SCREEN,{O1:P(10.9,5.5),X1:P(10.6,6.4),X5:P(9.6,3.9),O5:P(8.2,3.2)})),ball:"O1",shot:"O1"}]},
+ hedge:{title:"ヘッジ（ショー）",terms:["ヘッジ（ショー）","ハードヘッジ","リカバー"],
+  steps:[
+   {cap:"⑤がスクリーンを掛ける。",pos:S(BASE,SCREEN),ball:"O1",scr:["O5"]},
+   {cap:"X5が①の進む先に一瞬飛び出して（ヘッジ）、ドライブを止める。",pos:S(BASE,S(SCREEN,{O1:P(9.6,7.9),X1:P(8.1,8.5),X5:P(10.1,7.3),O5:P(8.4,7.4)})),ball:"O1"},
+   {cap:"①が下がる間に、X1がスクリーンの上を通って①に追いつく。",pos:S(BASE,S(SCREEN,{O1:P(10.2,8.6),X1:P(10.0,7.9),X5:P(10.4,7.2),O5:P(8.4,5.8)})),ball:"O1"},
+   {cap:"X5はすぐ⑤へ戻る（リカバー）。戻るのが遅れると⑤が空く。",pos:S(BASE,S(SCREEN,{O1:P(10.4,8.6),X1:P(10.3,7.9),X5:P(8.6,4.4),O5:P(8.4,3.8)})),ball:"O1"}]},
+ blitz:{title:"ブリッツとショートロール",terms:["ブリッツ（トラップ）","ショートロール","スプリット"],
+  steps:[
+   {cap:"⑤がスクリーンを掛ける。",pos:S(BASE,SCREEN),ball:"O1",scr:["O5"]},
+   {cap:"X1とX5の2人で①を挟む（ブリッツ）。①はボールを手放すしかない。",pos:S(BASE,S(SCREEN,{O1:P(9.9,8.4),X1:P(9.5,9.2),X5:P(10.4,7.7),O5:P(8.4,7.4)})),ball:"O1"},
+   {cap:"⑤は早めに離れて、フリースローライン付近へ（ショートロール）。①は⑤へパス。",pos:S(BASE,S(SCREEN,{O1:P(10.0,8.6),X1:P(9.6,9.2),X5:P(10.3,7.8),O5:P(7.6,5.6),X4:P(3.4,3.2)})),ball:"O5"},
+   {cap:"2人が①に行ったので4対3。⑤はゴールへ行くか、寄ってきた守備の空いた④へ。",pos:S(BASE,S(SCREEN,{O1:P(10.0,8.6),X1:P(9.4,8.4),X5:P(9.6,7.0),O5:P(7.0,4.4),X4:P(5.4,3.0),O4:P(1.0,1.0)})),ball:"O4"}]},
+ sw:{title:"スイッチ",terms:["スイッチ","ミスマッチ"],
+  steps:[
+   {cap:"⑤がスクリーンを掛ける。",pos:S(BASE,SCREEN),ball:"O1",scr:["O5"]},
+   {cap:"「スイッチ！」の声で、X5が①に、X1が⑤に付き替える。",pos:S(BASE,S(SCREEN,{O1:P(10,7.4),X5:P(10.4,6.8),X1:P(8.6,7.4),O5:P(8.4,7.2)})),ball:"O1"},
+   {cap:"⑤は小さいX1を背負ってゴール下へ（ミスマッチ）。①は⑤に入れる。",pos:S(BASE,S(SCREEN,{O1:P(11,7.4),X5:P(11.0,6.6),X1:P(8.2,3.0),O5:P(8.0,2.4)})),ball:"O5"}]}
+};
+const QUIZ=[
+ {a:"drop",at:1,q:"X5がゴール側に下がった（ドロップ）。①は何を狙う？",ch:["ミドルのプルアップシュート","ボールを持ったまま止まる","すぐトップへ戻る","⑤にロブパス"],ok:0,why:"ドロップはゴール下を固める守り方。そのぶん、ミドルのシュートが空きやすい。"},
+ {a:"blitz",at:1,q:"2人で挟まれた（ブリッツ）。⑤はどう動く？",ch:["早めに離れてフリースローライン付近で受ける","その場でスクリーンを続ける","コーナーへ走る","①を助けにボールを取りに行く"],ok:0,why:"ショートロール。2人が①に行ったので、⑤が受ければ4対3になる。"},
+ {a:"hedge",at:1,q:"X5が①の前に飛び出した（ヘッジ）。⑤が狙うのは？",ch:["X5が戻る前にゴールへ転がる","同じ場所でもう一度スクリーン","①からボールを受けに外へ","ベンチに合図"],ok:0,why:"ヘッジのあとX5は⑤へ戻る必要がある。その間にゴールへ向かうと⑤が空く。"},
+ {a:"sw",at:1,q:"スイッチされて、小さいX1が⑤に付いた。⑤はどうする？",ch:["ゴール下でX1を背負ってボールを要求","外へ出て3Pを打つ","スクリーンを掛け直す","①から離れて逆サイドへ"],ok:0,why:"ミスマッチ。背の高い⑤がゴール下で小さい相手を背負えば有利。"},
+ {a:"pnr",at:2,q:"①がスクリーンを使った。X5が①に寄ってきた。⑤は？",ch:["ゴールへロール","その場で止まる","トップへ戻る","①にボールをもらいに行く"],ok:0,why:"X5が①に寄った分、⑤のマークがいなくなる。ゴールへ転がればパスがもらえる。"}
+];
+const TERM2ANIM={};Object.entries(ANIMS).forEach(([k,a])=>a.terms.forEach(t=>TERM2ANIM[t]=k));
+
+const CX=x=>20+x*30,CY=y=>440-y*30;
+function courtSVG(){return `<rect x="20" y="20" width="450" height="420" fill="var(--court)" stroke="var(--cline)" stroke-width="2"/>
+<rect x="${CX(5.05)}" y="${CY(5.8)}" width="${4.9*30}" height="${5.8*30}" fill="var(--paint)" stroke="var(--cline)" stroke-width="2"/>
+<circle cx="${CX(7.5)}" cy="${CY(5.8)}" r="${1.8*30}" fill="none" stroke="var(--cline)" stroke-width="2"/>
+<path d="M${CX(0.9)} 440 V${CY(2.99)} A${6.75*30} ${6.75*30} 0 0 1 ${CX(14.1)} ${CY(2.99)} V440" fill="none" stroke="var(--cline)" stroke-width="2"/>
+<line x1="${CX(6.6)}" y1="${CY(1.2)}" x2="${CX(8.4)}" y2="${CY(1.2)}" stroke="var(--ink)" stroke-width="3"/>
+<circle cx="${CX(7.5)}" cy="${CY(1.575)}" r="7" fill="none" stroke="var(--or)" stroke-width="3"/>
+<path d="M${CX(5.7)} 20 A${1.8*30} ${1.8*30} 0 0 0 ${CX(9.3)} 20" fill="none" stroke="var(--cline)" stroke-width="2"/>`}
+function animBox(key,opt={}){
+  return `<div class="anim" data-anim="${key}"><svg viewBox="0 0 490 460" role="img" aria-label="${esc(ANIMS[key].title)}の動き">${courtSVG()}<g class="trails"></g><g class="ppl"></g></svg>
+  <p class="cap" aria-live="polite"></p>${opt.noctl?"":`<div class="ctl"><button data-an="prev" aria-label="前の場面">◀</button><button data-an="play" class="pl">▶ 再生</button><button data-an="next" aria-label="次の場面">▶|</button><span class="stepn"></span></div>`}
+  <p class="legend"><span class="o">①〜⑤</span> 攻め　<span class="x">X1〜X5</span> 守り　<span class="b">●</span> ボール　<span class="s">━</span> スクリーン</p></div>`;
+}
+const NUM=["①","②","③","④","⑤"];
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+class Anim{
+  constructor(el,key){this.el=el;this.a=ANIMS[key];this.i=0;this.t=1;this.playing=false;this.draw();}
+  posAt(i,t){const s=this.a.steps,cur=s[i],prev=s[Math.max(0,i-1)],o={};const e=ease(t);for(const k in cur.pos)o[k]=i===0?cur.pos[k]:lerp(prev.pos[k],cur.pos[k],e);
+    const ph=i===0?cur.ball:prev.ball,nh=cur.ball;o.ball=ph===nh?o[nh]:lerp(o[ph]||cur.pos[ph],o[nh],Math.min(1,Math.max(0,(e-.35)/.65)));return o}
+  draw(){
+    const st=this.a.steps[this.i],o=this.posAt(this.i,this.t),g=this.el.querySelector(".ppl"),tr=this.el.querySelector(".trails");
+    const prev=this.a.steps[Math.max(0,this.i-1)];
+    tr.innerHTML=this.i===0?"":Object.keys(st.pos).filter(k=>{const a=prev.pos[k],b=st.pos[k];return Math.hypot(a[0]-b[0],a[1]-b[1])>.3}).map(k=>{const a=prev.pos[k],b=st.pos[k];return `<line x1="${CX(a[0])}" y1="${CY(a[1])}" x2="${CX(b[0])}" y2="${CY(b[1])}" class="${k[0]==="O"?"to":"tx"}" marker-end="url(#ar)"/>`}).join("")+(prev.ball!==st.ball?`<line x1="${CX(prev.pos[prev.ball][0])}" y1="${CY(prev.pos[prev.ball][1])}" x2="${CX(st.pos[st.ball][0])}" y2="${CY(st.pos[st.ball][1])}" class="tb"/>`:"");
+    let h=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`;
+    for(const k in st.pos){const [x,y]=o[k];if(k[0]==="O"){h+=`<circle cx="${CX(x)}" cy="${CY(y)}" r="14" class="po"/><text x="${CX(x)}" y="${CY(y)+6}" class="pt">${NUM[+k[1]-1]}</text>`;if(st.scr&&st.scr.includes(k)&&this.t>.6)h+=`<line x1="${CX(x)-16}" y1="${CY(y)+18}" x2="${CX(x)+16}" y2="${CY(y)+18}" class="scr"/>`}
+      else h+=`<rect x="${CX(x)-13}" y="${CY(y)-13}" width="26" height="26" rx="6" class="px"/><text x="${CX(x)}" y="${CY(y)+5}" class="ptx">X${k[1]}</text>`}
+    const b=o.ball;h+=`<circle cx="${CX(b[0])+11}" cy="${CY(b[1])-11}" r="7" class="pb"/>`;
+    if(st.shot&&this.t>.9){const s=st.pos[st.shot];h+=`<path d="M${CX(s[0])} ${CY(s[1])} Q ${(CX(s[0])+CX(7.5))/2} ${CY(s[1])-70} ${CX(7.5)} ${CY(1.575)}" class="tb"/>`}
+    g.innerHTML=h;
+    const cap=this.el.querySelector(".cap");if(cap)cap.textContent=st.cap;
+    const n=this.el.querySelector(".stepn");if(n)n.textContent=`${this.i+1} / ${this.a.steps.length}`;
+    const pl=this.el.querySelector(".pl");if(pl)pl.textContent=this.playing?"⏸ 止める":(this.i===this.a.steps.length-1&&this.t>=1?"↻ もう一度":"▶ 再生");
+  }
+  go(i,animate=true){this.i=Math.max(0,Math.min(this.a.steps.length-1,i));if(!animate||reduceMotion()){this.t=1;this.draw();return Promise.resolve()}
+    this.t=0;const t0=performance.now(),dur=1400;return new Promise(res=>{const f=now=>{this.t=Math.min(1,(now-t0)/dur);this.draw();if(this.t<1&&this.el.isConnected)requestAnimationFrame(f);else res()};requestAnimationFrame(f)})}
+  async play(){if(this.playing){this.playing=false;this.draw();return}
+    this.playing=true;if(this.i===this.a.steps.length-1)await this.go(0,false);
+    while(this.playing&&this.el.isConnected){await new Promise(r=>setTimeout(r,this.i===0?700:1500));if(!this.playing)break;if(this.i>=this.a.steps.length-1){this.playing=false;break}await this.go(this.i+1)}
+    this.draw()}
+}
+const reduceMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ANIM_INST=new WeakMap();
+function mountAnims(root){root.querySelectorAll(".anim").forEach(el=>{if(!ANIM_INST.has(el))ANIM_INST.set(el,new Anim(el,el.dataset.anim))})}
+function animCtl(b){const el=b.closest(".anim"),a=ANIM_INST.get(el);if(!a)return;a.playing=false;const k=b.dataset.an;if(k==="play")a.play();else if(k==="next")a.go(a.i+1);else a.go(a.i-1)}
+
+// ===== トレーニングの動く図（棒人間） =====
+// ポーズ = [骨盤x,骨盤y, 体幹, 手前もも,手前すね, 奥もも,奥すね, 手前上腕,手前前腕, 奥上腕,奥前腕, 背中の反り]
+// 角度：0=下 90=前(右) 180=上 270=後ろ(左)
+const FL={t:38,h:12,ua:22,fa:20,th:28,sh:28};
+const SUP=[130,128,270], SIT=[110,107,180];
+const FIGS={
+  sit_roll:{prop:"chair",A:[...SIT,90,0,85,-5,60,170,60,170,0],B:[...SIT,90,0,85,-5,150,220,150,220,0]},
+  cat_cow:{A:[90,107,105,0,270,-4,270,20,-20,16,-16,-9],B:[90,107,105,0,270,-4,270,20,-20,16,-16,10]},
+  hip_circle:{A:[...SUP,150,60,90,90,90,90,95,95,0],B:[...SUP,115,25,90,90,90,90,95,95,0]},
+  floor_press:{db:"2",A:[...SUP,145,35,140,30,90,180,90,180,0],B:[...SUP,145,35,140,30,180,180,180,180,0]},
+  floor_press1:{db:"1",A:[...SUP,145,35,140,30,90,180,90,90,0],B:[...SUP,145,35,140,30,180,180,90,90,0]},
+  seated_press:{db:"2",prop:"chair",A:[...SIT,90,0,85,-5,10,170,10,170,0],B:[...SIT,90,0,85,-5,175,180,175,180,0]},
+  seated_press1:{db:"1",prop:"chair",A:[...SIT,90,0,85,-5,10,170,10,10,0],B:[...SIT,90,0,85,-5,175,180,10,10,0]},
+  row_kneel:{db:"1",A:[100,100,120,10,270,80,0,0,0,20,-10,0],B:[100,100,120,10,270,80,0,250,0,20,-10,0]},
+  pullover:{db:"2",A:[...SUP,145,35,140,30,265,270,265,270,0],B:[...SUP,145,35,140,30,180,180,180,180,0]},
+  seated_curl:{db:"2",prop:"chair",A:[...SIT,90,0,85,-5,0,0,0,0,0],B:[...SIT,90,0,85,-5,0,160,0,160,0]},
+  curl1:{db:"1",A:[120,79,180,0,0,0,0,0,0,-5,-5,0],B:[120,79,180,0,0,0,0,0,160,-5,-5,0]},
+  tricep:{db:"2",prop:"chair",A:[...SIT,90,0,85,-5,175,340,175,340,0],B:[...SIT,90,0,85,-5,175,180,175,180,0]},
+  crunch:{db:"2",A:[...SUP,145,35,140,30,120,210,120,210,0],B:[130,128,240,145,35,140,30,150,240,150,240,0]},
+  deadbug:{db:"2",A:[...SUP,180,90,175,90,180,180,180,180,0],B:[...SUP,100,100,175,90,240,240,240,240,0]},
+  deadbug0:{A:[...SUP,180,90,175,90,180,180,180,180,0],B:[...SUP,100,100,175,90,180,180,240,240,0]},
+  twist:{db:"2",A:[110,128,200,135,45,130,45,110,140,110,140,0],B:[110,128,200,135,45,130,45,160,200,160,200,0]},
+  knee_plank:{A:[100,115,100,315,270,312,270,0,90,0,90,0],B:[100,113,100,315,270,312,270,0,90,0,90,0]},
+  side_plank_k:{A:[110,124,250,65,200,60,200,0,270,60,200,0],B:[110,114,250,65,200,60,200,0,270,60,200,0]},
+  side_leg:{db:"thigh",A:[120,128,270,90,90,90,90,270,270,120,90,0],B:[120,128,270,118,118,90,90,270,270,120,90,0]},
+  bridge:{A:[...SUP,145,35,140,30,90,90,90,90,0],B:[130,110,298,110,12,105,12,90,90,90,90,0]},
+  prone_leg:{A:[120,128,270,90,90,90,90,270,90,270,90,0],B:[120,128,270,102,102,90,90,270,90,270,90,0]},
+  punch:{db:"2",prop:"chair",A:[...SIT,90,0,85,-5,90,90,30,150,0],B:[...SIT,90,0,85,-5,30,150,90,90,0]},
+  stretch:{A:[100,128,160,90,90,88,88,120,110,120,110,0],B:[100,128,125,90,90,88,88,100,95,100,95,0]},
+  elevate_leg:{prop:"cushion",A:[...SUP,145,35,100,98,90,90,90,90,0],B:[130,128,270,145,35,100,98,90,90,90,90,0]},
+  elevate_arm:{A:[...SUP,145,35,140,30,90,90,180,180,0],B:[...SUP,145,35,140,30,90,90,180,180,0]},
+  march:{A:[120,79,180,90,0,-10,0,40,80,-30,10,0],B:[120,79,180,-10,0,90,0,-30,10,40,80,0]},
+  goblet1:{db:"1",A:[120,79,180,0,0,0,0,20,170,-5,-5,0],B:[105,103,160,70,334,66,334,40,175,20,0,0]},
+  squat:{A:[120,79,180,0,0,0,0,0,0,0,0,0],B:[105,103,160,70,334,66,334,90,90,90,90,0]},
+  bulgarian:{db:"1",prop:"bench",A:[110,79,178,10,-5,330,288,0,0,0,0,0],B:[105,100,175,60,346,355,300,0,0,0,0,0]},
+  rdl1:{db:"1",A:[118,79,180,5,-5,0,-5,0,0,0,0,0],B:[118,79,95,5,-5,280,275,0,0,20,10,0]},
+  rev_lunge:{db:"1",A:[120,79,180,0,0,0,0,0,0,0,0,0],B:[110,100,180,70,0,340,275,0,0,0,0,0]},
+  calf1:{prop:"wall",A:[160,79,180,0,0,0,300,0,0,80,60,0],B:[160,72,180,0,0,0,300,0,0,80,40,0]},
+  hip_thrust:{db:"hip",prop:"bench",A:[110,128,250,145,35,140,30,90,90,90,90,0],B:[115,108,265,110,1,106,1,90,90,90,90,0]},
+  elbow_plank:{A:[95,122,103,283,283,281,281,0,90,0,90,0],B:[95,120,102,283,283,281,281,0,90,0,90,0]},
+  side_plank:{A:[110,122,250,70,72,68,70,0,270,60,200,0],B:[110,112,250,70,72,68,70,0,270,60,200,0]},
+  leg_raise:{A:[...SUP,95,95,92,92,90,90,90,90,0],B:[...SUP,175,175,172,172,90,90,90,90,0]},
+  carry:{db:"1",A:[120,79,180,20,-10,-15,-10,0,0,60,100,0],B:[120,79,180,-15,-10,20,-10,0,0,60,100,0]},
+  lat_raise:{db:"1",front:1,A:[120,79,180,8,8,-8,-8,15,15,-15,-15,0],B:[120,79,180,8,8,-8,-8,90,90,270,270,0]},
+  front_raise:{db:"1",A:[120,79,180,0,0,0,0,0,0,0,0,0],B:[120,79,180,0,0,0,0,90,90,85,85,0]},
+  skater:{front:1,A:[95,84,170,20,0,330,350,60,90,240,250,0],B:[145,84,190,30,10,340,0,120,110,300,270,0]},
+  slide:{front:1,A:[95,95,180,40,345,320,15,120,150,240,210,0],B:[145,95,180,40,345,320,15,120,150,240,210,0]},
+  closeout:{A:[85,82,160,50,350,330,300,60,100,300,280,0],B:[140,92,175,30,345,340,10,170,175,150,165,0]},
+  jump:{A:[120,103,160,70,334,66,334,300,270,300,270,0],B:[120,62,180,5,0,-5,0,170,175,165,170,0]},
+  dribble_sit:{prop:"chair",ball:"dribble",A:[...SIT,90,0,85,-5,30,30,20,150,0],B:[...SIT,90,0,85,-5,30,8,20,150,0]},
+  pass_sit:{prop:"wall",chair:1,ball:"pass",A:[...SIT,90,0,85,-5,20,160,20,160,0],B:[...SIT,90,0,85,-5,90,90,90,90,0]},
+  lying_shot:{ball:"up",A:[...SUP,145,35,140,30,160,200,90,90,0],B:[...SUP,145,35,140,30,180,180,90,90,0]},
+  dribble:{ball:"dribble",A:[118,84,172,15,345,350,10,30,25,30,140,0],B:[118,84,172,15,345,350,10,30,5,30,140,0]},
+  layup:{ball:"hold",A:[90,82,170,40,0,340,10,20,150,20,150,0],B:[140,60,180,100,0,10,10,175,180,30,120,0]},
+  shot_feet:{A:[130,84,175,20,350,340,10,60,170,60,170,0],B:[110,84,178,10,355,350,5,120,175,120,175,0]},
+  ready:{A:[120,86,170,25,345,340,15,60,120,300,240,0],B:[120,84,172,25,345,340,15,60,120,300,240,0]},
+  leg_ext:{prop:"chair",A:[...SIT,90,0,85,-5,0,0,0,0,0],B:[...SIT,90,85,85,-5,0,0,0,0,0]},
+  adductor:{A:[120,128,270,60,120,90,90,270,270,120,90,0],B:[120,128,270,60,120,104,104,270,270,120,90,0]},
+  hip_sh:{A:[120,79,180,0,0,0,0,90,270,0,0,0],B:[110,96,180,60,0,340,290,180,180,175,175,0]}
+};
+const rad=d=>d*Math.PI/180;
+const stepP=(p,a,l)=>[p[0]+l*Math.sin(rad(a)),p[1]+l*Math.cos(rad(a))];
+function figPts(q){
+  const P=[q[0],q[1]],N=stepP(P,q[2],FL.t),H=stepP(N,q[2],FL.h);
+  const K1=stepP(P,q[3],FL.th),F1=stepP(K1,q[4],FL.sh),K2=stepP(P,q[5],FL.th),F2=stepP(K2,q[6],FL.sh);
+  const E1=stepP(N,q[7],FL.ua),W1=stepP(E1,q[8],FL.fa),E2=stepP(N,q[9],FL.ua),W2=stepP(E2,q[10],FL.fa);
+  const dx=N[0]-P[0],dy=N[1]-P[1],L=Math.hypot(dx,dy)||1,C=[(P[0]+N[0])/2+dy/L*q[11],(P[1]+N[1])/2-dx/L*q[11]];
+  return {P,N,H,K1,F1,K2,F2,E1,W1,E2,W2,C};
+}
+const PROPS={
+  chair:'<path d="M90 110h40M92 110v25M128 110v25M90 110V72" class="fp"/>',
+  bench:'<path d="M40 112h52M46 112v23M86 112v23" class="fp"/>',
+  wall:'<path d="M226 18v117" class="fp" style="stroke-width:8"/>',
+  cushion:'<rect x="168" y="112" width="34" height="18" rx="8" class="fc"/>'
+};
+function figSVG(key,inj){
+  const f=FIGS[key];if(!f)return "";
+  const props=(f.prop?PROPS[f.prop]:"")+(f.chair?PROPS.chair:"");
+  return `<svg viewBox="0 0 240 150" class="fig" data-fig="${key}" data-inj="${inj||""}" role="img" aria-label="動きの図"><path d="M6 135h228" class="ff"/>${props}<g class="fbody"></g></svg>`;
+}
+function drawFig(svg,s){
+  const f=FIGS[svg.dataset.fig];if(!f)return;
+  const q=f.A.map((a,i)=>a+(f.B[i]-a)*s),p=figPts(q),inj=svg.dataset.inj;
+  const L=(a,b,c)=>`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}L${c[0].toFixed(1)} ${c[1].toFixed(1)}" class="${c===p.F2||c===p.W2?"fl far":"fl"}"/>`;
+  const db=w=>`<g class="fdb"><path d="M${w[0]-7} ${w[1]}h14"/><circle cx="${w[0]-7}" cy="${w[1]}" r="4"/><circle cx="${w[0]+7}" cy="${w[1]}" r="4"/></g>`;
+  let out=L(p.P,p.K2,p.F2)+L(p.N,p.E2,p.W2);
+  out+=`<path d="M${p.P[0].toFixed(1)} ${p.P[1].toFixed(1)}Q${p.C[0].toFixed(1)} ${p.C[1].toFixed(1)} ${p.N[0].toFixed(1)} ${p.N[1].toFixed(1)}" class="fl"/><circle cx="${p.H[0].toFixed(1)}" cy="${p.H[1].toFixed(1)}" r="9" class="fh"/>`;
+  out+=L(p.P,p.K1,p.F1)+L(p.N,p.E1,p.W1);
+  if(f.db==="1"||f.db==="2")out+=db(p.W1);
+  if(f.db==="2")out+=db(p.W2);
+  if(f.db==="hip")out+=db([p.P[0],p.P[1]-8]);
+  if(f.db==="thigh")out+=db([(p.P[0]+p.K1[0])/2,(p.P[1]+p.K1[1])/2-7]);
+  if(f.ball){let b;const w=p.W1;
+    if(f.ball==="dribble")b=[w[0]+3,w[1]+8+(127-w[1]-8)*(1-Math.abs(Math.cos(Math.PI*s)))];
+    else if(f.ball==="pass")b=[w[0]+8+(214-w[0]-8)*s,w[1]];
+    else if(f.ball==="up")b=[w[0],w[1]-9-70*Math.max(0,s-.6)/.4];
+    else b=[w[0]+4,w[1]-6];
+    out+=`<circle cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" r="7" class="fball"/>`}
+  const ip=inj==="ankle"?p.F2:inj==="hand"?p.W2:null;
+  if(ip)out+=`<circle cx="${ip[0].toFixed(1)}" cy="${ip[1].toFixed(1)}" r="8" class="finj"/>`;
+  svg.querySelector(".fbody").innerHTML=out;
+}
+let figRAF=0;
+function figLoop(t){
+  const svgs=[...document.querySelectorAll("svg.fig")].filter(s=>s.isConnected&&s.getClientRects().length);
+  const rm=reduceMotion();
+  svgs.forEach(s=>{const dur=+(s.dataset.dur||2400);drawFig(s,rm?1:(1-Math.cos(2*Math.PI*t/dur))/2)});
+  figRAF=svgs.length&&!rm?requestAnimationFrame(figLoop):0;
+}
+function startFigs(){if(!figRAF)figRAF=requestAnimationFrame(figLoop);if(reduceMotion())figLoop(0)}
+
+// ===== トレーニング（けが人向けモード） =====
+const YT=id=>"https://www.youtube.com/watch?v="+id;
+// ex: n=種目 yt=動画ID fig=図 ty=rep|time sets reps work rest note add=Claude追加 bb=バスケ permit=許可が必要 react=反応トレ
+const TRAIN={
+ ankle:{name:"足首捻挫",inj:"ankle",icon:"🦶",sub:"足が使えない",
+  cond:["足に体重をかけない。座る・寝る姿勢だけで行う。","痛み・腫れが出たら中止。","用具はダンベルのみ（バスケ枠はボール）。"],
+  later:"足首のリハビリ（足首で文字を書く、タオルギャザーなど）は、医師・トレーナーの許可が出てから追加します。",
+  blocks:[
+   {name:"ウォームアップ",t:"0〜15分",mode:"circuit",rounds:3,roundRest:30,items:[
+    {n:"肩回し",yt:"_NCrMJay_Zw",fig:"sit_roll",ty:"time",work:60,rest:10,note:"座ったまま行う"},
+    {n:"キャット＆カウ",yt:"fnoncp0i24k",fig:"cat_cow",ty:"time",work:60,rest:10,note:"足の甲を床につけるのが痛ければ、つま先を立てずに行う"},
+    {n:"寝た姿勢での股関節回し",yt:"74WjpJ4m6w4",fig:"hip_circle",ty:"time",work:60,rest:10,note:"足首はひねらない"}]},
+   {name:"上半身",t:"15〜45分",mode:"seq",exRest:60,items:[
+    {n:"ダンベルフロアプレス",yt:"LT5scAMgLgQ",fig:"floor_press",ty:"rep",sets:3,reps:"10〜12回",rest:45},
+    {n:"座ったショルダープレス",yt:"PHx4VD8G08A",fig:"seated_press",ty:"rep",sets:3,reps:"10〜12回",rest:45,note:"ベンチがなければ床や椅子に座って行う"},
+    {n:"片膝ワンアームロー",yt:"DFGhPtlJyFs",fig:"row_kneel",ty:"rep",sets:3,reps:"左右10〜12回",rest:45,note:"動画はベンチを使っている。床に片膝をつく形に変え、足首は床に置くだけ"},
+    {n:"フロアプルオーバー",yt:"6hlMKzdL_Xs",fig:"pullover",ty:"rep",sets:3,reps:"10〜12回",rest:45,note:"床に寝て行う"},
+    {n:"座ったアームカール",yt:"570A0iYvdu4",fig:"seated_curl",ty:"rep",sets:3,reps:"10〜12回",rest:45},
+    {n:"トライセプスエクステンション",yt:"8uHbpI5LQ9c",fig:"tricep",ty:"rep",sets:3,reps:"10〜12回",rest:45,note:"座る、または寝て行う"}]},
+   {name:"体幹",t:"45〜70分",mode:"circuit",rounds:3,roundRest:90,items:[
+    {n:"ダンベルクランチ",yt:"kRsXBpf1O68",fig:"crunch",ty:"time",work:45,rest:30},
+    {n:"デッドバグ",yt:"Wb7_mqepkfw",fig:"deadbug",ty:"time",work:45,rest:30,note:"ダンベルは両手で持つ"},
+    {n:"ロシアンツイスト",yt:"ySMkR43ibQE",fig:"twist",ty:"time",work:45,rest:30,note:"かかとは床につけたまま行う"},
+    {n:"膝つきプランク",yt:"UjdBxNmHpjs",fig:"knee_plank",ty:"time",work:45,rest:30},
+    {n:"膝つきサイドプランク",yt:"WFATHtuGgH8",fig:"side_plank_k",ty:"time",work:45,rest:30,note:"左右交互に（1周ごとに向きを変える）"}]},
+   {name:"股関節・けがをしていない脚",t:"70〜85分",mode:"seq",exRest:45,items:[
+    {n:"横向きの脚上げ",yt:"NXOP-cXcN_E",fig:"side_leg",ty:"rep",sets:2,reps:"12〜15回",rest:30,note:"ダンベルは太ももに乗せる"},
+    {n:"グルートブリッジ",yt:"VVR4JUzNSdE",fig:"bridge",ty:"rep",sets:2,reps:"12〜15回",rest:30,note:"足首が痛ければ中止する"},
+    {n:"うつ伏せでの脚上げ",yt:"7sMG5ZNfNuk",fig:"prone_leg",ty:"rep",sets:2,reps:"12〜15回",rest:30},
+    {n:"座ってひざ伸ばし（けがをしていない脚）",fig:"leg_ext",ty:"rep",sets:2,reps:"15回",rest:30,add:1,note:"けがをしていない脚だけ。ひざを伸ばして2秒止める"},
+    {n:"横向き内もも上げ（けがをしていない脚）",fig:"adductor",ty:"rep",sets:2,reps:"15回",rest:30,add:1,note:"けがをしていない脚を下にして寝て、下の脚を上げる"}]},
+   {name:"バスケ枠（座ったまま）",t:"85〜100分",mode:"seq",exRest:30,items:[
+    {n:"座ったままのドリブル",fig:"dribble_sit",ty:"time",sets:5,work:45,rest:15,bb:1,add:1,note:"椅子に座って強く低くつく。右手→左手→前後→左右→股の下（8の字）。ボールを足に当てない"},
+    {n:"座ったままの壁パス",fig:"pass_sit",ty:"time",sets:5,work:45,rest:15,bb:1,add:1,note:"壁から2〜3m。チェストパス→片手プッシュ→オーバーヘッド。ボールが足に来ない距離で"},
+    {n:"寝たままのシュートフォーム",fig:"lying_shot",ty:"time",sets:3,work:60,rest:20,bb:1,add:1,note:"あおむけで真上に打ち上げ、同じ手でキャッチ。手首のスナップと回転を確認"}]},
+   {name:"心肺",t:"100〜110分",mode:"seq",exRest:30,items:[
+    {n:"座ったまま行うダンベルパンチ",yt:"TEi-YPEtbm8",fig:"punch",ty:"time",sets:8,work:30,rest:30,note:"1〜2kgのダンベルで30秒連打"}]},
+   {name:"クールダウン",t:"110〜120分",mode:"seq",exRest:10,items:[
+    {n:"全身ストレッチ",yt:"NxNv5HLjs3I",fig:"stretch",ty:"time",sets:1,work:480,note:"足首を伸ばす動きは飛ばす"},
+    {n:"足首を上げて休む",fig:"elevate_leg",ty:"time",sets:1,work:120,note:"クッションなどで足首を心臓より高くして休ませる"}]}
+  ]},
+ hand:{name:"小指骨折",inj:"hand",icon:"✋",sub:"片手が使えない",
+  cond:["ダンベルは健側（けがをしていない側）の手だけで持つ。","患側の手は握らない・手をつかない。","人からのパスは受けない（ボールが当たると危ない）。"],
+  later:"ジャンプ・ダッシュ・レイアップなど「許可が必要」の種目は、医師・トレーナーの許可が出てから行います。",
+  blocks:[
+   {name:"ウォームアップ",t:"0〜10分",mode:"seq",exRest:15,items:[
+    {n:"足踏み・ステップタッチ",yt:"s4KS5EDnOrE",fig:"march",ty:"time",sets:1,work:180},
+    {n:"股関節と肩のストレッチ",fig:"hip_sh",ty:"time",sets:1,work:180,note:"患側の手で体を支えたり、引っぱったりしない"},
+    {n:"反応トレーニング",fig:"ready",ty:"time",sets:3,work:30,rest:30,react:1,bb:1,add:1,note:"画面に出た方向へすばやく体を向ける（右・左・前・後ろ）。手は使わない"}]},
+   {name:"下半身",t:"10〜45分",mode:"seq",exRest:60,items:[
+    {n:"片手ゴブレットスクワット",yt:"YMlhhmdTPXE",fig:"goblet1",ty:"rep",sets:3,reps:"10〜15回",rest:45,note:"健側の手でダンベルを肩にかつぐ。患側の手は添えない（Claudeの提案で変更）"},
+    {n:"ブルガリアンスクワット",yt:"hvEWYZSCjqU",fig:"bulgarian",ty:"rep",sets:3,reps:"左右10〜15回",rest:45,note:"ダンベルは健側の手だけ"},
+    {n:"ワンアームルーマニアンデッドリフト",yt:"GaXELG1g_fs",fig:"rdl1",ty:"rep",sets:3,reps:"10〜15回",rest:45,note:"最初は両脚で立って行う"},
+    {n:"リバースランジ",yt:"G1oPSwAJH_Q",fig:"rev_lunge",ty:"rep",sets:3,reps:"左右10〜15回",rest:45},
+    {n:"片脚カーフレイズ",yt:"sGnxsF5d8MQ",fig:"calf1",ty:"rep",sets:3,reps:"左右15回",rest:45,note:"壁には健側の手をつく"},
+    {n:"ヒップスラスト",yt:"QOT4DCLCIl8",fig:"hip_thrust",ty:"rep",sets:3,reps:"10〜15回",rest:45,note:"ダンベルは腰に乗せ、健側の手で押さえる"}]},
+   {name:"体幹",t:"45〜70分",mode:"circuit",rounds:3,roundRest:60,items:[
+    {n:"肘をつくプランク",yt:"HgNFF7pFZSU",fig:"elbow_plank",ty:"time",work:40,rest:30,note:"患側の手は開いて浮かせる"},
+    {n:"肘をつくサイドプランク",yt:"z_X1eVmll-w",fig:"side_plank",ty:"time",work:40,rest:30,note:"健側の肘をつく側だけでもよい"},
+    {n:"デッドバグ",yt:"Wb7_mqepkfw",fig:"deadbug0",ty:"time",work:40,rest:30,note:"ダンベルは持たない"},
+    {n:"レッグレイズ",yt:"JmG5MLaDS38",fig:"leg_raise",ty:"time",work:40,rest:30},
+    {n:"スーツケースキャリー",yt:"y-hn_Ha1-RE",fig:"carry",ty:"time",work:40,rest:30,note:"健側の手でダンベルを持って歩く（英語の動画）"}]},
+   {name:"上半身（健側のみ）",t:"70〜85分",mode:"seq",exRest:30,items:[
+    {n:"ワンアームロー",yt:"DFGhPtlJyFs",fig:"row_kneel",ty:"rep",sets:3,reps:"12回",rest:30,note:"健側のみ"},
+    {n:"ワンアームショルダープレス",yt:"5EIL3fCeyZs",fig:"seated_press1",ty:"rep",sets:3,reps:"12回",rest:30,note:"健側のみ"},
+    {n:"ワンアームフロアプレス",yt:"csvfESQaMeU",fig:"floor_press1",ty:"rep",sets:3,reps:"12回",rest:30,note:"健側のみ（英語の動画）"},
+    {n:"アームカール",yt:"570A0iYvdu4",fig:"curl1",ty:"rep",sets:3,reps:"12回",rest:30,note:"健側のみ"},
+    {n:"サイドレイズ",yt:"yxtYmrr5ux4",fig:"lat_raise",ty:"rep",sets:3,reps:"12回",rest:30,note:"患側の腕は自重だけ"},
+    {n:"フロントレイズ",yt:"i3Fc-OYdoo0",fig:"front_raise",ty:"rep",sets:3,reps:"12回",rest:30,note:"患側の腕は自重だけ"}]},
+   {name:"バスケ枠（健側の手）",t:"85〜95分",mode:"seq",exRest:30,items:[
+    {n:"健側の手でドリブル",fig:"dribble",ty:"time",sets:4,work:45,rest:15,bb:1,add:1,note:"その場→歩きながら→ジョグ。健側が利き手でなければ、逆手を伸ばすチャンス"},
+    {n:"健側の手でレイアップ",fig:"layup",ty:"time",sets:3,work:60,rest:30,bb:1,add:1,permit:1,note:"パスはもらわず、自分で持って入る。最初はステップだけ"},
+    {n:"シュートの足（ボールなし）",fig:"shot_feet",ty:"time",sets:3,work:45,rest:15,bb:1,add:1,note:"ステップバック、1-2ステップ、ホップの足だけをそろえる"}]},
+   {name:"心肺・フットワーク",t:"95〜115分",mode:"circuit",rounds:3,roundRest:60,items:[
+    {n:"その場もも上げ",yt:"8aRcPFz5oaY",fig:"march",ty:"time",work:30,rest:30},
+    {n:"スケーターステップ",yt:"CAgSdqGmemk",fig:"skater",ty:"time",work:30,rest:30,note:"跳ばずに横へ踏み出す"},
+    {n:"自重スクワット",fig:"squat",ty:"time",work:30,rest:30},
+    {n:"ディフェンススライド",fig:"slide",ty:"time",work:30,rest:30,bb:1,add:1,note:"腰を低く、足をそろえない。手は広げる（床にはつかない）"},
+    {n:"クローズアウト",fig:"closeout",ty:"time",work:30,rest:30,bb:1,add:1,permit:1,note:"ダッシュ→小刻みに止まる→手を上げる。止まるときは転ばないように"},
+    {n:"ジャンプと着地",fig:"jump",ty:"time",work:30,rest:30,bb:1,add:1,permit:1,note:"低く跳んでピタッと止まる。手をつかないよう広い場所で"}]},
+   {name:"クールダウン",t:"115〜120分",mode:"seq",exRest:10,items:[
+    {n:"全身ストレッチ",yt:"NxNv5HLjs3I",fig:"stretch",ty:"time",sets:1,work:240,note:"手をつく姿勢は飛ばす"},
+    {n:"患側の手を上げて休む",fig:"elevate_arm",ty:"time",sets:1,work:60,note:"患側の手を心臓より高く上げて休ませる"}]}
+  ]}
+};
+const TR_WEIGHT="重さの目安　上半身：10〜12回で「あと2回できる」と感じる重さ／下半身・体幹：フォームを崩さずに15回できる重さ";
+const REP_SEC=55;
+let tr={view:"home",cs:null,permit:false,ok:false,s:null,opt:(()=>{try{return JSON.parse(localStorage.getItem("tn-tr-opt")||'{"snd":true,"voice":true}')}catch(e){return{snd:true,voice:true}}})()};
+const trSaveOpt=()=>{try{localStorage.setItem("tn-tr-opt",JSON.stringify(tr.opt))}catch(e){}};
+const trLog=()=>{try{return JSON.parse(localStorage.getItem("tn-tr-log")||"[]")}catch(e){return[]}};
+const tfmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const useIt=(ex,permit)=>!ex.permit||permit;
+
+function trSteps(c,permit,fromBlock){
+  const out=[];const B=TRAIN[c].blocks;
+  B.forEach((b,bi)=>{if(bi<fromBlock)return;
+    const items=b.items.filter(x=>useIt(x,permit));if(!items.length)return;
+    if(out.length)out.push({k:"rest",sec:30,why:"次は「"+b.name+"」"});
+    const W=(ex,set,sets,round)=>out.push({k:"work",ex,set,sets,round,rounds:b.rounds,bi,sec:ex.ty==="time"?ex.work:null});
+    if(b.mode==="circuit"){for(let r=1;r<=b.rounds;r++){items.forEach((ex,i)=>{W(ex,r,b.rounds,r);if(i<items.length-1)out.push({k:"rest",sec:ex.rest||20})});if(r<b.rounds)out.push({k:"rest",sec:b.roundRest,why:"次の周へ"})}}
+    else items.forEach((ex,i)=>{for(let s=1;s<=(ex.sets||1);s++){W(ex,s,ex.sets||1);if(s<(ex.sets||1)&&ex.rest)out.push({k:"rest",sec:ex.rest})}if(i<items.length-1&&b.exRest)out.push({k:"rest",sec:b.exRest})});
+  });
+  // 休憩の「次」を埋める
+  for(let i=0;i<out.length;i++)if(out[i].k==="rest")out[i].next=out.slice(i+1).find(x=>x.k==="work");
+  out.forEach(x=>x.est=x.sec||REP_SEC);
+  return out;
+}
+const trTotal=st=>st.reduce((a,x)=>a+x.est,0);
+const pills=ex=>`${ex.bb?'<span class="pill p-now">バスケ</span>':""}${ex.add?'<span class="pill p-on">追加</span>':""}${ex.permit?'<span class="pill p-fix">許可が必要</span>':""}`;
+const amount=(ex,b)=>ex.ty==="rep"?`${ex.reps}×${ex.sets}セット`:b&&b.mode==="circuit"?`${ex.work}秒×${b.rounds}周`:ex.sets>1?`${ex.work}秒×${ex.sets}${ex.rest?"（休み"+ex.rest+"秒）":""}`:tfmt(ex.work).replace(/^(\d+):00$/,"$1分");
+
+function train(){
+  if(tr.s&&!tr.s.done)return trRun();
+  if(tr.view==="case")return trCase();
+  const log=trLog().slice(-5).reverse();
+  view.innerHTML=`<h2>トレーニング</h2>
+  <p>けがで練習に入れない期間の、約2時間のメニューです。けがの種類を選ぶと、図とタイマーで順番に進められます。</p>
+  <div class="trsafe"><b>始める前に</b><ul><li>医師・トレーナー・先生に「やってよい範囲」を確認する</li><li>痛み・腫れ・しびれが出たらすぐ中止し、先生に伝える</li><li>けがをした部位に体重をかけない・ひねらない</li></ul></div>
+  <div class="grid">${Object.entries(TRAIN).map(([k,c])=>`<button class="card trcase" data-tr="case" data-c="${k}"><span class="tri">${c.icon}</span><b>${esc(c.name)}</b><small>${esc(c.sub)}・約2時間</small><br><small>${c.blocks.map(b=>esc(b.name.replace(/（.*/,""))).join("→")}</small></button>`).join("")}</div>
+  <p class="note">けがの種類は今後追加していきます。</p>
+  ${log.length?`<h3>この端末の記録</h3><ul class="trlog">${log.map(l=>`<li>${esc(l.d)}　${esc(TRAIN[l.c]?TRAIN[l.c].name:l.c)}　${l.min}分${l.end?"（途中で終了）":"（完了）"}</li>`).join("")}</ul>`:""}`;
+}
+function trCase(){
+  const c=TRAIN[tr.cs],st=trSteps(tr.cs,tr.permit,0),hasPermit=c.blocks.some(b=>b.items.some(x=>x.permit));
+  view.innerHTML=`<button class="back" data-tr="home">← けがの種類を選び直す</button>
+  <h2 style="margin-top:4px">${c.icon} ${esc(c.name)}のメニュー</h2>
+  <div class="trsafe"><ul>${c.cond.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="note" style="margin:6px 0 0">${esc(TR_WEIGHT)}</p></div>
+  <label class="trchk"><input type="checkbox" id="trOk" ${tr.ok?"checked":""}> 医師・トレーナー・先生に、このメニューをやってよいと確認した</label>
+  ${hasPermit?`<label class="trchk"><input type="checkbox" id="trPm" ${tr.permit?"checked":""}> ジャンプ・ダッシュ・レイアップの許可も出ている（チェックしないと「許可が必要」の種目はとばします）</label>`:""}
+  <button class="btn trgo" data-tr="start" data-b="0" ${tr.ok?"":"disabled"}>▶ 最初から始める（約${Math.round(trTotal(st)/60)}分）</button>
+  <p class="note">${esc(c.later)}</p>
+  ${c.blocks.map((b,bi)=>`<section class="trblk"><div class="trbh"><span class="trt">${esc(b.t)}</span><b>${esc(b.name)}</b><small>${b.mode==="circuit"?`${b.items.length}種目を${b.rounds}周`:""}</small><button class="trfrom" data-tr="start" data-b="${bi}" ${tr.ok?"":"disabled"}>ここから ▶</button></div>
+   ${b.items.map(ex=>`<details class="trex${useIt(ex,tr.permit)?"":" skip"}"><summary><span>${esc(ex.n)}</span><small>${amount(ex,b)}</small>${pills(ex)}</summary>
+    ${figSVG(ex.fig,c.inj)}${ex.note?`<p class="trnote">⚠ ${esc(ex.note)}</p>`:""}${ex.yt?`<button class="mv" data-tr="video" data-yt="${ex.yt}" data-n="${esc(ex.n)}">▶ 参考動画を見る</button>`:'<p class="note">参考動画なし（図を見て行う）</p>'}</details>`).join("")}</section>`).join("")}
+  <p class="note">図の赤い丸が、けがをしている部位です。参考動画はけがをしていない人向けのやり方を含みます。画面の⚠の注意を優先してください。</p>`;
+  const ok=$("#trOk");if(ok)ok.onchange=()=>{tr.ok=ok.checked;trCase()};
+  const pm=$("#trPm");if(pm)pm.onchange=()=>{tr.permit=pm.checked;trCase()};
+  view.querySelectorAll("details.trex").forEach(d=>d.addEventListener("toggle",startFigs));
+}
+
+// ---- 実行 ----
+let actx=null,wlock=null,ttimer=0;
+function beep(f,d){if(!tr.opt.snd)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function say(t){if(!tr.opt.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";speechSynthesis.speak(u)}catch(e){}}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+async function lockOn(){try{if("wakeLock" in navigator&&!wlock){wlock=await navigator.wakeLock.request("screen");wlock.addEventListener("release",()=>wlock=null)}}catch(e){wlock=null}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&tr.s&&!tr.s.done)lockOn()});
+
+function trStart(bi){
+  const steps=trSteps(tr.cs,tr.permit,bi);
+  tr.s={c:tr.cs,steps,i:0,run:true,start:Date.now(),done:false,stopped:false,quiz:null,ans:false};
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  lockOn();trEnter(0);clearInterval(ttimer);ttimer=setInterval(trTick,250);
+}
+function trEnter(i){
+  const s=tr.s;s.i=i;const st=s.steps[i];
+  if(!st){trFinish(false);return}
+  s.endAt=st.sec?Date.now()+st.sec*1000:null;s.t0=Date.now();s.left=st.sec;s.lastBeep=null;s.run=true;
+  if(st.k==="rest"){const pool=TERMS.filter(t=>t.star).length?TERMS.filter(t=>t.star):TERMS;s.quiz=st.sec>=30&&pool.length?pool[Math.floor(Math.random()*pool.length)]:null;s.ans=false;
+    say("休憩 "+st.sec+"秒"+(st.next?"。次は "+st.next.ex.n:""))}
+  else say(st.ex.n+(st.sec?" "+st.sec+"秒":" "+st.ex.reps));
+  beep(st.k==="rest"?660:880,.25);vib(120);
+  if(show.cur==="train")trRun();
+}
+function trTick(){
+  const s=tr.s;if(!s||s.done){clearInterval(ttimer);return}
+  const st=s.steps[s.i];
+  if(s.run&&st.sec){const left=(s.endAt-Date.now())/1000;s.left=left;
+    const w=Math.ceil(left);if(w<=3&&w>=1&&s.lastBeep!==w){s.lastBeep=w;beep(520,.12)}
+    if(left<=0){trEnter(s.i+1);return}}
+  if(st.ex&&st.ex.react&&s.run)trReact();
+  if(show.cur!=="train")return;
+  const tm=$("#trTime");if(tm)tm.textContent=st.sec?tfmt(s.run?s.left:s.left):tfmt((Date.now()-s.t0)/1000);
+  const done=s.steps.slice(0,s.i).reduce((a,x)=>a+x.est,0)+(st.sec?st.sec-(s.left||0):Math.min(REP_SEC,(Date.now()-s.t0)/1000));
+  const tot=trTotal(s.steps),pb=$("#trBar");if(pb)pb.style.width=(100*done/tot).toFixed(1)+"%";
+  const pt=$("#trPT");if(pt)pt.textContent=`${Math.floor(done/60)}分 / 約${Math.round(tot/60)}分`;
+}
+let reactT=0;
+function trReact(){const el=$("#trCue");if(!el)return;const now=Date.now();if(now<reactT)return;
+  const C=[["→","右"],["←","左"],["↑","前"],["↓","後ろ"]],c=C[Math.floor(Math.random()*4)];
+  el.innerHTML=`<span>${c[0]}</span><small>${c[1]}</small>`;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");reactT=now+1300+Math.random()*1200}
+function trRun(){
+  const s=tr.s,c=TRAIN[s.c],st=s.steps[s.i];
+  if(s.done){trDone();return}
+  const blk=st.k==="work"?c.blocks[st.bi]:null;
+  const head=`<div class="trhead"><div class="trprog"><i id="trBar"></i></div><small id="trPT"></small></div>`;
+  const ctl=`<div class="trctl"><button data-tr="prev" aria-label="前へ">◀</button><button data-tr="pause" class="pl">${s.run?"⏸ 一時停止":"▶ 再開"}</button><button data-tr="next" aria-label="次へ">▶▶</button></div>
+   <div class="trctl2"><button data-tr="snd" aria-pressed="${tr.opt.snd}">音</button><button data-tr="voice" aria-pressed="${tr.opt.voice}">読み上げ</button><button data-tr="quit">終わる</button><button data-tr="pain" class="trpain">痛い・中止</button></div>`;
+  if(st.k==="rest"){const nx=st.next;
+    view.innerHTML=`${head}<div class="trrest"><p class="trlbl">休憩${st.why?"　"+esc(st.why):""}</p><div class="trbig" id="trTime">${tfmt(st.sec)}</div>
+    <button class="mv" data-tr="plus">＋30秒</button></div>
+    ${nx?`<div class="trnext"><small>次</small><b>${esc(nx.ex.n)}</b><span>${nx.sec?nx.sec+"秒":esc(nx.ex.reps)}${nx.rounds?`　${nx.round}周目`:nx.sets>1?`　${nx.set}/${nx.sets}セット`:""}</span>${figSVG(nx.ex.fig,c.inj)}${nx.ex.note?`<p class="trnote">⚠ ${esc(nx.ex.note)}</p>`:""}</div>`:""}
+    ${s.quiz?`<div class="trq"><small>休憩中のクイズ　この用語の意味は？</small><b>${esc(s.quiz.w)}</b>${s.ans?`<p>${esc(s.quiz.d)}</p>`:'<button class="mv" data-tr="ans">答えを見る</button>'}</div>`:""}${ctl}`;
+  }else{const ex=st.ex;
+    view.innerHTML=`${head}<div class="trwork"><p class="trlbl">${esc(blk.t)}　${esc(blk.name)}</p><h2>${esc(ex.n)}</h2>
+    <p class="trset">${st.rounds?`${st.round} / ${st.rounds} 周`:`${st.set} / ${st.sets} セット`}　${ex.ty==="rep"?esc(ex.reps):st.sec+"秒"}　${pills(ex)}</p>
+    ${ex.react?`<div class="trcue" id="trCue"><span>●</span><small>準備</small></div>`:figSVG(ex.fig,c.inj)}
+    ${ex.note?`<p class="trnote">⚠ ${esc(ex.note)}</p>`:""}
+    ${ex.ty==="rep"?`<div class="trbig sm" id="trTime">0:00</div><button class="btn trdone" data-tr="next">✓ セット完了</button>`:`<div class="trbig" id="trTime">${tfmt(st.sec)}</div>`}
+    ${ex.yt?`<button class="mv" data-tr="video" data-yt="${ex.yt}" data-n="${esc(ex.n)}">▶ 参考動画</button>`:""}</div>${ctl}`;
+  }
+  trTick();startFigs();
+}
+function trFinish(stopped){const s=tr.s;s.done=true;s.stopped=stopped;clearInterval(ttimer);try{wlock&&wlock.release()}catch(e){}wlock=null;
+  const min=Math.round((Date.now()-s.start)/60000),d=new Date();
+  const log=trLog();log.push({c:s.c,d:`${d.getMonth()+1}/${d.getDate()}`,min,end:stopped});try{localStorage.setItem("tn-tr-log",JSON.stringify(log.slice(-30)))}catch(e){}
+  if(!stopped){beep(988,.4);say("おつかれさまでした")}
+  if(show.cur==="train")trDone();}
+function trDone(){const s=tr.s,c=TRAIN[s.c],min=Math.round((Date.now()-s.start)/60000);
+  const names=[...new Set(s.steps.slice(0,s.stopped?s.i:s.steps.length).filter(x=>x.k==="work").map(x=>x.ex.n))];
+  view.innerHTML=`<h2>${s.stopped?"今日はここまで":"おつかれさまでした！"}</h2>
+  ${s.pain?`<div class="trsafe pain"><b>痛みが出たときは</b><ul><li>その部位を動かさず、冷やして休む</li><li>今日のうちに先生・トレーナーに伝える</li><li>同じ種目は、許可が出るまでとばす</li></ul></div>`:""}
+  <p>${esc(c.name)}のメニュー　${min}分　${names.length}種目</p><ul class="trlog">${names.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>
+  <p class="note">記録はこの端末にだけ保存されます。</p><button class="btn" data-tr="home">トレーニングのはじめに戻る</button>`;
+  tr.s=null;tr.view="home";}
+function trClick(b){const a=b.dataset.tr,s=tr.s;
+  if(a==="case"){tr.cs=b.dataset.c;tr.view="case";tr.ok=false;tr.permit=false;trCase();window.scrollTo(0,0)}
+  else if(a==="home"){tr.view="home";train();window.scrollTo(0,0)}
+  else if(a==="start"){if(tr.ok){trStart(+b.dataset.b);window.scrollTo(0,0)}}
+  else if(a==="video")openPlayer("ref",{title:b.dataset.n,url:YT(b.dataset.yt),memo:"参考動画です。けがをしていない人向けのやり方を含むので、アプリの⚠の注意を優先してください。"});
+  else if(!s)return;
+  else if(a==="pause"){s.run=!s.run;const st=s.steps[s.i];if(st.sec){if(s.run)s.endAt=Date.now()+s.left*1000}trRun()}
+  else if(a==="next")trEnter(s.i+1);
+  else if(a==="prev"){let j=s.i-1;while(j>0&&s.steps[j].k==="rest")j--;trEnter(Math.max(0,j))}
+  else if(a==="plus"){s.endAt+=30000;s.left+=30;trTick()}
+  else if(a==="ans"){s.ans=true;trRun()}
+  else if(a==="snd"||a==="voice"){tr.opt[a]=!tr.opt[a];trSaveOpt();trRun()}
+  else if(a==="quit")trFinish(true);
+  else if(a==="pain"){s.pain=true;say("中止します");trFinish(true)}
+}
+
+function show(t){show.cur=t;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));({themes,clips,refs,words,train})[t]();window.scrollTo(0,0)}
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.tab)};
 view.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.tr){trClick(b);return}
   if(b.dataset.theme){theme(b.dataset.theme);window.scrollTo(0,0)}
   else if(b.dataset.go)show(b.dataset.go);
   else if(b.dataset.wgo){wTheme=b.dataset.wgo;wStar=false;wCat="all";wMode="flash";fIdx=0;show("words")}
@@ -280,6 +801,11 @@ view.onclick=e=>{const b=e.target.closest("button");if(!b)return;
   else if(b.dataset.f){clipFilter=b.dataset.f;clips()}
   else if(b.dataset.cat){clipCat=b.dataset.cat;clips()}
   else if(b.dataset.rt){refTheme=b.dataset.rt;refs()}
+  else if(b.closest(".anim")&&b.dataset.an)animCtl(b);
+  else if(b.dataset.wa){wAnim=b.dataset.wa;if(b.dataset.wgo2){wMode="move";show("words")}else wBody()}
+  else if(b.dataset.sqa){if(sq.ans==null){sq.ans=+b.dataset.sqa;if(sq.ans===QUIZ[sq.order[sq.i]].ok)sq.ok++;wBody()}}
+  else if(b.dataset.sqnext){sq.i++;sq.ans=null;wBody()}
+  else if(b.dataset.sqnew){QUIZ.forEach(q=>delete q._ch);sq=null;wBody()}
   else if(b.dataset.wm){wMode=b.dataset.wm;fOpen=false;words()}
   else if(b.dataset.wc){wCat=b.dataset.wc;fIdx=0;words()}
   else if(b.dataset.wstar){wStar=!wStar;fIdx=0;words()}

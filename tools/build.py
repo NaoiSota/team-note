@@ -26,5 +26,7 @@ for g in sorted(d["games"],key=lambda g:cell(g,1),reverse=True):
 terms=[{"w":cell(r,1),"en":cell(r,2),"cat":cell(r,3),"d":cell(r,4),"th":cell(r,5) if cell(r,5) in ids else "","star":cell(r,6)!=""} for r in d.get("terms",[]) if cell(r,1) and cell(r,4)]
 J=lambda x:json.dumps(x,ensure_ascii=False).replace("<","\\u003c")
 block=f"const THEMES={J(th)};\nconst CLIPS=[];\nconst GAMES={J(games)};\nconst REFS={J(refs)};\nconst TERMS={J(terms)};\n"
-open(sys.argv[3],"w").write(html.replace("/*DATA*/",block))
+out=html.replace("/*DATA*/",block)
+if "--artifact" in sys.argv: out=out.replace("const EMBED=true;","const EMBED=false;")
+open(sys.argv[3],"w").write(out)
 print(len(th),len(refs),len(games),len(terms))
