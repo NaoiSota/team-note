@@ -60,6 +60,7 @@ dialog::backdrop{background:#000a}
 .player .play{width:64px;height:64px;border-radius:50%;background:var(--or);display:grid;place-items:center;margin:0 auto 10px}
 .player iframe{width:100%;height:100%;border:0;border-radius:16px 16px 0 0;display:block}
 .player.embed{padding:0}
+.player.ig{aspect-ratio:auto;height:min(78vh,720px);background:#fff}
 .player small{opacity:.75;font-size:13px;display:block;max-width:440px}
 .dbody{padding:16px}
 .dbody a{color:var(--bl);font-weight:700}
@@ -192,10 +193,12 @@ function refs(){
 }
 function openPlayer(kind,item){
   const yt=kind==="ref",url=item.url||"",ig=/instagram\.com/.test(url),p=yt&&!ig?parseYT(url):null;
+  const igm=ig?url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/):null;
   const pl=$("#pl");
   if(p){const st=p.sec||toSec(item.start);pl.className="player embed";pl.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${p.id}?rel=0&playsinline=1${st?"&start="+st:""}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(item.title||"")}"></iframe>`}
+  else if(igm){pl.className="player embed ig";pl.innerHTML=`<iframe src="https://www.instagram.com/${igm[1]==="reels"?"reel":igm[1]}/${igm[2]}/embed/" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" title="${esc(item.title||"")}"></iframe>`}
   else{pl.className="player";pl.innerHTML=`<div>${playSVG}<b>${ig?"Instagram の動画":yt&&url?"外部サイトの動画":yt?"解説（動画なし）":"試合映像"}</b><small>${ig?"Instagramの動画はアプリ内で再生できないため、下のリンクから開いてください。":yt&&!url?"この項目には動画URLが登録されていません。":""}</small></div>`}
-  $("#db").innerHTML=`<button class="close" id="cl">閉じる</button><b style="font-size:18px">${esc(yt?item.title:item.g)}</b><p style="margin:6px 0">${yt?"":kindPill(item.kind)}${item.th?`<span class="pill p-tag">${esc(thName(item.th))}</span>`:""}${item.who?"<br><small>"+esc(item.who)+(item.date?"　"+esc(item.date):"")+"</small>":""}</p><p style="margin:0">${esc(item.memo)}</p>${/^https:\/\//.test(url)?`<p><a href="${esc(url)}" target="_blank" rel="noopener">${ig?"Instagramで開く":"再生できないときは YouTube で開く"}</a></p>`:""}`;
+  $("#db").innerHTML=`<button class="close" id="cl">閉じる</button><b style="font-size:18px">${esc(yt?item.title:item.g)}</b><p style="margin:6px 0">${yt?"":kindPill(item.kind)}${item.th?`<span class="pill p-tag">${esc(thName(item.th))}</span>`:""}${item.who?"<br><small>"+esc(item.who)+(item.date?"　"+esc(item.date):"")+"</small>":""}</p><p style="margin:0">${esc(item.memo)}</p>${/^https:\/\//.test(url)?`<p><a href="${esc(url)}" target="_blank" rel="noopener">${ig?"再生できないときは Instagram で開く":"再生できないときは YouTube で開く"}</a></p>`:""}`;
   $("#cl").onclick=()=>dlg.close();
   dlg.showModal();
 }
