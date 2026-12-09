@@ -23,7 +23,8 @@ games=[]
 for g in sorted(d["games"],key=lambda g:cell(g,1),reverse=True):
     v=re.findall(r"/file/d/([\w-]+)",cell(g,7))
     if v:games.append({"d":cell(g,1).replace("/","-"),"g":cell(g,9) or cell(g,0),"cat":CAT.get(cell(g,2),"of"),"v":v})
+terms=[{"w":cell(r,1),"en":cell(r,2),"cat":cell(r,3),"d":cell(r,4),"th":cell(r,5) if cell(r,5) in ids else "","star":cell(r,6)!=""} for r in d.get("terms",[]) if cell(r,1) and cell(r,4)]
 J=lambda x:json.dumps(x,ensure_ascii=False).replace("<","\\u003c")
-block=f"const THEMES={J(th)};\nconst CLIPS=[];\nconst GAMES={J(games)};\nconst REFS={J(refs)};\n"
+block=f"const THEMES={J(th)};\nconst CLIPS=[];\nconst GAMES={J(games)};\nconst REFS={J(refs)};\nconst TERMS={J(terms)};\n"
 open(sys.argv[3],"w").write(html.replace("/*DATA*/",block))
-print(len(th),len(refs),len(games))
+print(len(th),len(refs),len(games),len(terms))
