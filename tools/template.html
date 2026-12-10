@@ -193,6 +193,7 @@ h1 .nb{display:inline-block}
 .trctl2 button{font-size:13px;padding:0 2px}
 #db a{display:inline-block;padding:8px 0}
 }
+.chips.row1{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-right:-16px;padding-right:16px}.chips.row1::-webkit-scrollbar{display:none}.chips.row1 button{flex:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -322,14 +323,14 @@ const KNOWN=(()=>{try{return new Set(JSON.parse(localStorage.getItem("tn-known")
 const saveKnown=()=>{try{localStorage.setItem("tn-known",JSON.stringify([...KNOWN]))}catch(e){}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function wFiltered(){const q=wQ.trim().toLowerCase();return TERMS.filter(t=>(wCat==="all"||t.cat===wCat)&&(!wStar||t.star)&&(wTheme==="all"||t.th===wTheme)&&(!q||(t.w+t.en+t.d).toLowerCase().includes(q)))}
-function words(){
+function words(){{const o=document.querySelector(".chips.row1");if(o)words.sl=o.scrollLeft}
   const cats=[...new Set(TERMS.map(t=>t.cat))],list=wFiltered();
   const themesWith=THEMES.filter(th=>TERMS.some(t=>t.th===th.id));
   view.innerHTML=`<h2>用語</h2><p class="note" style="margin-top:-4px">★は今週の重点で必ず覚える用語です。覚えた用語に印を付けると、この端末に記録されます。</p>
   <div class="seg" role="tablist">${[["list","一覧"],["move","動き"],["scene","場面クイズ"]].map(([k,l])=>`<button role="tab" data-wm="${k}" aria-selected="${wMode===k}">${l}</button>`).join("")}</div>
-  ${wMode==="move"||wMode==="scene"?"":`<div class="chips"><button data-wstar="1" aria-pressed="${wStar}">★ 重要だけ</button>${themesWith.map(th=>`<button data-wth="${th.id}" aria-pressed="${wTheme===th.id}">${esc(th.name)}</button>`).join("")}${wTheme!=="all"?'<button data-wth="all">テーマ解除</button>':""}</div>
-  <div class="chips"><button data-wc="all" aria-pressed="${wCat==="all"}">すべての分類</button>${cats.map(c=>`<button data-wc="${esc(c)}" aria-pressed="${wCat===c}">${esc(c)}</button>`).join("")}</div>`}
+  ${wMode==="move"||wMode==="scene"?"":`<div class="chips row1"><button data-wstar="1" aria-pressed="${wStar}">★ 重要だけ</button>${themesWith.map(th=>`<button data-wth="${th.id}" aria-pressed="${wTheme===th.id}">${esc(th.name)}</button>`).join("")}${wTheme!=="all"?'<button data-wth="all">テーマ解除</button>':""}<button data-wc="all" aria-pressed="${wCat==="all"}">すべての分類</button>${cats.map(c=>`<button data-wc="${esc(c)}" aria-pressed="${wCat===c}">${esc(c)}</button>`).join("")}</div>`}
   <div id="wbody"></div>`;
+  {const r=document.querySelector(".chips.row1");if(r){r.scrollLeft=words.sl||0;r.onscroll=()=>{words.sl=r.scrollLeft}}}
   wBody();
 }
 function wBody(){
