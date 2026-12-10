@@ -181,6 +181,7 @@ details.trex.skip{opacity:.45}
 .trblk.skipb{opacity:.5}
 .ag{margin:10px 0 4px;font-weight:700;font-size:13px;color:#1d4e89}
 .avid{margin:4px 0 0;padding-left:0;list-style:none}.avid li{margin:4px 0}.avid a{color:#1d4e89;font-weight:600}
+.od{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:0 6px;vertical-align:2px;color:#fff}.od.of{background:#e8601c}.od.df{background:#1d4e89}
 </style>
 </head>
 <body>
@@ -344,7 +345,7 @@ function wBody(){
     return}
   if(!list.length){box.innerHTML='<p class="empty">この条件の用語はありません。</p>';return}
   if(wMode==="list"){
-    box.innerHTML=`<input class="search" type="search" id="wq" placeholder="用語・英語・説明で検索" value="${esc(wQ)}"><p class="score">${list.length}語のうち ${known}語 覚えた</p><div class="wl">${list.map(t=>`<div class="w${KNOWN.has(t.w)?" ok":""}"><button class="mk" data-known="${esc(t.w)}" aria-pressed="${KNOWN.has(t.w)}">${KNOWN.has(t.w)?"覚えた ✓":"覚えた"}</button>${t.star?'<span class="star">★</span>':""}<b>${esc(t.w)}</b><span class="en">${esc(t.en)}</span><p>${esc(t.d)}</p>${TERM2ANIM[t.w]?`<button class="mv" data-wa="${TERM2ANIM[t.w]}" data-wgo2="1">▶ 動きを見る</button><br>${(AVID[TERM2ANIM[t.w]]||[]).map(([vt],i)=>`<button class="mv" data-av="${TERM2ANIM[t.w]}:${i}">▶ 動画：${esc(vt)}</button><br>`).join("")}`:""}${t.th?`<span class="pill p-tag" style="margin-top:6px">${esc(thName(t.th))}</span>`:""}</div>`).join("")}</div>`;
+    box.innerHTML=`<input class="search" type="search" id="wq" placeholder="用語・英語・説明で検索" value="${esc(wQ)}"><p class="score">${list.length}語のうち ${known}語 覚えた</p><div class="wl">${list.map(t=>`<div class="w${KNOWN.has(t.w)?" ok":""}"><button class="mk" data-known="${esc(t.w)}" aria-pressed="${KNOWN.has(t.w)}">${KNOWN.has(t.w)?"覚えた ✓":"覚えた"}</button>${t.star?'<span class="star">★</span>':""}<b>${esc(t.w)}</b>${odTag(t.w)}<span class="en">${esc(t.en)}</span><p>${esc(t.d)}</p>${TERM2ANIM[t.w]?`<button class="mv" data-wa="${TERM2ANIM[t.w]}" data-wgo2="1">▶ 動きを見る</button><br>${(AVID[TERM2ANIM[t.w]]||[]).map(([vt],i)=>`<button class="mv" data-av="${TERM2ANIM[t.w]}:${i}">▶ 動画：${esc(vt)}</button><br>`).join("")}`:""}${t.th?`<span class="pill p-tag" style="margin-top:6px">${esc(thName(t.th))}</span>`:""}</div>`).join("")}</div>`;
     const q=$("#wq");q.oninput=()=>{wQ=q.value;const pos=q.selectionStart;wBody();const n=$("#wq");n.focus();n.setSelectionRange(pos,pos)};
   }else if(wMode==="flash"){
     if(fIdx>=list.length)fIdx=0;const t=list[fIdx];
@@ -573,6 +574,7 @@ const AVID={
  cross:[["オフボールスクリーンの種類と呼び方",Y("ZUZvzPJ8_wg")],["2人組オフボールスクリーン 16シーン",Y("f9tyV6QGF3s")]]
 };
 const TERM2ANIM={};Object.entries(ANIMS).forEach(([k,a])=>a.terms.forEach(t=>TERM2ANIM[t]=k));
+const odTag=w=>{const a=ANIMS[TERM2ANIM[w]];if(!a)return"";const g=a.g||"of";return g==="df"?'<span class="od df">ディフェンス</span>':`<span class="od of">オフェンス${g==="ob"?"（オフボール）":""}</span>`};
 /* 学習する用語は動く図のある語（各動きの最初の語）に絞る */
 {const keep=new Set(Object.values(ANIMS).map(a=>a.terms[0]));for(let i=TERMS.length-1;i>=0;i--)if(!keep.has(TERMS[i].w))TERMS.splice(i,1)}
 
