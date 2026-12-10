@@ -273,7 +273,7 @@ const useB=b=>!b.rehab||tr.rehab;
 const blocksOf=c=>tr.stage==="ret"&&c.ret?c.ret.blocks:c.blocks;
 const condOf=c=>tr.stage==="ret"&&c.ret?c.ret.cond:c.cond;
 const isLight=b=>b.day&&b.day!==tr.day;
-const DAYS={A:"A日（上半身を多め）",B:"B日（下半身を多め）"};
+const DAYS={A:"A日（上半身）",B:"B日（下半身）"};
 
 function trSteps(c,fromBlock){
   const out=[];
