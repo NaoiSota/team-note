@@ -883,7 +883,7 @@ function train(){
   view.innerHTML=`<h2>トレーニング</h2>
   <p>けがで練習に入れない期間の、約2時間のメニューです。「何が使えないか」の型を選ぶと、図とタイマーで順番に進められます。</p>
   <div class="trsafe"><b>始める前に</b><ul><li>医師・トレーナー・先生に「やってよい範囲」を確認する</li><li>痛み・腫れ・しびれが出たらすぐ中止し、先生に伝える</li><li>運動中の痛みは10のうち3まで。次の朝に痛みが増えていたら、量を減らすか休む</li></ul></div>
-  <div class="grid">${Object.entries(TRAIN).map(([k,c])=>`<button class="card trcase" data-tr="case" data-c="${k}"><span class="tri">${c.icon}</span><b>${esc(c.name)}</b><small>例：${c.labels.map(esc).join("・")}</small><br><small>約2時間${c.ret?"　守る時期／戻す時期":""}　${esc(c.src)}</small></button>`).join("")}</div>
+  <div class="grid">${Object.entries(TRAIN).map(([k,c])=>`<button class="card trcase" data-tr="case" data-c="${k}"><span class="tri">${c.icon}</span><b>${esc(c.name)}</b><small>例：${c.labels.map(esc).join("・")}</small><br><small>約2時間${c.ret?"　守る時期／戻す時期":""}</small></button>`).join("")}</div>
   <p class="note">自分のけががどの型か分からないときは、先生かトレーナーに聞いてください。</p>
   ${log.length?`<h3>この端末の記録</h3><ul class="trlog">${log.map(l=>`<li>${esc(l.d)}　${esc(TRAIN[l.c]?TRAIN[l.c].name:l.c)}${l.stage==="ret"?"（戻す時期）":""}${l.day?"・"+l.day+"日":""}　${l.min}分${l.end?"（途中で終了）":""}${l.p0!=null?`　痛み ${l.p0}→${l.p1!=null?l.p1:"?"}`:""}</li>`).join("")}</ul>`:""}`;
 }
