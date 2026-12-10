@@ -180,6 +180,7 @@ details.trex.skip{opacity:.45}
 .trwarn{background:#fbe4e4;color:#1b1b1d;border-left:5px solid #d92b2b;border-radius:10px;padding:10px 12px;font-weight:700}
 .trblk.skipb{opacity:.5}
 .ag{margin:10px 0 4px;font-weight:700;font-size:13px;color:#1d4e89}
+.avid{margin:4px 0 0;padding-left:0;list-style:none}.avid li{margin:4px 0}.avid a{color:#1d4e89;font-weight:600}
 </style>
 </head>
 <body>
@@ -328,7 +329,7 @@ function wBody(){
   const box=$("#wbody"),list=wFiltered();
   const known=list.filter(t=>KNOWN.has(t.w)).length;
   if(wMode==="move"){
-    box.innerHTML=`${[["of","攻め（ボールマンのスクリーン）"],["df","守り（ボールマンのスクリーンへの対応）"],["ob","オフボールのスクリーン"]].map(([g,h])=>`<p class="ag">${h}</p><div class="chips">${Object.entries(ANIMS).filter(([k,a])=>(a.g||"of")===g).map(([k,a])=>`<button data-wa="${k}" aria-pressed="${wAnim===k}">${esc(a.title)}</button>`).join("")}</div>`).join("")}${animBox(wAnim)}<h3>この動きに出てくる用語</h3><div class="wl">${ANIMS[wAnim].terms.map(n=>TERMS.find(t=>t.w===n)).filter(Boolean).map(t=>`<div class="w"><b>${esc(t.w)}</b><span class="en">${esc(t.en)}</span><p>${esc(t.d)}</p></div>`).join("")}</div>`;
+    box.innerHTML=`${[["of","攻め（ボールマンのスクリーン）"],["df","守り（ボールマンのスクリーンへの対応）"],["ob","オフボールのスクリーン"]].map(([g,h])=>`<p class="ag">${h}</p><div class="chips">${Object.entries(ANIMS).filter(([k,a])=>(a.g||"of")===g).map(([k,a])=>`<button data-wa="${k}" aria-pressed="${wAnim===k}">${esc(a.title)}</button>`).join("")}</div>`).join("")}${animBox(wAnim)}${AVID[wAnim]?`<h3>関連動画</h3><ul class="avid">${AVID[wAnim].map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">▶ ${esc(t)}</a></li>`).join("")}</ul>`:""}<h3>この動きに出てくる用語</h3><div class="wl">${ANIMS[wAnim].terms.map(n=>TERMS.find(t=>t.w===n)).filter(Boolean).map(t=>`<div class="w"><b>${esc(t.w)}</b><span class="en">${esc(t.en)}</span><p>${esc(t.d)}</p></div>`).join("")}</div>`;
     mountAnims(box);return}
   if(wMode==="scene"){
     if(!sq)sq={order:shuffle(QUIZ.map((_,i)=>i)),i:0,ok:0,ans:null};
@@ -542,6 +543,35 @@ QUIZ.push(
  {a:"fade",at:1,q:"ダウンスクリーンで、X3が先回りして出口をふさいだ。③は？",ch:["コーナーへ下がって開く（フェード）","そのままカールで中へ","スクリーンを掛け直す","ボールをもらいにトップへ"],ok:0,why:"守備が先回りしたら逆を取る。コーナーへのフェードで空く。"},
  {a:"flare",at:1,q:"⑤がX1の内側からスクリーンを掛けた。①は？",ch:["ゴールから離れる方向へ開く","ゴールへカット","⑤にスクリーンを掛け返す","②にボールをもらいに行く"],ok:0,why:"フレアスクリーンは外へ開かせるためのスクリーン。開いた①に大きなパス。"}
 );
+/* ===== 動く図の関連動画 ===== */
+const Y=id=>"https://www.youtube.com/watch?v="+id;
+const AVID={
+ pnr:[["ピック&ロールの動き（1分）",Y("l41eqgX33bQ")],["ピック&ロールを使う前の正しい動き方",Y("6wKXGi1BofA")]],
+ pnp:[["ピック&ポップのやり方（1分）","https://www.youtube.com/shorts/pi9Ew5CzyRg"],["ピック&ロールの応用 スリップとピック&ポップ",Y("sdE69v9Qlk0")]],
+ slip:[["スリップをゆっくりと解説",Y("RRLLaJyHncI")],["ピック&ロールの応用 スリップとピック&ポップ",Y("sdE69v9Qlk0")]],
+ ghost:[["NBAトレンド戦術「おばけスクリーン」ゴースティング",Y("jaIDMyJ6bPo")]],
+ rescreen:[["リジェクト・スリップ・リピック（ピック&ロール基本編）",Y("RzOOln4tdjs")]],
+ reject:[["リジェクト・スリップ・リピック（ピック&ロール基本編）",Y("RzOOln4tdjs")]],
+ split:[["スプリット：オンボールスクリーンドリル",Y("IvM1jW3JzZU")]],
+ snake:[["Snake Dribble Move（英語）",Y("O_9Eoq4be7o")],["ピック&ロール ポーズドリブル（ジェイル）",Y("gg3A7B3MDJk")]],
+ dho:[["DHOは手渡しするな トスしよう",Y("4Zt6i-9nPK0")]],
+ drag:[["アーリーピックの有効性（ドラッグスクリーン）",Y("5wUbbDnhKME")]],
+ drop:[["ドロップディフェンス（観戦力アップ道場）",Y("FLZ1myCnmfo")]],
+ hedge:[["ショウディフェンスのやり方（1分）","https://www.youtube.com/shorts/O3r7uzOuRDo"],["ヘッジ（ショウDF）の抜き方",Y("lvb9SfQfme4")]],
+ blitz:[["ブリッツのやり方（1分）",Y("lDVCRCDFt1U")]],
+ sw:[["スイッチディフェンスを渡邉拓馬が解説",Y("Sl70t7xGP8o")],["スイッチされたときの攻め方",Y("ZQq9-vFFxHo")]],
+ ice:[["アイスのやり方（1分）",Y("4jWtG-5nr-s")],["サイドピックのディフェンス「アイス」",Y("s3KRz49LbEA")]],
+ over:[["ファイトオーバーのやり方（1分）","https://www.youtube.com/shorts/qDIBsRvv6fc"],["ファイトオーバー練習方法",Y("3Q9_S5sMZFM")]],
+ under:[["スクリーンに対するディフェンス方法",Y("U-F6NBgFHVo")],["ピック&ロールのディフェンス 6種類",Y("pQbaEZKZPHs")]],
+ tag:[["ローテーションの動き方（1分）",Y("4vLpBwwQL8w")],["ヘルプディフェンスの動き方（1分）","https://www.youtube.com/shorts/YkaBIwVw-1k"]],
+ weak:[["ピック&ロールのディフェンス 6種類",Y("pQbaEZKZPHs")]],
+ curl:[["ダウンスクリーンの使い方〜4つのカット〜",Y("rWudeUicsp4")],["オフボールスクリーンの種類と呼び方",Y("ZUZvzPJ8_wg")]],
+ fade:[["ダウンスクリーンの使い方〜4つのカット〜",Y("rWudeUicsp4")]],
+ flare:[["オフボールスクリーンの種類と呼び方",Y("ZUZvzPJ8_wg")],["What Is A Flare Screen（英語）",Y("8tVuhR4NkFU")]],
+ back:[["UCLAの基本（1分）","https://youtube.com/shorts/V9HcAHhA0nY"],["オフボールスクリーンの種類と呼び方",Y("ZUZvzPJ8_wg")]],
+ stagger:[["スタッガードスクリーンの動き（1分）",Y("J9nGcJvEnUY")],["スタッガードスクリーンを使った5on5練習",Y("sl_KHa1dSY0")]],
+ cross:[["オフボールスクリーンの種類と呼び方",Y("ZUZvzPJ8_wg")],["2人組オフボールスクリーン 16シーン",Y("f9tyV6QGF3s")]]
+};
 const TERM2ANIM={};Object.entries(ANIMS).forEach(([k,a])=>a.terms.forEach(t=>TERM2ANIM[t]=k));
 
 const CX=x=>20+x*30,CY=y=>440-y*30;
