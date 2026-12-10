@@ -844,7 +844,7 @@ const TRAIN={
 };
 const TR_WEIGHT="重さの目安　上半身：10〜12回で「あと2回できる」と感じる重さ／下半身・体幹：フォームを崩さずに15回できる重さ";
 const REP_SEC=55;
-let tr={view:"home",cs:null,permit:false,rehab:false,ok:false,stage:"pro",day:"A",p0:null,s:null,opt:(()=>{try{return JSON.parse(localStorage.getItem("tn-tr-opt")||'{"snd":true,"voice":true}')}catch(e){return{snd:true,voice:true}}})()};
+let tr={view:"home",cs:null,permit:true,rehab:true,ok:true,stage:"pro",day:"A",p0:null,s:null,opt:(()=>{try{return JSON.parse(localStorage.getItem("tn-tr-opt")||'{"snd":true,"voice":true}')}catch(e){return{snd:true,voice:true}}})()};
 const trSaveOpt=()=>{try{localStorage.setItem("tn-tr-opt",JSON.stringify(tr.opt))}catch(e){}};
 const trLog=()=>{try{return JSON.parse(localStorage.getItem("tn-tr-log")||"[]")}catch(e){return[]}};
 const trSaveLog=l=>{try{localStorage.setItem("tn-tr-log",JSON.stringify(l.slice(-30)))}catch(e){}};
@@ -889,7 +889,7 @@ function train(){
 }
 function trCase(){
   const c=TRAIN[tr.cs],B=blocksOf(c),st=trSteps(c,0);
-  const hasPermit=B.some(b=>b.items.some(x=>x.permit)),hasRehab=B.some(b=>b.rehab),canGo=tr.ok&&tr.p0!=null&&tr.p0<5;
+  const hasPermit=B.some(b=>b.items.some(x=>x.permit)),hasRehab=B.some(b=>b.rehab),canGo=tr.p0!=null&&tr.p0<5;
   view.innerHTML=`<button class="back" data-tr="home">← 型を選び直す</button>
   <h2 style="margin-top:4px">${c.icon} ${esc(c.name)}</h2><p class="note" style="margin-top:-6px">こんなけがの人向け：${c.labels.map(esc).join("、")}</p>
   ${c.ret?`<h3>今の時期</h3>${seg("stage",[["pro","守る時期"],["ret","戻す時期"]],tr.stage)}${tr.stage==="ret"?`<p class="note" style="margin-top:-4px">${esc(c.ret.note)}</p>`:'<p class="note" style="margin-top:-4px">けがをした直後や、体重をかけると痛い時期。迷ったら先生・トレーナーに聞く。</p>'}`:""}
@@ -897,18 +897,14 @@ function trCase(){
   <h3>今日は</h3>${seg("day",[["A",DAYS.A],["B",DAYS.B]],tr.day)}<p class="note" style="margin-top:-4px">同じ部位の筋トレは1日おきに。A日とB日を交互に行い、少ない方は1セットだけにします。</p>
   <h3>今の痛み（けがをした部位）</h3>${painRow("p0",tr.p0)}
   ${tr.p0!=null&&tr.p0>=5?'<p class="trwarn">痛みが5以上のときは、今日はトレーニングをせず休み、先生に伝えてください。</p>':""}
-  <label class="trchk"><input type="checkbox" id="trOk" ${tr.ok?"checked":""}> 医師・トレーナー・先生に、このメニューをやってよいと確認した</label>
-  ${hasRehab?`<label class="trchk"><input type="checkbox" id="trRh" ${tr.rehab?"checked":""}> 「患部のリハビリ」も、医師・理学療法士・トレーナーにやってよいと言われている（チェックしないと、とばします）</label>`:""}
-  ${hasPermit?`<label class="trchk"><input type="checkbox" id="trPm" ${tr.permit?"checked":""}> 「許可が必要」の種目も、医師・トレーナーの許可が出ている（チェックしないと、その種目はとばします）</label>`:""}
+  <p class="trwarn" style="font-weight:400;background:var(--or2);border-color:var(--or)">「患部のリハビリ」と「許可が必要」の種目は、医師・理学療法士・トレーナーに許可されたものだけ行う。まだのときは ▶▶ でとばす。</p>
   <button class="btn trgo" data-tr="start" data-b="0" ${canGo?"":"disabled"}>▶ 最初から始める（約${Math.round(trTotal(st)/60)}分）</button>
-  ${!canGo&&tr.p0==null?'<p class="note">今の痛みを選び、確認にチェックを入れると始められます。</p>':""}
+  ${!canGo&&tr.p0==null?'<p class="note">今の痛みを選ぶと始められます。</p>':""}
   ${tr.stage==="ret"&&c.ret?"":`<p class="note">${esc(c.later)}</p>`}
-  ${B.map((b,bi)=>`<section class="trblk${useB(b)?"":" skipb"}"><div class="trbh"><span class="trt">${esc(b.t)}</span><b>${esc(b.name)}</b><small>${b.mode==="circuit"?`${b.items.length}種目を${isLight(b)?1:b.rounds}周`:""}${isLight(b)?"（今日は軽め）":""}${b.rehab&&!tr.rehab?"（許可が必要）":""}</small><button class="trfrom" data-tr="start" data-b="${bi}" ${canGo&&useB(b)?"":"disabled"}>ここから ▶</button></div>
+  ${B.map((b,bi)=>`<section class="trblk${useB(b)?"":" skipb"}"><div class="trbh"><span class="trt">${esc(b.t)}</span><b>${esc(b.name)}</b><small>${b.mode==="circuit"?`${b.items.length}種目を${isLight(b)?1:b.rounds}周`:""}${isLight(b)?"（今日は軽め）":""}${b.rehab?"（許可が必要）":""}</small><button class="trfrom" data-tr="start" data-b="${bi}" ${canGo&&useB(b)?"":"disabled"}>ここから ▶</button></div>
    ${b.items.map(ex=>`<details class="trex${useIt(ex)&&useB(b)?"":" skip"}"><summary><span>${esc(ex.n)}</span><small>${amount(ex,b)}</small>${pills(ex)}</summary>
     ${figSVG(ex.fig,c.inj)}${ex.note?`<p class="trnote">⚠ ${esc(ex.note)}</p>`:""}${ex.yt?`<button class="mv" data-tr="video" data-yt="${ex.yt}" data-n="${esc(ex.n)}">▶ 参考動画を見る</button>`:'<p class="note">参考動画なし（図を見て行う）</p>'}</details>`).join("")}</section>`).join("")}
   <p class="note">図の赤い丸が、けがをしている部位です。参考動画はけがをしていない人向けのやり方を含みます。画面の⚠の注意を優先してください。</p>`;
-  const bind=(id,k)=>{const el=$("#"+id);if(el)el.onchange=()=>{tr[k]=el.checked;trCase()}};
-  bind("trOk","ok");bind("trPm","permit");bind("trRh","rehab");
   view.querySelectorAll("details.trex").forEach(d=>d.addEventListener("toggle",startFigs));
 }
 
@@ -989,13 +985,13 @@ function trDone(){const s=tr.s,c=TRAIN[s.c],min=Math.round((Date.now()-s.start)/
   <p class="note">次の朝に痛みが増えていたら、次回は量を減らすか休んでください。記録はこの端末にだけ保存されます。</p><button class="btn" data-tr="home">トレーニングのはじめに戻る</button>`;
   tr.s=null;tr.view="home";tr.p0=null;tr.day=s.day==="A"?"B":"A";}
 function trClick(b){const a=b.dataset.tr,s=tr.s;
-  if(a==="case"){tr.cs=b.dataset.c;tr.view="case";tr.ok=false;tr.permit=false;tr.rehab=false;tr.stage="pro";tr.p0=null;trCase();window.scrollTo(0,0)}
+  if(a==="case"){tr.cs=b.dataset.c;tr.view="case";tr.stage="pro";tr.p0=null;trCase();window.scrollTo(0,0)}
   else if(a==="home"){tr.view="home";train();window.scrollTo(0,0)}
   else if(a==="stage"||a==="day"){tr[a]=b.dataset.v;trCase()}
   else if(a==="p0"){tr.p0=+b.dataset.v;const y=window.scrollY;trCase();window.scrollTo(0,y)}
   else if(a==="p1"){const v=+b.dataset.v,log=trLog();if(log.length){log[log.length-1].p1=v;trSaveLog(log)}
     b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));const m=$("#trP1");if(m)m.textContent=`記録しました（終わったあと ${v}）。`+(v>=5?"痛みが強いので、先生・トレーナーに伝えてください。":"")}
-  else if(a==="start"){if(tr.ok&&tr.p0!=null&&tr.p0<5){trStart(+b.dataset.b);window.scrollTo(0,0)}}
+  else if(a==="start"){if(tr.p0!=null&&tr.p0<5){trStart(+b.dataset.b);window.scrollTo(0,0)}}
   else if(a==="video")openPlayer("ref",{title:b.dataset.n,url:YT(b.dataset.yt),memo:"参考動画です。けがをしていない人向けのやり方を含むので、アプリの⚠の注意を優先してください。"});
   else if(!s)return;
   else if(a==="pause"){s.run=!s.run;const st=s.steps[s.i];if(st.sec){if(s.run)s.endAt=Date.now()+s.left*1000}trRun()}
