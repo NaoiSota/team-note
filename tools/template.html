@@ -242,7 +242,7 @@ function theme(id){
   <p><b>ねらい：</b>${esc(t.aim)}</p>
   ${t.pts.length?`<h3>キーポイント</h3><ol class="pts">${t.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>`:""}
   ${t.docs?`<h3>部員用資料</h3><ul class="docs">${t.docs.map(([n,u])=>/^https:\/\//.test(u)?`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`:"").join("")}</ul>`:""}
-  ${TERMS.some(w=>w.th===id)?`<h3>このテーマの用語</h3><p style="margin:0">${TERMS.filter(w=>w.th===id).map(w=>esc(w.w)).join("、")}</p><button class="back" data-wgo="${id}">用語カード・クイズで覚える →</button>${id==="scr"?'<br><button class="back" data-wa="pnr" data-wgo2="1">▶ 動く図と場面クイズで覚える →</button>':""}`:""}
+  ${TERMS.some(w=>w.th===id)?`<h3>このテーマの用語</h3><p style="margin:0">${TERMS.filter(w=>w.th===id).map(w=>esc(w.w)).join("、")}</p><button class="back" data-wgo="${id}">用語を一覧で見る →</button>${id==="scr"?'<br><button class="back" data-wa="pnr" data-wgo2="1">▶ 動く図と場面クイズで覚える →</button>':""}`:""}
   <h3>参考動画</h3>${rf.length?rf.map(([r,i])=>refRow(r,i)).join(""):'<p class="empty">まだありません。</p>'}
   <h3>自チームのクリップ</h3>${cl.length?cl.map(([c,i])=>clipRow(c,i)).join(""):'<p class="empty">まだありません。</p>'}
   <h3>ふりかえり</h3>
@@ -314,7 +314,7 @@ function words(){
   const cats=[...new Set(TERMS.map(t=>t.cat))],list=wFiltered();
   const themesWith=THEMES.filter(th=>TERMS.some(t=>t.th===th.id));
   view.innerHTML=`<h2>用語</h2><p class="note" style="margin-top:-4px">★は今週の重点で必ず覚える用語です。覚えた用語に印を付けると、この端末に記録されます。</p>
-  <div class="seg five" role="tablist">${[["list","一覧"],["move","動き"],["scene","場面クイズ"],["flash","カード"],["quiz","4択"]].map(([k,l])=>`<button role="tab" data-wm="${k}" aria-selected="${wMode===k}">${l}</button>`).join("")}</div>
+  <div class="seg" role="tablist">${[["list","一覧"],["move","動き"],["scene","場面クイズ"]].map(([k,l])=>`<button role="tab" data-wm="${k}" aria-selected="${wMode===k}">${l}</button>`).join("")}</div>
   ${wMode==="move"||wMode==="scene"?"":`<div class="chips"><button data-wstar="1" aria-pressed="${wStar}">★ 重要だけ</button>${themesWith.map(th=>`<button data-wth="${th.id}" aria-pressed="${wTheme===th.id}">${esc(th.name)}</button>`).join("")}${wTheme!=="all"?'<button data-wth="all">テーマ解除</button>':""}</div>
   <div class="chips"><button data-wc="all" aria-pressed="${wCat==="all"}">すべての分類</button>${cats.map(c=>`<button data-wc="${esc(c)}" aria-pressed="${wCat===c}">${esc(c)}</button>`).join("")}</div>`}
   <div id="wbody"></div>`;
@@ -324,7 +324,7 @@ function wBody(){
   const box=$("#wbody"),list=wFiltered();
   const known=list.filter(t=>KNOWN.has(t.w)).length;
   if(wMode==="move"){
-    box.innerHTML=`${[["of","攻め（ボールマンのスクリーン）"],["df","守り（ボールマンのスクリーンへの対応）"],["ob","オフボールのスクリーン"]].map(([g,h])=>`<p class="ag">${h}</p><div class="chips">${Object.entries(ANIMS).filter(([k,a])=>(a.g||"of")===g).map(([k,a])=>`<button data-wa="${k}" aria-pressed="${wAnim===k}">${esc(a.title)}</button>`).join("")}</div>`).join("")}${animBox(wAnim)}${AVID[wAnim]?`<h3>関連動画</h3><ul class="avid">${AVID[wAnim].map(([t,u],i)=>`<li><button class="mv" data-av="${wAnim}:${i}">▶ ${esc(t)}</button></li>`).join("")}</ul>`:""}<h3>この動きに出てくる用語</h3><div class="wl">${ANIMS[wAnim].terms.map(n=>TERMS.find(t=>t.w===n)).filter(Boolean).map(t=>`<div class="w"><b>${esc(t.w)}</b><span class="en">${esc(t.en)}</span><p>${esc(t.d)}</p></div>`).join("")}</div>`;
+    box.innerHTML=`${[["of","攻め（ボールマンのスクリーン）"],["df","守り（ボールマンのスクリーンへの対応）"],["ob","オフボールのスクリーン"]].map(([g,h])=>`<p class="ag">${h}</p><div class="chips">${Object.entries(ANIMS).filter(([k,a])=>(a.g||"of")===g).map(([k,a])=>`<button data-wa="${k}" aria-pressed="${wAnim===k}">${esc(a.title)}</button>`).join("")}</div>`).join("")}${animBox(wAnim)}<h3>この動きに出てくる用語</h3><div class="wl">${ANIMS[wAnim].terms.map(n=>TERMS.find(t=>t.w===n)).filter(Boolean).map(t=>`<div class="w"><b>${esc(t.w)}</b><span class="en">${esc(t.en)}</span><p>${esc(t.d)}</p></div>`).join("")}</div>`;
     mountAnims(box);return}
   if(wMode==="scene"){
     if(!sq)sq={order:shuffle(QUIZ.map((_,i)=>i)),i:0,ok:0,ans:null};
@@ -339,7 +339,7 @@ function wBody(){
     return}
   if(!list.length){box.innerHTML='<p class="empty">この条件の用語はありません。</p>';return}
   if(wMode==="list"){
-    box.innerHTML=`<input class="search" type="search" id="wq" placeholder="用語・英語・説明で検索" value="${esc(wQ)}"><p class="score">${list.length}語のうち ${known}語 覚えた</p><div class="wl">${list.map(t=>`<div class="w${KNOWN.has(t.w)?" ok":""}"><button class="mk" data-known="${esc(t.w)}" aria-pressed="${KNOWN.has(t.w)}">${KNOWN.has(t.w)?"覚えた ✓":"覚えた"}</button>${t.star?'<span class="star">★</span>':""}<b>${esc(t.w)}</b><span class="en">${esc(t.en)}</span><p>${esc(t.d)}</p>${TERM2ANIM[t.w]?`<button class="mv" data-wa="${TERM2ANIM[t.w]}" data-wgo2="1">▶ 動きを見る</button><br>`:""}${t.th?`<span class="pill p-tag" style="margin-top:6px">${esc(thName(t.th))}</span>`:""}</div>`).join("")}</div>`;
+    box.innerHTML=`<input class="search" type="search" id="wq" placeholder="用語・英語・説明で検索" value="${esc(wQ)}"><p class="score">${list.length}語のうち ${known}語 覚えた</p><div class="wl">${list.map(t=>`<div class="w${KNOWN.has(t.w)?" ok":""}"><button class="mk" data-known="${esc(t.w)}" aria-pressed="${KNOWN.has(t.w)}">${KNOWN.has(t.w)?"覚えた ✓":"覚えた"}</button>${t.star?'<span class="star">★</span>':""}<b>${esc(t.w)}</b><span class="en">${esc(t.en)}</span><p>${esc(t.d)}</p>${TERM2ANIM[t.w]?`<button class="mv" data-wa="${TERM2ANIM[t.w]}" data-wgo2="1">▶ 動きを見る</button><br>${(AVID[TERM2ANIM[t.w]]||[]).map(([vt],i)=>`<button class="mv" data-av="${TERM2ANIM[t.w]}:${i}">▶ 動画：${esc(vt)}</button><br>`).join("")}`:""}${t.th?`<span class="pill p-tag" style="margin-top:6px">${esc(thName(t.th))}</span>`:""}</div>`).join("")}</div>`;
     const q=$("#wq");q.oninput=()=>{wQ=q.value;const pos=q.selectionStart;wBody();const n=$("#wq");n.focus();n.setSelectionRange(pos,pos)};
   }else if(wMode==="flash"){
     if(fIdx>=list.length)fIdx=0;const t=list[fIdx];
@@ -1174,7 +1174,7 @@ view.onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.tr){trClick(b);return}
   if(b.dataset.theme){theme(b.dataset.theme);window.scrollTo(0,0)}
   else if(b.dataset.go)show(b.dataset.go);
-  else if(b.dataset.wgo){wTheme=b.dataset.wgo;wStar=false;wCat="all";wMode="flash";fIdx=0;show("words")}
+  else if(b.dataset.wgo){wTheme=b.dataset.wgo;wStar=false;wCat="all";wMode="list";fIdx=0;show("words")}
   else if(b.dataset.gm){const [a,c]=b.dataset.gm.split("-").map(Number);openGame(a,c)}
   else if(b.dataset.clip)openPlayer("clip",CLIPS[+b.dataset.clip]);
   else if(b.dataset.ref)openPlayer("ref",REFS[+b.dataset.ref]);
