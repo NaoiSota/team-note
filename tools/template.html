@@ -663,7 +663,7 @@ const TRAIN={
     {n:"固定していない関節を動かす",fig:"stand_elbow",ty:"time",sets:2,work:60,rest:15,add:1,note:"手首・ひじ・肩のうち、固定していない関節をゆっくり大きく動かす"},
     {n:"ほかの指の曲げ伸ばし",fig:"stand_elbow",ty:"time",sets:2,work:60,rest:15,add:1,note:"けがをしていない指だけ。手は心臓より高くして行う"}]},
    {name:"下半身",t:"10〜45分",mode:"seq",day:"B",exRest:60,items:[
-    {n:"片手ゴブレットスクワット",yt:"YMlhhmdTPXE",fig:"goblet1",ty:"rep",sets:3,reps:"10〜15回",rest:45,note:"健側の手でダンベルを肩にかつぐ。患側の手は添えない（Claudeの提案で変更）"},
+    {n:"片手ゴブレットスクワット",yt:"YMlhhmdTPXE",fig:"goblet1",ty:"rep",sets:3,reps:"10〜15回",rest:45,note:"健側の手でダンベルを肩にかつぐ。患側の手は添えない"},
     {n:"ブルガリアンスクワット",yt:"hvEWYZSCjqU",fig:"bulgarian",ty:"rep",sets:3,reps:"左右10〜15回",rest:45,note:"ダンベルは健側の手だけ。後ろ足は椅子に乗せる"},
     {n:"ワンアームルーマニアンデッドリフト",yt:"GaXELG1g_fs",fig:"rdl1",ty:"rep",sets:3,reps:"10〜15回",rest:45,note:"最初は両脚で立って行う"},
     {n:"リバースランジ",yt:"G1oPSwAJH_Q",fig:"rev_lunge",ty:"rep",sets:3,reps:"左右10〜15回",rest:45},
@@ -866,7 +866,7 @@ function trSteps(c,fromBlock){
   return out;
 }
 const trTotal=st=>st.reduce((a,x)=>a+x.est,0);
-const pills=ex=>`${ex.bb?'<span class="pill p-now">バスケ</span>':""}${ex.add?'<span class="pill p-on">追加</span>':""}${ex.permit?'<span class="pill p-fix">許可が必要</span>':""}`;
+const pills=ex=>`${ex.bb?'<span class="pill p-now">バスケ</span>':""}${ex.permit?'<span class="pill p-fix">許可が必要</span>':""}`;
 const amount=(ex,b)=>{const L=isLight(b);return ex.ty==="rep"?`${ex.reps}×${L?1:ex.sets}セット`:b.mode==="circuit"?`${ex.work}秒×${L?1:b.rounds}周`:(ex.sets>1&&!L)?`${ex.work}秒×${ex.sets}${ex.rest?"（休み"+ex.rest+"秒）":""}`:L&&ex.sets>1?`${ex.work}秒×1`:tfmt(ex.work).replace(/^(\d+):00$/,"$1分")};
 const painRow=(key,val)=>`<div class="trp" role="group">${[...Array(11).keys()].map(v=>`<button data-tr="${key}" data-v="${v}" aria-pressed="${val===v}" class="${v>=5?"hi":v>=4?"mid":""}">${v}</button>`).join("")}</div><div class="trpl"><span>0 痛くない</span><span>10 がまんできない</span></div>`;
 const seg=(key,opts,cur)=>`<div class="seg" style="grid-template-columns:repeat(${opts.length},minmax(0,1fr))">${opts.map(([k,l])=>`<button data-tr="${key}" data-v="${k}" aria-selected="${cur===k}">${l}</button>`).join("")}</div>`;
