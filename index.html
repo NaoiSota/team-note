@@ -254,7 +254,6 @@ function themes(){
 function theme(id){
   const t=THEMES.find(x=>x.id===id);if(!t){show("themes");return}
   const cl=CLIPS.map((c,i)=>[c,i]).filter(([c])=>c.th===id),rf=REFS.map((r,i)=>[r,i]).filter(([r])=>r.th===id);
-  let note="";try{note=localStorage.getItem("tn-note-"+id)||""}catch(e){}
   view.innerHTML=`<button class="back" data-go="themes">← 取り組み一覧</button>
   <span class="pill ${ST[t.st][1]}">${ST[t.st][0]}</span><h2 style="margin-top:4px">${esc(t.name)}</h2>
   <p><b>ねらい：</b>${esc(t.aim)}</p>
@@ -262,10 +261,7 @@ function theme(id){
   ${t.docs?`<h3>部員用資料</h3><ul class="docs">${t.docs.map(([n,u])=>/^https:\/\//.test(u)?`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`:"").join("")}</ul>`:""}
   ${TERMS.some(w=>w.th===id)?`<h3>このテーマの用語</h3><p style="margin:0">${TERMS.filter(w=>w.th===id).map(w=>esc(w.w)).join("、")}</p><button class="back" data-wgo="${id}">用語を一覧で見る →</button>${id==="scr"?'<br><button class="back" data-wa="pnr" data-wgo2="1">▶ 動く図と場面クイズで覚える →</button>':""}`:""}
   <h3>参考動画</h3>${rf.length?rf.map(([r,i])=>refRow(r,i)).join(""):'<p class="empty">まだありません。</p>'}
-  <h3>自チームのクリップ</h3>${cl.length?cl.map(([c,i])=>clipRow(c,i)).join(""):'<p class="empty">まだありません。</p>'}
-  <h3>ふりかえり</h3>
-  <form class="add" id="noteF"><label for="note">映像を見て気づいたこと・次の練習で意識すること</label><textarea id="note" rows="3">${esc(note)}</textarea><div><button class="btn">保存</button> <span class="note" id="saved">この端末にだけ保存されます（ほかの人には見えません）。</span></div></form>`;
-  $("#noteF").onsubmit=e=>{e.preventDefault();try{localStorage.setItem("tn-note-"+id,$("#note").value);$("#saved").textContent="保存しました。"}catch(err){$("#saved").textContent="この画面では保存できませんでした。"}};
+  <h3>自チームのクリップ</h3>${cl.length?cl.map(([c,i])=>clipRow(c,i)).join(""):'<p class="empty">まだありません。</p>'}`;
 }
 let clipFilter="all",clipCat="of";
 function clips(){
