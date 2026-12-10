@@ -324,7 +324,7 @@ function wBody(){
   const box=$("#wbody"),list=wFiltered();
   const known=list.filter(t=>KNOWN.has(t.w)).length;
   if(wMode==="move"){
-    box.innerHTML=`${[["of","攻め（ボールマンのスクリーン）"],["df","守り（ボールマンのスクリーンへの対応）"],["ob","オフボールのスクリーン"]].map(([g,h])=>`<p class="ag">${h}</p><div class="chips">${Object.entries(ANIMS).filter(([k,a])=>(a.g||"of")===g).map(([k,a])=>`<button data-wa="${k}" aria-pressed="${wAnim===k}">${esc(a.title)}</button>`).join("")}</div>`).join("")}${animBox(wAnim)}${AVID[wAnim]?`<h3>関連動画</h3><ul class="avid">${AVID[wAnim].map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">▶ ${esc(t)}</a></li>`).join("")}</ul>`:""}<h3>この動きに出てくる用語</h3><div class="wl">${ANIMS[wAnim].terms.map(n=>TERMS.find(t=>t.w===n)).filter(Boolean).map(t=>`<div class="w"><b>${esc(t.w)}</b><span class="en">${esc(t.en)}</span><p>${esc(t.d)}</p></div>`).join("")}</div>`;
+    box.innerHTML=`${[["of","攻め（ボールマンのスクリーン）"],["df","守り（ボールマンのスクリーンへの対応）"],["ob","オフボールのスクリーン"]].map(([g,h])=>`<p class="ag">${h}</p><div class="chips">${Object.entries(ANIMS).filter(([k,a])=>(a.g||"of")===g).map(([k,a])=>`<button data-wa="${k}" aria-pressed="${wAnim===k}">${esc(a.title)}</button>`).join("")}</div>`).join("")}${animBox(wAnim)}${AVID[wAnim]?`<h3>関連動画</h3><ul class="avid">${AVID[wAnim].map(([t,u],i)=>`<li><button class="mv" data-av="${wAnim}:${i}">▶ ${esc(t)}</button></li>`).join("")}</ul>`:""}<h3>この動きに出てくる用語</h3><div class="wl">${ANIMS[wAnim].terms.map(n=>TERMS.find(t=>t.w===n)).filter(Boolean).map(t=>`<div class="w"><b>${esc(t.w)}</b><span class="en">${esc(t.en)}</span><p>${esc(t.d)}</p></div>`).join("")}</div>`;
     mountAnims(box);return}
   if(wMode==="scene"){
     if(!sq)sq={order:shuffle(QUIZ.map((_,i)=>i)),i:0,ok:0,ans:null};
@@ -568,6 +568,8 @@ const AVID={
  cross:[["オフボールスクリーンの種類と呼び方",Y("ZUZvzPJ8_wg")],["2人組オフボールスクリーン 16シーン",Y("f9tyV6QGF3s")]]
 };
 const TERM2ANIM={};Object.entries(ANIMS).forEach(([k,a])=>a.terms.forEach(t=>TERM2ANIM[t]=k));
+/* 学習する用語は動く図のある語（各動きの最初の語）に絞る */
+{const keep=new Set(Object.values(ANIMS).map(a=>a.terms[0]));for(let i=TERMS.length-1;i>=0;i--)if(!keep.has(TERMS[i].w))TERMS.splice(i,1)}
 
 const CX=x=>20+x*30,CY=y=>440-y*30;
 function courtSVG(){return `<rect x="20" y="20" width="450" height="420" fill="var(--court)" stroke="var(--cline)" stroke-width="2"/>
@@ -1180,6 +1182,7 @@ view.onclick=e=>{const b=e.target.closest("button");if(!b)return;
   else if(b.dataset.cat){clipCat=b.dataset.cat;clips()}
   else if(b.dataset.rt){refTheme=b.dataset.rt;refs()}
   else if(b.closest(".anim")&&b.dataset.an)animCtl(b);
+  else if(b.dataset.av){const [ak,ai]=b.dataset.av.split(":");const [t,u]=AVID[ak][+ai];openPlayer("ref",{title:t,url:u,memo:""})}
   else if(b.dataset.wa){wAnim=b.dataset.wa;if(b.dataset.wgo2){wMode="move";show("words")}else wBody()}
   else if(b.dataset.sqa){if(sq.ans==null){sq.ans=+b.dataset.sqa;if(sq.ans===QUIZ[sq.order[sq.i]].ok)sq.ok++;wBody()}}
   else if(b.dataset.sqnext){sq.i++;sq.ans=null;wBody()}

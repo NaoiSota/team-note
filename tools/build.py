@@ -28,5 +28,6 @@ J=lambda x:json.dumps(x,ensure_ascii=False).replace("<","\\u003c")
 block=f"const THEMES={J(th)};\nconst CLIPS=[];\nconst GAMES={J(games)};\nconst REFS={J(refs)};\nconst TERMS={J(terms)};\n"
 out=html.replace("/*DATA*/",block)
 if "--artifact" in sys.argv: out=out.replace("const EMBED=true;","const EMBED=false;")
+if "--notrain" in sys.argv: out=re.sub(r'\s*<button role="tab" data-tab="train"[^\n]*</button>',"",out)
 open(sys.argv[3],"w").write(out)
 print(len(th),len(refs),len(games),len(terms))
