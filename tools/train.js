@@ -263,7 +263,7 @@ const TRAIN={
 };
 const TR_WEIGHT="重さの目安　上半身：10〜12回で「あと2回できる」と感じる重さ／下半身・体幹：フォームを崩さずに15回できる重さ";
 const REP_SEC=55;
-let tr={lv:1,st:null,view:"home",cs:null,permit:true,rehab:true,ok:true,stage:"pro",day:"A",p0:null,s:null,opt:(()=>{try{return JSON.parse(localStorage.getItem("tn-tr-opt")||'{"snd":true,"voice":true}')}catch(e){return{snd:true,voice:true}}})()};
+let tr={view:"home",cs:null,permit:true,rehab:true,ok:true,stage:"pro",day:"A",p0:null,s:null,opt:(()=>{try{return JSON.parse(localStorage.getItem("tn-tr-opt")||'{"snd":true,"voice":true}')}catch(e){return{snd:true,voice:true}}})()};
 const trSaveOpt=()=>{try{localStorage.setItem("tn-tr-opt",JSON.stringify(tr.opt))}catch(e){}};
 const trLog=()=>{try{return JSON.parse(localStorage.getItem("tn-tr-log")||"[]")}catch(e){return[]}};
 const trSaveLog=l=>{try{localStorage.setItem("tn-tr-log",JSON.stringify(l.slice(-30)))}catch(e){}};
@@ -296,24 +296,20 @@ const painRow=(key,val)=>`<div class="trp" role="group">${[...Array(11).keys()].
 const seg=(key,opts,cur)=>`<div class="seg" style="grid-template-columns:repeat(${opts.length},minmax(0,1fr))">${opts.map(([k,l])=>`<button data-tr="${key}" data-v="${k}" aria-selected="${cur===k}">${l}</button>`).join("")}</div>`;
 
 function train(){
-  if(tr.st&&!tr.st.done)return stRun();
   if(tr.s&&!tr.s.done)return trRun();
   if(tr.view==="case")return trCase();
-  if(tr.view==="tcase")return tmCase();
-  if(tr.view==="team")return tmHome();
-  if(tr.view==="home")return trTop();
   const log=trLog().slice(-6).reverse();
-  view.innerHTML=`<button class="back" data-tr="home">← トレーニングのはじめ</button><h2 style="margin-top:4px">けがをしているとき</h2>
+  view.innerHTML=`<h2>トレーニング</h2>
   <p>けがで練習に入れない期間の、約2時間のメニューです。「何が使えないか」の型を選ぶと、図とタイマーで順番に進められます。</p>
   <div class="trsafe"><b>始める前に</b><ul><li>医師・トレーナー・先生に「やってよい範囲」を確認する</li><li>痛み・腫れ・しびれが出たらすぐ中止し、先生に伝える</li><li>運動中の痛みは10のうち3まで。次の朝に痛みが増えていたら、量を減らすか休む</li></ul></div>
   <div class="grid">${Object.entries(TRAIN).map(([k,c])=>`<button class="card trcase" data-tr="case" data-c="${k}"><span class="tri">${c.icon}</span><b>${esc(c.name)}</b><small>例：${c.labels.map(esc).join("・")}</small><br><small>約2時間${c.ret?"　守る時期／戻す時期":""}</small></button>`).join("")}</div>
   <p class="note">自分のけががどの型か分からないときは、先生かトレーナーに聞いてください。</p>
-  ${log.length?`<h3>この端末の記録</h3><ul class="trlog">${log.map(l=>`<li>${esc(l.d)}　${esc(trC(l.c)?trC(l.c).name:l.c)}${l.stage==="ret"?"（戻す時期）":""}${l.day?"・"+l.day+"日":""}　${l.min}分${l.end?"（途中で終了）":""}${l.p0!=null?`　痛み ${l.p0}→${l.p1!=null?l.p1:"?"}`:""}</li>`).join("")}</ul>`:""}`;
+  ${log.length?`<h3>この端末の記録</h3><ul class="trlog">${log.map(l=>`<li>${esc(l.d)}　${esc(TRAIN[l.c]?TRAIN[l.c].name:l.c)}${l.stage==="ret"?"（戻す時期）":""}${l.day?"・"+l.day+"日":""}　${l.min}分${l.end?"（途中で終了）":""}${l.p0!=null?`　痛み ${l.p0}→${l.p1!=null?l.p1:"?"}`:""}</li>`).join("")}</ul>`:""}`;
 }
 function trCase(){
-  const c=trC(tr.cs),B=blocksOf(c),st=trSteps(c,0);
+  const c=TRAIN[tr.cs],B=blocksOf(c),st=trSteps(c,0);
   const hasPermit=B.some(b=>b.items.some(x=>x.permit)),hasRehab=B.some(b=>b.rehab),canGo=tr.p0!=null&&tr.p0<5;
-  view.innerHTML=`<button class="back" data-tr="inj">← 型を選び直す</button>
+  view.innerHTML=`<button class="back" data-tr="home">← 型を選び直す</button>
   <h2 style="margin-top:4px">${c.icon} ${esc(c.name)}</h2><p class="note" style="margin-top:-6px">こんなけがの人向け：${c.labels.map(esc).join("、")}</p>
   ${c.ret?`<h3>今の時期</h3>${seg("stage",[["pro","守る時期"],["ret","戻す時期"]],tr.stage)}${tr.stage==="ret"?`<p class="note" style="margin-top:-4px">${esc(c.ret.note)}</p>`:'<p class="note" style="margin-top:-4px">けがをした直後や、体重をかけると痛い時期。迷ったら先生・トレーナーに聞く。</p>'}`:""}
   <div class="trsafe"><ul>${condOf(c).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="note" style="margin:6px 0 0">${esc(TR_WEIGHT)}</p></div>
@@ -340,8 +336,8 @@ async function lockOn(){try{if("wakeLock" in navigator&&!wlock){wlock=await navi
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&tr.s&&!tr.s.done)lockOn()});
 
 function trStart(bi){
-  const c=trC(tr.cs),steps=trSteps(c,bi);
-  tr.s={team:!!TEAM[tr.cs],c:tr.cs,steps,i:0,run:true,start:Date.now(),done:false,stopped:false,quiz:null,ans:false,p0:tr.p0,stage:c.ret?tr.stage:null,day:tr.day};
+  const c=TRAIN[tr.cs],steps=trSteps(c,bi);
+  tr.s={c:tr.cs,steps,i:0,run:true,start:Date.now(),done:false,stopped:false,quiz:null,ans:false,p0:tr.p0,stage:c.ret?tr.stage:null,day:tr.day};
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
   lockOn();trEnter(0);clearInterval(ttimer);ttimer=setInterval(trTick,250);
 }
@@ -373,7 +369,7 @@ function trReact(){const el=$("#trCue");if(!el)return;const now=Date.now();if(no
   const C=[["→","右"],["←","左"],["↑","前"],["↓","後ろ"]],c=C[Math.floor(Math.random()*4)];
   el.innerHTML=`<span>${c[0]}</span><small>${c[1]}</small>`;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");reactT=now+1300+Math.random()*1200}
 function trRun(){
-  const s=tr.s,c=trC(s.c),st=s.steps[s.i];
+  const s=tr.s,c=TRAIN[s.c],st=s.steps[s.i];
   if(s.done){trDone();return}
   const blk=st.k==="work"?st.blk:null;
   const head=`<div class="trhead"><div class="trprog"><i id="trBar"></i></div><small id="trPT"></small></div>`;
@@ -388,7 +384,7 @@ function trRun(){
     view.innerHTML=`${head}<div class="trwork"><p class="trlbl">${esc(blk.t)}　${esc(blk.name)}</p><h2>${esc(ex.n)}</h2>
     <p class="trset">${st.light?"（軽め）":""}${st.rounds?`${st.round} / ${st.rounds} 周`:`${st.set} / ${st.sets} セット`}　${ex.ty==="rep"?esc(ex.reps):st.sec+"秒"}　${pills(ex)}</p>
     ${ex.react?`<div class="trcue" id="trCue"><span>●</span><small>準備</small></div>`:figSVG(ex.fig,c.inj)}
-    ${s.team&&ex.lv?`<p class="trlv">段階${tr.lv}：${esc(ex.lv[tr.lv-1])}</p>`:""}${ex.note?`<p class="trnote">⚠ ${esc(ex.note)}</p>`:""}
+    ${ex.note?`<p class="trnote">⚠ ${esc(ex.note)}</p>`:""}
     ${ex.ty==="rep"?`<div class="trbig sm" id="trTime">0:00</div><button class="btn trdone" data-tr="next">✓ セット完了</button>`:`<div class="trbig" id="trTime">${tfmt(st.sec)}</div>`}
     ${ex.yt?`<button class="mv" data-tr="video" data-yt="${ex.yt}" data-n="${esc(ex.n)}">▶ 参考動画</button>`:""}</div>${ctl}`;
   }
@@ -399,7 +395,7 @@ function trFinish(stopped){const s=tr.s;s.done=true;s.stopped=stopped;clearInter
   const log=trLog();log.push({c:s.c,d:`${d.getMonth()+1}/${d.getDate()}`,min,end:stopped,p0:s.p0,p1:null,stage:s.stage,day:s.day});trSaveLog(log);
   if(!stopped){beep(988,.4);say("おつかれさまでした")}
   if(show.cur==="train")trDone();}
-function trDone(){const s=tr.s,c=trC(s.c);if(s.team)return tmDone(s,c);const min=Math.round((Date.now()-s.start)/60000);
+function trDone(){const s=tr.s,c=TRAIN[s.c],min=Math.round((Date.now()-s.start)/60000);
   const names=[...new Set(s.steps.slice(0,s.stopped?s.i:s.steps.length).filter(x=>x.k==="work").map(x=>x.ex.n))];
   view.innerHTML=`<h2>${s.stopped?"今日はここまで":"おつかれさまでした！"}</h2>
   ${s.pain?`<div class="trsafe pain"><b>痛みが出たときは</b><ul><li>その部位を動かさず、冷やして休む</li><li>今日のうちに先生・トレーナーに伝える</li><li>同じ種目は、許可が出るまでとばす</li></ul></div>`:""}
@@ -414,15 +410,7 @@ function trClick(b){const a=b.dataset.tr,s=tr.s;
   else if(a==="p0"){tr.p0=+b.dataset.v;const y=window.scrollY;trCase();window.scrollTo(0,y)}
   else if(a==="p1"){const v=+b.dataset.v,log=trLog();if(log.length){log[log.length-1].p1=v;trSaveLog(log)}
     b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));const m=$("#trP1");if(m)m.textContent=`記録しました（終わったあと ${v}）。`+(v>=5?"痛みが強いので、先生・トレーナーに伝えてください。":"")}
-  else if(a==="start"){if(TEAM[tr.cs]||tr.p0!=null&&tr.p0<5){trStart(+b.dataset.b);window.scrollTo(0,0)}}
-  else if(a==="inj"){tr.view="inj";train();window.scrollTo(0,0)}
-  else if(a==="team"){tr.view="team";train();window.scrollTo(0,0)}
-  else if(a==="tcase"){tr.cs=b.dataset.c;tr.view="tcase";tmCase();window.scrollTo(0,0)}
-  else if(a==="lv"){tr.lv=+b.dataset.v;const y=window.scrollY;tmCase();window.scrollTo(0,y)}
-  else if(a==="ststart"){stStart();window.scrollTo(0,0)}
-  else if(a==="stpause"){stPause()}
-  else if(a==="stnext"){stEnter(tr.st.i+1)}
-  else if(a==="stquit"){stFinish(true)}
+  else if(a==="start"){if(tr.p0!=null&&tr.p0<5){trStart(+b.dataset.b);window.scrollTo(0,0)}}
   else if(a==="video")openPlayer("ref",{title:b.dataset.n,url:YT(b.dataset.yt),memo:"参考動画です。けがをしていない人向けのやり方を含むので、アプリの⚠の注意を優先してください。"});
   else if(!s)return;
   else if(a==="pause"){s.run=!s.run;const st=s.steps[s.i];if(st.sec){if(s.run)s.endAt=Date.now()+s.left*1000}trRun()}
@@ -434,80 +422,3 @@ function trClick(b){const a=b.dataset.tr,s=tr.s;
   else if(a==="quit")trFinish(true);
   else if(a==="pain"){s.pain=true;say("中止します");trFinish(true)}
 }
-
-// ===== チーム練習 =====
-const trC=k=>TRAIN[k]||TEAM[k];
-function trTop(){
-  view.innerHTML=`<h2>トレーニング</h2>
-  <div class="grid trtop">
-   <button class="card trcase" data-tr="team"><span class="tri">🏀</span><b>チーム練習</b><small>予防ウォームアップ・ジャンプ・下半身・上半身。図とタイマーで全員そろって進める。</small></button>
-   <button class="card trcase" data-tr="inj"><span class="tri">🩹</span><b>けがをしているとき</b><small>練習に入れない期間の約2時間のメニュー。「何が使えないか」で選ぶ。</small></button>
-  </div>`;
-}
-function tmHome(){
-  view.innerHTML=`<button class="back" data-tr="home">← トレーニングのはじめ</button><h2 style="margin-top:4px">チーム練習</h2>
-  <p>予防ウォームアップは毎回。ほかの3つは曜日で選びます。</p>
-  <div class="grid">${Object.entries(TEAM).map(([k,c])=>`<button class="card trcase" data-tr="tcase" data-c="${k}"><span class="tri">${c.icon}</span><b>${esc(c.name)}</b><small>${esc(c.when)}　約${c.min}分</small><br><small>${esc(c.aim)}</small></button>`).join("")}</div>
-  <h3>1週間の例（試合が週末）</h3>
-  <table class="trwk"><tr><th>月</th><td>予防＋ジャンプ</td><td>下半身</td></tr><tr><th>火</th><td>予防</td><td>上半身</td></tr><tr><th>水</th><td>予防＋ジャンプ</td><td>下半身（軽め）</td></tr><tr><th>木</th><td>予防</td><td>上半身</td></tr><tr><th>金</th><td>予防</td><td>なし（試合前日）</td></tr></table>
-  <p class="note">左が練習の最初、右が練習の最後。試合の前日と2日前は筋トレをせず、ジャンプは量を半分にします。</p>`;
-}
-const gearOf=c=>[...new Set(c.blocks.flatMap(b=>b.items.map(x=>x.gear).filter(g=>g&&g!=="なし")))];
-function tmCase(){
-  const c=TEAM[tr.cs],st=trSteps(c,0),stB=c.blocks.find(b=>b.st),hasLv=c.blocks.some(b=>b.items.some(x=>x.lv));
-  view.innerHTML=`<button class="back" data-tr="team">← メニューを選び直す</button>
-  <h2 style="margin-top:4px">${c.icon} ${esc(c.name)}</h2><p class="note" style="margin-top:-6px">${esc(c.when)}　約${c.min}分</p>
-  <p>${esc(c.aim)}</p>
-  ${hasLv?`<h3>段階</h3>${seg("lv",[[1,"段階1"],[2,"段階2"],[3,"段階3"]].map(([k,l])=>[k,l]),tr.lv)}<p class="note" style="margin-top:-4px">正しいフォームで全部できたら次の段階へ。最初は全員段階1から。</p>`:""}
-  <p class="trwarn" style="font-weight:400;background:var(--or2);border-color:var(--or)">痛みが出たらその種目は中止して先生に伝える。けがをしている人は「けがをしているとき」のメニューを使う。</p>
-  <button class="btn trgo" data-tr="start" data-b="0">▶ 1人で始める（約${Math.round(trTotal(st)/60)}分）</button>
-  ${stB?`<button class="btn trgo trst" data-tr="ststart">▶ 全員で回す（ステーション・約${Math.round(stB.items.length*(ST_CFG.work+ST_CFG.move)*ST_CFG.laps/60)}分）</button><p class="note">2人1組で${stB.items.length}か所に分かれ、${ST_CFG.work}秒運動・${ST_CFG.move}秒で次の場所へ移動。全部を${ST_CFG.laps}周します。1台のスマホを音が聞こえる場所に置いて使います。用具：${gearOf(c).join("・")}</p>`:""}
-  ${c.blocks.map((b,bi)=>`<section class="trblk"><div class="trbh"><span class="trt">${esc(b.t)}</span><b>${esc(b.name)}</b><small>${b.mode==="circuit"?`${b.items.length}種目を${b.rounds}周`:""}${b.st?"（ステーションにできる）":""}</small>${bi?`<button class="trfrom" data-tr="start" data-b="${bi}">ここから</button>`:""}</div>
-   ${b.items.map((ex,i)=>`<details class="trex"><summary><span>${b.st?`<b class="stn">${i+1}</b>`:""}${esc(ex.n)}</span><small>${amount(ex,b)}</small></summary>
-    ${figSVG(ex.fig)}${ex.lv?`<p class="trlv">段階${tr.lv}：${esc(ex.lv[tr.lv-1])}</p>`:""}${ex.note?`<p class="trnote">⚠ ${esc(ex.note)}</p>`:""}${ex.yt?`<button class="mv" data-tr="video" data-yt="${ex.yt}" data-n="${esc(ex.n)}">▶ 参考動画を見る</button>`:'<p class="note">参考動画なし（図を見て行う）</p>'}</details>`).join("")}</section>`).join("")}`;
-  view.querySelectorAll("details.trex").forEach(d=>d.addEventListener("toggle",startFigs));
-}
-function tmDone(s,c){const min=Math.round((Date.now()-s.start)/60000);
-  const names=[...new Set(s.steps.slice(0,s.stopped?s.i:s.steps.length).filter(x=>x.k==="work").map(x=>x.ex.n))];
-  view.innerHTML=`<h2>${s.stopped?"今日はここまで":"おつかれさまでした！"}</h2>
-  ${s.pain?`<div class="trsafe pain"><b>痛みが出たときは</b><ul><li>その部位を動かさず、冷やして休む</li><li>今日のうちに先生・トレーナーに伝える</li></ul></div>`:""}
-  <p>${esc(c.name)}・段階${tr.lv}　${min}分　${names.length}種目</p><ul class="trlog">${names.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>
-  <button class="btn" data-tr="team">チーム練習のメニューに戻る</button>`;
-  tr.s=null;tr.view="team";}
-
-// ---- ステーション（全員で回す） ----
-let sttimer=0;
-function stStart(){
-  const c=TEAM[tr.cs],b=c.blocks.find(x=>x.st),n=b.items.length,seq=[];
-  for(let lap=1;lap<=ST_CFG.laps;lap++)for(let r=1;r<=n;r++){seq.push({k:"work",lap,r,sec:ST_CFG.work});if(!(lap===ST_CFG.laps&&r===n))seq.push({k:"move",lap,r,sec:r===n?60:ST_CFG.move})}
-  tr.st={c:tr.cs,b,seq,i:0,run:true,done:false,start:Date.now()};
-  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
-  lockOn();stEnter(0);clearInterval(sttimer);sttimer=setInterval(stTick,250);
-}
-function stEnter(i){const S=tr.st;S.i=i;const x=S.seq[i];if(!x){stFinish(false);return}
-  S.endAt=Date.now()+x.sec*1000;S.left=x.sec;S.lastBeep=null;S.run=true;
-  if(x.k==="work")say(`スタート。${x.sec}秒`);else say(x.sec>=60?"1周終わり。休憩して、次の周へ":"移動。次の場所へ");
-  beep(x.k==="work"?880:660,.3);vib(150);
-  if(show.cur==="train")stRun();}
-function stTick(){const S=tr.st;if(!S||S.done){clearInterval(sttimer);return}
-  if(S.run){S.left=(S.endAt-Date.now())/1000;const w=Math.ceil(S.left);if(w<=3&&w>=1&&S.lastBeep!==w){S.lastBeep=w;beep(520,.12)}if(S.left<=0){stEnter(S.i+1);return}}
-  if(show.cur!=="train")return;const t=$("#stTime");if(t)t.textContent=tfmt(S.left);
-  const tot=S.seq.reduce((a,x)=>a+x.sec,0),done=S.seq.slice(0,S.i).reduce((a,x)=>a+x.sec,0)+S.seq[S.i].sec-S.left,bar=$("#trBar");if(bar)bar.style.width=(100*done/tot).toFixed(1)+"%";}
-function stPause(){const S=tr.st;S.run=!S.run;if(S.run)S.endAt=Date.now()+S.left*1000;stRun()}
-function stRun(){const S=tr.st;if(!S||S.done)return;const x=S.seq[S.i],n=S.b.items.length,mv=x.k==="move";
-  const rot=mv?x.r:x.r-1; // 組の移動回数
-  view.innerHTML=`<div class="trhead"><div class="trprog"><i id="trBar"></i></div><small>${x.lap} / ${ST_CFG.laps} 周　${mv?"移動":`${x.r} / ${n} か所目`}</small></div>
-  <div class="stph ${mv?"mv":"wk"}">${mv?(x.sec>=60?"休憩・次の周へ":"移動　→ 次の番号へ"):"運動"}</div>
-  <div class="trbig" id="stTime">${tfmt(x.sec)}</div>
-  <p class="note" style="text-align:center;margin-top:-6px">${mv?"自分の組の番号を1つ進める（"+n+"の次は1）":"1組目は1番から、2組目は2番から…で始める"}</p>
-  <div class="stgrid">${S.b.items.map((ex,i)=>`<div class="stc"><b class="stn">${i+1}</b><b>${esc(ex.n)}</b>${figSVG(ex.fig)}<small>${ex.lv?esc("段階"+tr.lv+"："+ex.lv[tr.lv-1]):""}</small><small>${esc(ex.reps||"")}${ex.gear&&ex.gear!=="なし"?"　"+esc(ex.gear):""}</small></div>`).join("")}</div>
-  <div class="trctl"><button data-tr="stquit">終わる</button><button data-tr="stpause" class="pl">${S.run?"⏸ 一時停止":"▶ 再開"}</button><button data-tr="stnext" aria-label="次へ">▶▶</button></div>`;
-  stTick();startFigs();}
-function stFinish(stopped){const S=tr.st;S.done=true;clearInterval(sttimer);try{wlock&&wlock.release()}catch(e){}wlock=null;
-  if(!stopped){beep(988,.4);say("おつかれさまでした")}
-  const c=TEAM[S.c],min=Math.round((Date.now()-S.start)/60000),rest=c.blocks.findIndex(b=>!b.st);
-  tr.st=null;tr.view="tcase";
-  if(show.cur!=="train")return;
-  view.innerHTML=`<h2>${stopped?"ステーションを終わりました":"ステーション終了！"}</h2><p>${esc(c.name)}・段階${tr.lv}　${min}分</p>
-  ${rest>=0?`<p>続けて「${esc(c.blocks[rest].name)}」を全員で行います。</p><button class="btn trgo" data-tr="start" data-b="${rest}">▶ ${esc(c.blocks[rest].name)}を始める</button>`:""}
-  <button class="btn" data-tr="tcase" data-c="${S.c}">メニューに戻る</button>`;}
