@@ -1,0 +1,21 @@
+.rnpre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rnpre button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:52px;font-weight:700;font-size:14px;padding:4px}
+.rnitem{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:2px 12px 8px}
+.rnitem.on{border-color:var(--or);box-shadow:inset 4px 0 0 var(--or)}
+.rnchk{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:left;min-height:56px;padding:6px 0}
+.rnbox{width:28px;height:28px;border:2px solid var(--sub);border-radius:7px;flex:none;display:grid;place-items:center;font-weight:900;color:#fff}
+.rnitem.on .rnbox{background:var(--or);border-color:var(--or)}
+.rnchk b{display:block;font-size:17px}.rnchk small{color:var(--sub);font-size:13px}
+.rnset{font-size:14px;color:var(--sub);margin:4px 0 2px}
+.rnstep{display:flex;gap:8px 18px;flex-wrap:wrap;margin:2px 0 6px}
+.rnstep span{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px}
+.rnstep button{border:0;background:var(--line);border-radius:10px;min-width:44px;min-height:44px;font-weight:900;font-size:18px}
+.rnstep output{min-width:3.4em;text-align:center;font-size:16px}
+.rnsum{position:sticky;bottom:0;background:var(--bg);padding:6px 0 4px;border-top:1px solid var(--line);margin-top:12px;z-index:2}
+.rnorder{font-size:13px;color:var(--sub);margin:0}
+.rntimes{font-size:15px;font-weight:700;color:var(--sub);text-align:center;margin:6px 0;font-variant-numeric:tabular-nums}
+.rntbl{width:100%;border-collapse:collapse;font-size:15px}.rntbl th,.rntbl td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left;vertical-align:top}
+.rntbl small{color:var(--sub)}
+.rnteam{display:flex;align-items:baseline;justify-content:center;gap:14px;background:var(--bl2);border-radius:14px;padding:8px;margin:6px 0}
+.rnteam b{font:400 40px/1.1 "Dela Gothic One",sans-serif;color:var(--bl)}.rnteam span{font-size:24px;font-weight:900}
+.rnol{margin:6px 0;padding-left:1.4em;font-weight:700;font-size:15px}
