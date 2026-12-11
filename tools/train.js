@@ -378,15 +378,15 @@ function trRun(){
   if(st.k==="rest"){const nx=st.next;
     view.innerHTML=`${head}<div class="trrest"><p class="trlbl">休憩${st.why?"　"+esc(st.why):""}</p><div class="trbig" id="trTime">${tfmt(st.sec)}</div>
     <button class="mv" data-tr="plus">＋30秒</button></div>
-    ${nx?`<div class="trnext"><small>次</small><b>${esc(nx.ex.n)}</b><span>${nx.sec?nx.sec+"秒":esc(nx.ex.reps)}${nx.rounds?`　${nx.round}周目`:nx.sets>1?`　${nx.set}/${nx.sets}セット`:""}</span>${figSVG(nx.ex.fig,c.inj)}${nx.ex.note?`<p class="trnote">⚠ ${esc(nx.ex.note)}</p>`:""}</div>`:""}
+    ${nx?`<div class="trnext"><small>次</small><b>${esc(nx.ex.n)}</b>${vidLinks(nx.ex)}<span>${nx.sec?nx.sec+"秒":esc(nx.ex.reps)}${nx.rounds?`　${nx.round}周目`:nx.sets>1?`　${nx.set}/${nx.sets}セット`:""}</span>${figSVG(nx.ex.fig,c.inj)}${nx.ex.note?`<p class="trnote">⚠ ${esc(nx.ex.note)}</p>`:""}</div>`:""}
     ${s.quiz?`<div class="trq"><small>休憩中のクイズ　この用語の意味は？</small><b>${esc(s.quiz.w)}</b>${s.ans?`<p>${esc(s.quiz.d)}</p>`:'<button class="mv" data-tr="ans">答えを見る</button>'}</div>`:""}${ctl}`;
   }else{const ex=st.ex;
-    view.innerHTML=`${head}<div class="trwork"><p class="trlbl">${esc(blk.t)}　${esc(blk.name)}</p><h2>${esc(ex.n)}</h2>
+    view.innerHTML=`${head}<div class="trwork"><p class="trlbl">${esc(blk.t)}　${esc(blk.name)}</p><h2>${esc(ex.n)}</h2>${vidLinks(ex)}
     <p class="trset">${st.light?"（軽め）":""}${st.rounds?`${st.round} / ${st.rounds} 周`:`${st.set} / ${st.sets} セット`}　${ex.ty==="rep"?esc(ex.reps):st.sec+"秒"}　${pills(ex)}</p>
     ${ex.react?`<div class="trcue" id="trCue"><span>●</span><small>準備</small></div>`:figSVG(ex.fig,c.inj)}
     ${ex.note?`<p class="trnote">⚠ ${esc(ex.note)}</p>`:""}
     ${ex.ty==="rep"?`<div class="trbig sm" id="trTime">0:00</div><button class="btn trdone" data-tr="next">✓ セット完了</button>`:`<div class="trbig" id="trTime">${tfmt(st.sec)}</div>`}
-    ${ex.yt?`<button class="mv" data-tr="video" data-yt="${ex.yt}" data-n="${esc(ex.n)}">▶ 参考動画</button>`:""}</div>${ctl}`;
+    </div>${ctl}`;
   }
   trTick();startFigs();
 }
@@ -411,7 +411,7 @@ function trClick(b){const a=b.dataset.tr,s=tr.s;
   else if(a==="p1"){const v=+b.dataset.v,log=trLog();if(log.length){log[log.length-1].p1=v;trSaveLog(log)}
     b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));const m=$("#trP1");if(m)m.textContent=`記録しました（終わったあと ${v}）。`+(v>=5?"痛みが強いので、先生・トレーナーに伝えてください。":"")}
   else if(a==="start"){if(tr.p0!=null&&tr.p0<5){trStart(+b.dataset.b);window.scrollTo(0,0)}}
-  else if(a==="video")openPlayer("ref",{title:b.dataset.n,url:YT(b.dataset.yt),memo:"参考動画です。けがをしていない人向けのやり方を含むので、アプリの⚠の注意を優先してください。"});
+  else if(a==="video"){if(s&&!s.done&&s.run){s.run=false;s.vpause=true;trRun()}openPlayer("ref",{title:b.dataset.n,url:YT(b.dataset.yt),memo:"参考動画です。けがをしていない人向けのやり方を含むので、アプリの⚠の注意を優先してください。"+(s&&s.vpause?"閉じるとタイマーが再開します。":"")})}
   else if(!s)return;
   else if(a==="pause"){s.run=!s.run;const st=s.steps[s.i];if(st.sec){if(s.run)s.endAt=Date.now()+s.left*1000}trRun()}
   else if(a==="next")trEnter(s.i+1);
@@ -422,3 +422,6 @@ function trClick(b){const a=b.dataset.tr,s=tr.s;
   else if(a==="quit")trFinish(true);
   else if(a==="pain"){s.pain=true;say("中止します");trFinish(true)}
 }
+
+const vidLinks=ex=>ex.yt?`<div class="trvid"><button data-tr="video" data-yt="${ex.yt}" data-n="${esc(ex.n)}">▶ 動画で動きを確認</button><a href="${YT(ex.yt)}" target="_blank" rel="noopener">YouTubeで開く</a></div>`:"";
+dlg.addEventListener("close",()=>{const s=tr.s;if(s&&s.vpause&&!s.done){s.vpause=false;s.run=true;s.endAt=Date.now()+(s.left||0)*1000;if(show.cur==="train")trRun()}});
