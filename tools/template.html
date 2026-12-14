@@ -216,6 +216,7 @@ h1 .nb{display:inline-block}
 }
 .chips.row1{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-right:-16px;padding-right:16px}.chips.row1::-webkit-scrollbar{display:none}.chips.row1 button{flex:none;white-space:nowrap}
 .trvid{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:2px 0 6px}.trvid button{border:0;background:var(--bl);color:#fff;border-radius:99px;padding:8px 14px;min-height:40px;font-weight:700}.trvid a{color:var(--bl);font-weight:700;padding:8px 0}
+.herov{margin:-6px 0 16px}.herov h3{margin:8px 0 6px;font-size:16px}
 </style>
 </head>
 <body>
@@ -265,7 +266,7 @@ function themes(){
   const count=t=>REFS.filter(r=>r.th===t.id).length;
   const card=t=>`<button class="card" data-theme="${t.id}"><span class="pill ${ST[t.st][1]}">${ST[t.st][0]}</span><b>${esc(t.name)}</b><small>${esc(t.aim)}</small><br><small>${esc(t.since)}から　参考動画${count(t)}本</small></button>`;
   const now=THEMES.filter(t=>t.st==="now"),act=THEMES.filter(t=>t.st==="on"),done=THEMES.filter(t=>t.st==="done");
-  const hero=t=>`<button class="hero" data-theme="${t.id}"><span class="pill p-now">今週の重点</span><b>${esc(t.name)}</b><span class="aim">${esc(t.aim)}</span>${t.pts.length?`<ol>${t.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>`:""}<span class="go">テーマのページを開く →</span></button>`;
+  const hero=t=>`<button class="hero" data-theme="${t.id}"><span class="pill p-now">今週の重点</span><b>${esc(t.name)}</b><span class="aim">${esc(t.aim)}</span><span class="go">テーマのページを開く →</span></button>${(()=>{const v=REFS.map((r,i)=>[r,i]).filter(([r])=>r.th===t.id&&/攻め|オフェンス/.test(r.title));return v.length?`<div class="herov"><h3>▶ ${esc(t.name.replace(/[／\/].*$/,""))}の攻め方を動画で見る</h3>${v.map(([r,i])=>refRow(r,i)).join("")}</div>`:""})()}`;
   view.innerHTML=`${now.length?`<h2>今週の重点</h2>${now.map(hero).join("")}`:""}${act.length?`<h2>継続して取り組んでいること</h2><div class="grid">${act.map(card).join("")}</div>`:""}
   ${done.length?`<details class="done"><summary>定着したテーマ（${done.length}）</summary><div class="grid">${done.map(card).join("")}</div></details>`:""}`;
 }
