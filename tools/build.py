@@ -22,7 +22,7 @@ CAT={"公式戦":"of","練習試合":"pg","練習":"pr","練習風景":"pr"}
 games=[]
 for g in sorted(d["games"],key=lambda g:cell(g,1),reverse=True):
     v=re.findall(r"/file/d/([\w-]+)",cell(g,7))
-    if v:games.append({"d":cell(g,1).replace("/","-"),"g":cell(g,9) or cell(g,0),"cat":CAT.get(cell(g,2),"of"),"v":v})
+    if v:games.append({"d":cell(g,1).replace("/","-"),"g":cell(g,9) or cell(g,0),"cat":CAT.get(cell(g,2),"of"),"v":v,"opp":cell(g,4),"at":cell(g,10)})
 terms=[{"w":cell(r,1),"en":cell(r,2),"cat":cell(r,3),"d":cell(r,4),"th":cell(r,5) if cell(r,5) in ids else "","star":cell(r,6)!=""} for r in d.get("terms",[]) if cell(r,1) and cell(r,4)]
 J=lambda x:json.dumps(x,ensure_ascii=False).replace("<","\\u003c")
 import os
