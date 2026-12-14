@@ -25,7 +25,10 @@ for g in sorted(d["games"],key=lambda g:cell(g,1),reverse=True):
     if v:games.append({"d":cell(g,1).replace("/","-"),"g":cell(g,9) or cell(g,0),"cat":CAT.get(cell(g,2),"of"),"v":v})
 terms=[{"w":cell(r,1),"en":cell(r,2),"cat":cell(r,3),"d":cell(r,4),"th":cell(r,5) if cell(r,5) in ids else "","star":cell(r,6)!=""} for r in d.get("terms",[]) if cell(r,1) and cell(r,4)]
 J=lambda x:json.dumps(x,ensure_ascii=False).replace("<","\\u003c")
-block=f"const THEMES={J(th)};\nconst CLIPS=[];\nconst GAMES={J(games)};\nconst REFS={J(refs)};\nconst TERMS={J(terms)};\n"
+import os
+MP=os.path.join(os.path.dirname(sys.argv[1]),"meetings.json")
+meet=sorted(json.load(open(MP)),key=lambda m:m["date"],reverse=True) if os.path.exists(MP) else []
+block=f"const MEETINGS={J(meet)};\nconst THEMES={J(th)};\nconst CLIPS=[];\nconst GAMES={J(games)};\nconst REFS={J(refs)};\nconst TERMS={J(terms)};\n"
 out=html.replace("/*DATA*/",block)
 if "--artifact" in sys.argv: out=out.replace("const EMBED=true;","const EMBED=false;")
 if "--notrain" in sys.argv: out=re.sub(r'\s*<button role="tab" data-tab="train"[^\n]*</button>',"",out)

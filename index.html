@@ -217,6 +217,7 @@ h1 .nb{display:inline-block}
 .chips.row1{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-right:-16px;padding-right:16px}.chips.row1::-webkit-scrollbar{display:none}.chips.row1 button{flex:none;white-space:nowrap}
 .trvid{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:2px 0 6px}.trvid button{border:0;background:var(--bl);color:#fff;border-radius:99px;padding:8px 14px;min-height:40px;font-weight:700}.trvid a{color:var(--bl);font-weight:700;padding:8px 0}
 .herov{margin:-6px 0 16px}.herov h3{margin:8px 0 6px;font-size:16px}
+.mtg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}.mtgd{color:var(--sub);font-size:13px;font-weight:700}.mtgt{display:block;font-size:17px;margin:2px 0 6px}.mtgs{margin:4px 0 8px;padding-left:1.2em}.mtgs li{margin:3px 0;line-height:1.55}.mtgb{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.mtgb button{border:0;background:var(--bl);color:#fff;border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700}.mtgb a,.mtgpdf{color:var(--bl);font-weight:700;display:inline-block;padding:10px 0}.mtgp img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.mtgp small{display:block;text-align:center;color:var(--sub);margin:4px 0 14px}
 </style>
 </head>
 <body>
@@ -232,6 +233,7 @@ h1 .nb{display:inline-block}
     <button role="tab" data-tab="words" aria-selected="false">用語</button>
     <button role="tab" data-tab="train" aria-selected="false">トレーニング</button>
     <button role="tab" data-tab="run" aria-selected="false">ラン</button>
+    <button role="tab" data-tab="meet" aria-selected="false">ミーティング</button>
   </nav>
 </div></header>
 <main><div class="wrap">
@@ -246,6 +248,7 @@ h1 .nb{display:inline-block}
 
 <script>
 {
+const MEETINGS=[{"date": "2026-12-11", "title": "R8 県南地区新人戦 ふり返り", "pdf": "meetings/20261211-kennan-shinjin.pdf", "pages": ["meetings/20261211-kennan-shinjin-1.jpg", "meetings/20261211-kennan-shinjin-2.jpg"], "sum": ["土浦工業・土浦第三・石岡第二との3試合を、部員15人のアンケートでふり返った。", "一番伸びたのはスクリーンアウト（15人中11人）。リバウンドで攻撃回数が増え、チームの武器になった。", "3試合に共通した課題は「いらないファウル」「試合（1P・3P）の入り」「2点・フリースローを決め切る」の3つ。", "次に向けて、2点はオフボールスクリーンやドライブからのミドルで増やし、3点はキックアウトやセットプレーでフリーをつくる。", "チームで徹底すること：声出し、全員で毎回スクリーンアウト、切り替えの速さ、パスやスクリーンの後も止まらない。"]}];
 const THEMES=[{"id": "press", "name": "2-2-1 オールコートプレス", "st": "done", "since": "12/8", "aim": "ボールを受けた相手を、サイドライン際で2人で挟んで奪う。", "pts": ["前列2人はボールマンを中央に入れない", "トラップの瞬間、中列は次のパスコースを読む", "抜かれたら全員が最短で戻る（ゴール下優先）"], "docs": [["バスタミ：2-2-1ゾーンプレス（ツーツーワン）の基本と守り方", "https://basketball-terminal.com/2025/12/04/%e3%80%90%e3%83%90%e3%82%b9%e3%82%b1%e3%80%912-2-1%e3%82%be%e3%83%bc%e3%83%b3%e3%83%97%e3%83%ac%e3%82%b9%ef%bc%88%e3%83%84%e3%83%bc%e3%83%84%e3%83%bc%e3%83%af%e3%83%b3%ef%bc%89%e3%81%ae%e5%9f%ba/"]]}, {"id": "ucla", "name": "UCLAカット", "st": "done", "since": "10/6", "aim": "ハイポストのスクリーンを使って、ゴールへ一直線に走り込む。", "pts": ["スクリーンの肩をかすめるように走る", "パスを出したら止まらない", "読まれたらピック＆ロールへ切り替え"], "docs": [["バスタミ：UCLAカットの基本と考え方", "https://basketball-terminal.com/2021/04/14/%E3%80%90%E3%83%90%E3%82%B9%E3%82%B1%E3%80%91ucla%E3%82%AB%E3%83%83%E3%83%88%E3%81%AE%E5%9F%BA%E6%9C%AC%E3%81%A8%E8%80%83%E3%81%88%E6%96%B9%E3%80%80%E3%80%9C%E8%AA%AD%E3%82%80%E3%81%A0%E3%81%91/"]]}, {"id": "scr", "name": "オンボールスクリーンオフェンス/ディフェンス", "st": "now", "since": "12/11", "aim": "2対2を成立させるために、オンボールスクリーンに関する攻め方・守り方を理解する。オフェンス、ディフェンスの用語を全て暗記してください。", "pts": ["スクリーナーは止まって、相手の体に正面から当たる角度で掛ける。ボールマンは逆に一歩フェイクしてから、スクリーナーの肩に自分の肩をこすり付けるように使う", "スクリーン後、スクリーナーは守り方を見てロール・ポップ・スリップを選ぶ。ブリッツで2人来たら、早めに離れて4対3を攻める", "守る側は守り方（ドロップ、ヘッジ、ブリッツ、スイッチ）を事前に決めておき、スクリーナーのマークが「スクリーン、右！」と早く声を出す"], "docs": [["バスタミ：ピック&ロールのディフェンス方法と種類", "https://basketball-terminal.com/2022/03/13/%E3%80%90%E3%83%90%E3%82%B9%E3%82%B1%E3%80%91%E3%83%94%E3%83%83%E3%82%AF%E3%83%AD%E3%83%BC%E3%83%AB%E3%81%AE%E3%83%87%E3%82%A3%E3%83%95%E3%82%A7%E3%83%B3%E3%82%B9%E6%96%B9%E6%B3%95%E3%81%A8%E7%A8%AE/"]]}, {"id": "blob", "name": "エンドセット", "st": "on", "since": "12/11", "aim": "エンドセットの手札を増やす。⇒オフェンスのローテーションパターンとスペースの感覚を身に着ける。", "pts": ["ボールを入れる前に全員がセットの位置で止まり、合図で一斉に動き出す", "スクリーンを使う人は、スクリーンが掛かるまで待ってから走る。走ったあとは味方と3〜4mの間隔を保つ", "一つ目の狙いが止められても、外で受ける安全なパスの受け手を必ず作り、5秒以内に入れる"], "docs": [["バスタミ：エンドスローインのルールと効果的なフォーメーション", "https://basketball-terminal.com/2021/06/30/%e3%80%90%e3%83%90%e3%82%b9%e3%82%b1%e3%80%91%e3%82%a8%e3%83%b3%e3%83%89%e3%82%b9%e3%83%ad%e3%83%bc%e3%81%ae%e5%9f%ba%e6%9c%ac%e3%81%a8%e5%8a%b9%e6%9e%9c%e7%9a%84%e3%81%aa%e3%83%95%e3%82%a9%e3%83%bc/"]]}, {"id": "dire", "name": "ディレクション", "st": "on", "since": "12/11", "aim": "ノーミドルとノーベースの違いを理解する。", "pts": ["ノーミドル：ボールマンを中央へ行かせず、サイドライン・ベースライン側へ追い込む。ヘルプはベースライン側で待つ", "ノーベース：ベースラインを抜かせず、ヘルプのいる中央側へ向かわせる。ヘルプは中に寄って待つ", "どちらで守るかはチームで統一する。ボールマンのマークは足の向きで行かせる方向を示し、周りはそれに合わせてヘルプの位置を取る"], "docs": [["yahikoblog：「ノーミドル」「ノーベース」って何だろう？", "https://yahikoblog.com/?p=3441"]]}, {"id": "setof", "name": "ハイセット", "st": "on", "since": "12/11", "aim": "セットオフェンスのパターンとオプションのバリエーションを増やす。", "pts": ["ハイポスト（フリースローラインの両端付近）に人を置き、ゴール下を空けておく。空いたスペースへカットとドライブで入る", "ハイポストでボールを受けたら必ずゴールに正対し、ゴールへのカット、逆サイド、自分のシュートの3つを見る", "一つ目の動き（UCLAカットなど）が止められたら、バックドアや次のスクリーンにつなげ、止まらずにボールを回し続ける"], "docs": [["バスタミ：ハイセット（High Set）の基本と動き方", "https://basketball-terminal.com/2022/09/23/%E3%80%90%E3%83%90%E3%82%B9%E3%82%B1%E3%80%91%E3%83%8F%E3%82%A4%E3%82%BB%E3%83%83%E3%83%88%EF%BC%88high-set%EF%BC%89%E3%81%AE%E5%9F%BA%E6%9C%AC%E3%81%A8%E5%8B%95%E3%81%8D%E6%96%B9/"], ["バスタミ：セットオフェンスの種類と効果", "https://basketball-terminal.com/2021/12/30/%e3%80%90%e3%83%90%e3%82%b9%e3%82%b1%e3%80%91%e3%82%bb%e3%83%83%e3%83%88%e3%82%aa%e3%83%95%e3%82%a7%e3%83%b3%e3%82%b9%e3%81%ae%e7%a8%ae%e9%a1%9e%e3%81%a8%e5%8a%b9%e6%9e%9c/"]]}];
 const CLIPS=[];
 const GAMES=[{"d": "2026-12-13", "g": "12/13 練習試合 vs レジェンズ（午前）", "cat": "pg", "v": ["1a-YZX76MAGKQI1pL7XGgOMVnRF2UIhWn", "1AcLpqcGbMz_GsoRKNT0QR7MfNak6Y0l7"]}, {"d": "2026-12-13", "g": "12/13 練習試合 vs 取手松陽（午前）", "cat": "pg", "v": ["10AQS2Tn6hoOtTykOW51KuJVjTttDoq9k", "14fOYU5d0n9cOtlZC2H1kUSi3jqh578SA"]}, {"d": "2026-12-13", "g": "12/13 練習試合 vs シーカーズ", "cat": "pg", "v": ["1cqA7RQ6CyQHPdMQlgBEBBASBuqSNRRE1", "1UnWICFHoV_xuvvD6c0pfOtLBgou2sjxv"]}, {"d": "2026-12-13", "g": "12/13 練習試合 vs レジェンズ（午後）", "cat": "pg", "v": ["1tvv2Vre2CrOMkzP6rY7fvWTRm_Als9Mv", "1BobO7agVhlt8UfHCYOnZHhVi-DpE2Lsa"]}, {"d": "2026-12-13", "g": "12/13 練習試合 vs 取手松陽（午後）", "cat": "pg", "v": ["19J-uMoVP7ZN2ENAsI5w2VTuDBf98WlFK", "1T3jWubwXSsn2TZbII5JklzSWHLnU44he"]}, {"d": "2026-12-05", "g": "12/5 公式戦 vs 土浦三", "cat": "of", "v": ["12ul4HtlTCL7e_LPCIU46N3v5jbZ0S03f", "1IQmZG6XREy0exKB7WeJG8-gVVlR21X_R", "17QJ629sKpLyX4dZUJhY9kbojLoeLitKb", "1tvI0410VMOBqgg9nhKepV0quE0JqeCSR"]}, {"d": "2026-12-04", "g": "12/4 公式戦 vs 土浦工業", "cat": "of", "v": ["1Qn0JzU2etaQUYaGppB7XpDVYld7tgiuM", "1Gj8ipYnlT1Ufn30a4v_xTHfbt_OUyCJW", "1pfUW62d_mv_OxrEghyG4DKCeVTc_6QKY", "1Xwx_GiKCraRq_60Si6DeM4d9PTX3zOZI"]}, {"d": "2026-11-29", "g": "11/29 公式戦 vs 土浦三", "cat": "of", "v": ["1F2We8SmRF5P_imug1HW08OpxYd5xaLcX", "1RC2-pP3XgDgb9aQqo_DRwxmtiDY7RWJs", "1J___rF32ywENbWChcdtYenGJyjxAIG00", "1BLvsKK5TEooFOyC34xvu0yOdeJxbBBuQ"]}];
@@ -1382,13 +1385,30 @@ function rnClick(b){const a=b.dataset.rn,s=rn.s,y=window.scrollY;
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&rn.s&&!rn.s.done)lockOn()});
 dlg.addEventListener("close",()=>{const s=rn.s;if(s&&s.vpause&&!s.done){s.vpause=false;if(!s.run)rnClick({dataset:{rn:"pause"}})}});
 
-function show(t){show.cur=t;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));({themes,clips,refs,words,train,run})[t]();window.scrollTo(0,0)}
+// ===== ミーティング
+const WD="日月火水木金土";
+const mDate=d=>{const [y,m,dd]=d.split("-").map(Number);return `${y}年${m}月${dd}日（${WD[new Date(y,m-1,dd).getDay()]}）`};
+function meet(){
+  if(!MEETINGS.length){view.innerHTML='<h2>ミーティング</h2><p class="empty">ミーティングの記録はまだありません。</p>';return}
+  const ys=[...new Set(MEETINGS.map(m=>m.date.slice(0,4)))];
+  view.innerHTML=`<h2>ミーティング</h2><p class="note" style="margin-top:-4px">新しい順に並べています。「資料を見る」で配布資料（PDF）が読めます。</p>
+  ${ys.map(y=>`${ys.length>1?`<h3>${y}年</h3>`:""}${MEETINGS.map((m,i)=>[m,i]).filter(([m])=>m.date.startsWith(y)).map(([m,i])=>`<div class="mtg"><div class="mtgd">${mDate(m.date)}</div><b class="mtgt">${esc(m.title)}</b><ul class="mtgs">${m.sum.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="mtgb">${m.pages&&m.pages.length?`<button data-mt="${i}">📄 資料を見る</button>`:""}${m.pdf?`<a href="${esc(m.pdf)}" target="_blank" rel="noopener">PDFを開く</a>`:""}</div></div>`).join("")}`).join("")}`;
+}
+function meetOne(i){const m=MEETINGS[i];
+  view.innerHTML=`<button class="back" data-go="meet">← ミーティング一覧</button><h2>${esc(m.title)}</h2><p class="mtgd" style="margin-top:-6px">${mDate(m.date)}</p>
+  <div class="mtg"><b>要約</b><ul class="mtgs">${m.sum.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  <h3>配布資料</h3>${m.pdf?`<p style="margin:0 0 8px"><a class="mtgpdf" href="${esc(m.pdf)}" target="_blank" rel="noopener">PDFを開く（保存・印刷用）</a></p>`:""}
+  <div class="mtgp">${(m.pages||[]).map((p,k)=>`<a href="${esc(p)}" target="_blank" rel="noopener"><img src="${esc(p)}" alt="${esc(m.title)} ${k+1}ページ目" loading="lazy"></a><small>${k+1} / ${m.pages.length}ページ（タップで拡大）</small>`).join("")}</div>`;
+}
+
+function show(t){show.cur=t;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));({themes,clips,refs,words,train,run,meet})[t]();window.scrollTo(0,0)}
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.tab)};
 view.onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.tr){trClick(b);return}
   if(b.dataset.rn){rnClick(b);return}
   if(b.dataset.theme){theme(b.dataset.theme);window.scrollTo(0,0)}
   else if(b.dataset.go)show(b.dataset.go);
+  else if(b.dataset.mt){meetOne(+b.dataset.mt);window.scrollTo(0,0)}
   else if(b.dataset.wgo){wTheme=b.dataset.wgo;wStar=false;wCat="all";wMode="list";fIdx=0;show("words")}
   else if(b.dataset.gm){const [a,c]=b.dataset.gm.split("-").map(Number);openGame(a,c)}
   else if(b.dataset.clip)openPlayer("clip",CLIPS[+b.dataset.clip]);
